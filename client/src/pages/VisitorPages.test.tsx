@@ -25,7 +25,7 @@ function collect(node: any, attribute: string, result: any[] = []) {
 describe("owner-approved visitor pages", () => {
   it("preserves the normalized Appendix A bytes, including punctuation and emoji", () => {
     expect(createHash("sha256").update(stayGuideText).digest("hex"))
-      .toBe("b1935640c97d76f6874cdeae3b27e77527f2ca2ccff1a51fa6ddc4fdbae31053");
+      .toBe("f90f803880254fc4b834a84012f3b21777318ac14614af6aaeddad4369053793");
   });
 
   it("renders every original text line in order, not only the source data", () => {

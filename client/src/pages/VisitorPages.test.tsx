@@ -23,6 +23,34 @@ function collect(node: any, attribute: string, result: any[] = []) {
 }
 
 describe("owner-approved visitor pages", () => {
+  it.each([
+    ["", "詢問空房", "查看包棟住宿詳情"],
+    ["/en", "Ask about availability", "Explore whole-villa stays"],
+    ["/ja", "空室状況を問い合わせる", "一棟貸しの詳細を見る"],
+    ["/ko", "예약 가능 여부 문의", "독채 숙박 자세히 보기"],
+  ])("links to contact and the indexable villa page in locale '%s'", (prefix, inquiry, villaLabel) => {
+    const get = (path: string) => pages.find(page => page.pathname === prefix + path)!;
+    const links = (path: string) => collect(parseFragment(get(path).body), "href").map(node => ({
+      label: text(node).trim(),
+      href: node.attrs.find((attr: any) => attr.name === "href").value,
+    }));
+    const villa = "/stay/whole-house";
+    expect(links("/")).toContainEqual({ label: inquiry, href: prefix + "/contact" });
+    for (const path of ["/", "/news/private-event-and-production-venue"]) {
+      expect(links(path)).toContainEqual({ label: villaLabel, href: prefix + villa });
+    }
+    expect(links("/contact")).toEqual(expect.arrayContaining([
+      { label: contact.lineId, href: "https://lin.ee/u3JpTa6" },
+      { label: contact.phone, href: contact.phoneHref },
+    ]));
+    const page = get(villa);
+    expect(page.indexable).toBe(true);
+    expect(page.canonical).toBe("https://www.mumbao.tw" + prefix + villa);
+    expect(page.alternates).toEqual(["zh-TW", "en", "ja", "ko", "x-default"].map(lang => ({
+      lang, href: "https://www.mumbao.tw" + (["zh-TW", "x-default"].includes(lang) ? "" : "/" + lang) + villa,
+    })));
+  });
+
   it("preserves the approved 2026-12-09 revision, including punctuation and emoji", () => {
     expect(createHash("sha256").update(stayGuideText).digest("hex"))
       .toBe("fcfdcd54b2b87a48fbfac757996ddd31818b532ccda0ba4ec2f68bf5d1da3935");

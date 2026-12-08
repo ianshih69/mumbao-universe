@@ -1,7 +1,7 @@
 /** @jsxImportSource @/i18n */
 import { useEffect } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getNewsBySlug, type NewsItem } from "@/data/news";
@@ -296,6 +296,15 @@ export default function NewsDetail() {
                   {news.infoLines.map((line, index) => (
                     <p key={line} className={index === 0 ? "font-medium text-[#a57652]" : undefined}>{line}</p>
                   ))}
+                  {news.slug === "private-event-and-production-venue" && (
+                    <Link
+                      href="/stay/whole-house"
+                      className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline decoration-[#c58a54]/60 underline-offset-4 transition-colors hover:text-[#3d332b]"
+                    >
+                      查看包棟住宿詳情
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                    </Link>
+                  )}
                 </div>
               </section>
             )}

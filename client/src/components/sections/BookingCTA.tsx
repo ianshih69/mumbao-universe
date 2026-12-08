@@ -43,11 +43,11 @@ export function BookingCTA() {
           <Button
             asChild
             size="lg"
-            className="bg-transparent border border-white text-white hover:bg-white hover:text-gray-900 transition-all duration-500 rounded-none px-12 py-8 text-sm tracking-[0.2em] uppercase mt-12 backdrop-blur-sm"
+            className="mt-12 h-auto min-h-14 max-w-full whitespace-normal rounded-none border border-white bg-transparent px-6 py-4 text-base text-white backdrop-blur-sm transition-colors duration-500 hover:bg-white hover:text-gray-900 sm:px-12 sm:py-5"
           >
-            <Link href="/booking">
-              <Calendar className="w-4 h-4 mr-3" />
-              Start Your Journey
+            <Link href="/contact">
+              <Calendar aria-hidden="true" />
+              詢問空房
             </Link>
           </Button>
         </motion.div>

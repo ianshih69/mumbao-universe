@@ -217,7 +217,7 @@ export function Rooms() {
           ))}
         </div>
 
-        <div className="mt-12 text-center md:mt-16">
+        <div className="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-8 md:mt-16">
           <Button
             asChild
             variant="outline"
@@ -225,6 +225,13 @@ export function Rooms() {
           >
             <Link href="/rooms">View All Rooms</Link>
           </Button>
+          <Link
+            href="/stay/whole-house"
+            className="inline-flex min-h-11 items-center gap-2 text-base text-[#76553b] underline decoration-[#c58a54]/60 underline-offset-4 transition-colors hover:text-[#3d332b]"
+          >
+            查看包棟住宿詳情
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </Link>
         </div>
       </div>
     </section>

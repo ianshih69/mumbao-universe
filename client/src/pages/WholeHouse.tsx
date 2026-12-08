@@ -16,9 +16,6 @@ export const wholeHouseSeoTitle =
   "宜蘭多人包棟民宿｜10～20人・KTV・烤肉・麻將｜慢慢蒔光 STime Villa";
 export const wholeHouseSeoDescription =
   "慢慢蒔光 STime Villa 位於宜蘭員山，提供10～20人多人包棟住宿，適合家庭、好友與團體旅行。了解住宿安排、KTV、麻將、烤肉、公共空間、停車與狗狗入住資訊。";
-const wholeHouseCanonicalUrl = "https://www.mumbao.tw/stay/whole-house";
-const wholeHouseRobotsContent = "noindex,follow";
-const wholeHouseRobotsAttribute = "data-whole-house-robots";
 const officialLineUrl = "https://lin.ee/u3JpTa6";
 
 const groupSizes = ["10 人", "12 人", "14 人", "16 人", "18 人", "20 人"];
@@ -132,78 +129,6 @@ const faqs = [
   },
 ];
 
-function setMetaContent(selector: string, content: string) {
-  const metaElements = Array.from(document.head.querySelectorAll<HTMLMetaElement>(selector));
-  let meta = metaElements[0];
-
-  if (!meta) {
-    const nameMatch = selector.match(/^meta\[name="([^"]+)"\]$/);
-    const propertyMatch = selector.match(/^meta\[property="([^"]+)"\]$/);
-
-    if (nameMatch || propertyMatch) {
-      meta = document.createElement("meta");
-
-      if (nameMatch) {
-        meta.name = nameMatch[1];
-      } else if (propertyMatch) {
-        meta.setAttribute("property", propertyMatch[1]);
-      }
-
-      document.head.appendChild(meta);
-    }
-  }
-
-  if (meta) {
-    meta.content = content;
-  }
-
-  metaElements.slice(1).forEach((element) => element.remove());
-}
-
-function setCanonicalUrl(url: string) {
-  const canonicalLinks = Array.from(
-    document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
-  );
-  let canonical = canonicalLinks[0];
-
-  if (!canonical) {
-    canonical = document.createElement("link");
-    canonical.rel = "canonical";
-    document.head.appendChild(canonical);
-  }
-
-  canonical.href = url;
-  canonicalLinks.slice(1).forEach((link) => link.remove());
-}
-
-function setWholeHouseRobotsMeta() {
-  const robotsMeta = Array.from(
-    document.head.querySelectorAll<HTMLMetaElement>('meta[name="robots"]')
-  );
-  let primaryRobotsMeta = robotsMeta[0];
-
-  if (!primaryRobotsMeta) {
-    primaryRobotsMeta = document.createElement("meta");
-    primaryRobotsMeta.name = "robots";
-    document.head.appendChild(primaryRobotsMeta);
-  }
-
-  primaryRobotsMeta.content = wholeHouseRobotsContent;
-  primaryRobotsMeta.setAttribute(wholeHouseRobotsAttribute, "true");
-  robotsMeta.slice(1).forEach((meta) => meta.remove());
-}
-
-function removeWholeHouseRobotsMeta() {
-  document.head.querySelectorAll<HTMLMetaElement>('meta[name="robots"]').forEach((meta) => {
-    if (
-      meta.getAttribute(wholeHouseRobotsAttribute) === "true" &&
-      meta.content === wholeHouseRobotsContent
-    ) {
-      meta.remove();
-    }
-  });
-}
-
 function removeNewsArticleJsonLd() {
   document.getElementById("news-article-json-ld")?.remove();
 }
@@ -263,23 +188,7 @@ function SectionIntro({
 }
 
 export default function WholeHouse() {
-  useEffect(() => {
-    document.title = wholeHouseSeoTitle;
-    setMetaContent('meta[name="description"]', wholeHouseSeoDescription);
-    setMetaContent('meta[property="og:url"]', wholeHouseCanonicalUrl);
-    setMetaContent('meta[property="og:title"]', wholeHouseSeoTitle);
-    setMetaContent('meta[property="og:description"]', wholeHouseSeoDescription);
-    setMetaContent('meta[property="twitter:url"]', wholeHouseCanonicalUrl);
-    setMetaContent('meta[property="twitter:title"]', wholeHouseSeoTitle);
-    setMetaContent('meta[property="twitter:description"]', wholeHouseSeoDescription);
-    setCanonicalUrl(wholeHouseCanonicalUrl);
-    setWholeHouseRobotsMeta();
-    removeNewsArticleJsonLd();
-
-    return () => {
-      removeWholeHouseRobotsMeta();
-    };
-  }, []);
+  useEffect(removeNewsArticleJsonLd, []);
 
   return (
     <div className="min-h-screen-safe bg-[#fbf8f2] font-serif text-[#3d332b] selection:bg-[#c58a54] selection:text-white">

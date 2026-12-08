@@ -83,9 +83,10 @@ export function renderPageHtml(template, page) {
     document,
     node => node.tagName === "meta" && attribute(node, "name") === "robots"
   );
-  if (robots) setAttribute(robots, "content", page.indexable === false ? "noindex,follow" : "index,follow");
-  else if (page.indexable === false) {
-    const node = parseFragment('<meta name="robots" content="noindex,follow">').childNodes[0];
+  const robotsContent = page.indexable === false ? "noindex,follow" : "index,follow";
+  if (robots) setAttribute(robots, "content", robotsContent);
+  else {
+    const node = parseFragment(`<meta name="robots" content="${robotsContent}">`).childNodes[0];
     node.parentNode = head;
     head.childNodes.push(node);
   }

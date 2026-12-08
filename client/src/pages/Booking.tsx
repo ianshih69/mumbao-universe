@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
@@ -18,6 +19,10 @@ import { RoomPriceOptions, useRoomPriceAvailability } from "@/components/booking
 import { bookingRoomName } from "@/lib/bookings/bookingRoomDisplay";
 import { Button } from "@/components/ui/button";
 import { useCustomerAuth } from "@/contexts/CustomerAuthContext";
+import { formatDisplayDate } from "@/i18n/dates";
+import { currentLanguage } from "@/i18n/locale";
+import { formatMessage, translate } from "@/i18n/translate";
+import { roomCapacityPolicy, villaCapacityPolicy } from "@/data/stayGuide";
 import {
   DEFAULT_BOOKING_SETTINGS,
   MAX_BOOKING_ADULTS,
@@ -155,7 +160,7 @@ const breakfastAddon = {
   image: "/images/Main/breakfaset.JPG",
   note: "於早餐日 08:30 送達。",
 };
-const generalAccommodationDepositAmount = 10_000;
+const generalAccommodationDepositAmount = 6_000;
 const generalAccommodationDepositNotice =
   "入住時另收，不計入住宿總價、訂金 30% 或尾款 70%；退房檢查無損壞、污損或違規後全額退還。";
 
@@ -290,7 +295,8 @@ function addMonthsToDate(dateText: string, months: number) {
 
 function formatDate(dateText: string) {
   if (!dateText) return "-";
-  return new Intl.DateTimeFormat("zh-TW", {
+  return new Intl.DateTimeFormat(currentLanguage(), {
+    timeZone: "UTC",
     month: "2-digit",
     day: "2-digit",
   }).format(parseDate(dateText));
@@ -299,6 +305,7 @@ function formatDate(dateText: string) {
 function formatSearchDate(dateText: string) {
   if (!dateText) return "選擇日期";
   const date = parseDate(dateText);
+  if (currentLanguage() !== "zh-TW") return formatDisplayDate(date, "stay");
   const month = date.getUTCMonth() + 1;
   const day = date.getUTCDate();
   return `${date.getUTCFullYear()}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}（${weekdays[date.getUTCDay()]}）`;
@@ -306,36 +313,31 @@ function formatSearchDate(dateText: string) {
 
 function formatCompactDate(dateText: string) {
   if (!dateText) return "-";
-  const date = parseDate(dateText);
-  const month = date.getUTCMonth() + 1;
-  const day = date.getUTCDate();
-  return `${month}/${day}`;
+  return formatDisplayDate(parseDate(dateText), "compact");
 }
 
 function formatTwd(amount: number | null | undefined) {
   if (!Number.isFinite(Number(amount))) return "—";
-  return `TWD ${Number(amount).toLocaleString("zh-TW")}`;
+  return `TWD ${Number(amount).toLocaleString(currentLanguage())}`;
+}
+
+// This refundable check-in deposit is never part of the booking price or its 30/70 split.
+function GeneralAccommodationDepositRow() {
+  return (
+    <div className="grid min-w-0 gap-1 text-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-3">
+      <span className="text-stone-600">一般住宿押金（入住時另收）</span>
+      <span className="whitespace-nowrap font-semibold text-stone-900">
+        NT${generalAccommodationDepositAmount.toLocaleString(currentLanguage())}
+      </span>
+    </div>
+  );
 }
 
 function formatTaipeiDateTime(value: string | null | undefined) {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat("zh-TW", {
-    timeZone: "Asia/Taipei",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
-function formatDiscountRateLabel(rate: number | null | undefined) {
-  const percentage = Number(rate) * 100;
-  if (!Number.isFinite(percentage) || percentage <= 0) return "95 折";
-  return `${Math.round(percentage)} 折`;
+  return formatDisplayDate(date, "taipeiDateTime");
 }
 
 function renderFeeBreakdownRow(
@@ -367,17 +369,13 @@ function formatDayTypeSummary(dayType: BookingPricingBreakdownNight["dayType"], 
 
 function formatFullDate(dateText: string) {
   if (!dateText) return "-";
-  return new Intl.DateTimeFormat("zh-TW", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(parseDate(dateText));
+  return formatDisplayDate(parseDate(dateText), "full");
 }
 
 function formatBookingSummaryDate(dateText: string, includeYear = true) {
   if (!dateText) return "-";
   const date = parseDate(dateText);
+  if (currentLanguage() !== "zh-TW") return formatDisplayDate(date, includeYear ? "full" : "monthDay");
   const year = date.getUTCFullYear();
   const month = date.getUTCMonth() + 1;
   const day = date.getUTCDate();
@@ -491,6 +489,11 @@ function getAutomaticPackageType(guestPlan: ReturnType<typeof resolveBookingGues
   return guestPlan.adultCount >= bookingGuestRules.fullVillaAdultCount ? "villa_18" : "villa_10";
 }
 
+// Translate each label before joining, so a template cannot consume its neighbors.
+function joinBookingLabels(parts: (string | null)[], separator = "｜") {
+  return parts.filter((part): part is string => Boolean(part)).map(part => translate(part)).join(separator);
+}
+
 function formatStayBedSummary(
   doubleBedCount: number | null | undefined,
   singleBedCount: number | null | undefined,
@@ -501,7 +504,7 @@ function formatStayBedSummary(
     singleBedCount ? `${singleBedCount} 張單人加床` : "",
   ].filter(Boolean);
   if (!bedParts.length || !sleepCapacity) return "";
-  return `${bedParts.join("＋")}｜可睡 ${sleepCapacity} 人`;
+  return `${joinBookingLabels(bedParts, "＋")}｜可睡 ${sleepCapacity} 人`;
 }
 
 function getQuoteUnavailableMessage(reason?: string) {
@@ -671,12 +674,15 @@ export default function Booking() {
     [breakfastAddonsByDate, breakfastDates]
   );
   const guestSummaryDogCount = form.dog_under_10kg_count + form.dog_10_to_20kg_count + form.dog_over_20kg_count;
-  const guestSummary = [
+  const guestSummary = joinBookingLabels([
+    isRoomStay
+      ? formatMessage("實際入住 {0} 位", totalGuestCount)
+      : formatMessage("實際入住 {0} 位・佔床 {1} 位", totalGuestCount, form.adults),
     `${form.adults} 位成人`,
     form.children > 0 ? `${form.children} 位孩童` : null,
     form.infants > 0 ? `${form.infants} 位嬰幼兒` : null,
     guestSummaryDogCount > 0 ? `狗狗 ${guestSummaryDogCount} 隻` : null,
-  ].filter(Boolean).join("｜");
+  ]);
   const canRenderStepOneStayContent = bookingIsOpen && Boolean(form.check_in && form.check_out) && !submittedRequestId;
   const canShowStayOptions =
     bookingIsOpen && Boolean(form.check_in && form.check_out) && selectedRangeIssue === "ok" && !submittedRequestId;
@@ -704,8 +710,7 @@ export default function Booking() {
   const selectedRoomOption = roomOptions.find((option) => option.id === selectedRoomOptionId) || guestPlan.defaultRoomOption || null;
   const showCompleteRoomConfiguration =
     guestPlan.roomPlanHeadcount != null && guestPlan.roomPlanHeadcount >= 17 && guestPlan.roomPlanHeadcount <= 20;
-  const pricingDisplayGuestCount = form.adults + form.children;
-  const searchGuestSummary = form.infants > 0 ? `${pricingDisplayGuestCount} 位・另有 ${form.infants} 位嬰幼兒` : `${pricingDisplayGuestCount} 位`;
+  const searchGuestSummary = formatMessage("實際入住 {0} 位", totalGuestCount);
   const guestLimitUnavailableReason = getGuestLimitUnavailableReason(guestPlan);
   const capacityUnavailableReason = isRoomStay
     ? !roomCheckoutReady ? "請選擇符合入住人數的可訂房間。" : ""
@@ -725,26 +730,21 @@ export default function Booking() {
   const quoteDepositRatePercent =
     quoteReady && priceQuote?.pricing.depositRate != null ? Math.round(priceQuote.pricing.depositRate * 100) : null;
   const quoteBalanceRatePercent = quoteDepositRatePercent == null ? null : 100 - quoteDepositRatePercent;
-  const quoteChargeableChildCount = quoteReady ? priceQuote?.pricing.chargeableChildCount || 0 : 0;
-  const quoteChildFeeUnitPrice = quoteReady ? priceQuote?.pricing.childFeeUnitPrice || bookingGuestRules.childFeeUnitPrice : bookingGuestRules.childFeeUnitPrice;
   const quoteChildFeeTotal = quoteReady ? priceQuote?.pricing.childFeeTotal || 0 : 0;
-  const quoteChildFeeOriginalNightly = quoteReady ? priceQuote?.pricing.nightlyChildFeeOriginalAmount || 0 : 0;
-  const quoteChildDiscountedNightCount = quoteReady && nightCount > 1 ? nightCount - 1 : 0;
-  const quoteChildFirstNightAmount = quoteReady ? quoteNights[0]?.childFeeAmount ?? quoteChildFeeOriginalNightly : null;
-  const quoteChildContinuationTotal = quoteReady
-    ? quoteNights.slice(1).reduce((total, night) => total + (night.childFeeAmount || 0), 0)
-    : null;
-  const quoteChildDiscountLabel = quoteReady ? formatDiscountRateLabel(priceQuote?.pricing.childFeeDiscountRate) : "95 折";
-  const quoteChildFeeSummary = [
-    `${quoteChargeableChildCount} 位 × ${formatTwd(quoteChildFeeUnitPrice)}`,
-    `首晚 ${formatTwd(quoteChildFirstNightAmount)}`,
-    quoteChildDiscountedNightCount > 0
-      ? `續住 ${quoteChildDiscountedNightCount} 晚 ${quoteChildDiscountLabel} ${formatTwd(quoteChildContinuationTotal)}`
+  const childPricing = quoteReady ? priceQuote?.pricing : null;
+  const quoteChildFeeSummary = joinBookingLabels([
+    childPricing?.chargeableInfantCount
+      ? formatMessage("0～3 歲：{0} 位 × {1} × {2} 晚", childPricing.chargeableInfantCount, formatTwd(childPricing.infantFeeUnitPrice), nightCount)
       : null,
-  ].filter(Boolean).join("｜");
+    childPricing?.chargeableChildCount
+      ? formatMessage("4～12 歲：{0} 位 × {1} × {2} 晚", childPricing.chargeableChildCount, formatTwd(childPricing.childFeeUnitPrice), nightCount)
+      : null,
+  ], "\n");
   const quotePetFeeBreakdown = quoteReady ? priceQuote?.pricing.petFeeBreakdown || [] : [];
   const quotePetFeeTotal = quoteReady ? priceQuote?.pricing.petFeeTotal || 0 : 0;
-  const quotePetDiscountLabel = quoteReady ? formatDiscountRateLabel(priceQuote?.pricing.petFeeDiscountRate) : "95 折";
+  const quotePetFeeSummary = quotePetFeeBreakdown.filter(item => item.count > 0).map(item =>
+    formatMessage("{0}：{1} 隻 × {2} × {3} 晚", translate(item.label), item.count, formatTwd(item.unitPrice), nightCount)
+  ).join("\n");
   const quotePetDepositAmount = quoteReady ? priceQuote?.pricing.petDepositAmount || 0 : 0;
   const quoteDogCount = quoteReady ? priceQuote?.pricing.dogCount || 0 : petPlan.dogCount;
   const quoteBreakfastAddonEntries = quoteReady ? priceQuote?.pricing.breakfastAddonEntries || [] : [];
@@ -780,12 +780,12 @@ export default function Booking() {
       (submittedSummary?.dog10To20kgCount || 0) +
       (submittedSummary?.dogOver20kgCount || 0));
   const submittedGuestSummary = submittedBookingSummary
-    ? [
+    ? joinBookingLabels([
         `${submittedSummary?.adultCount ?? form.adults} 位成人`,
         (submittedSummary?.childCount ?? form.children) > 0 ? `${submittedSummary?.childCount ?? form.children} 位孩童` : null,
         (submittedSummary?.infantCount ?? form.infants) > 0 ? `${submittedSummary?.infantCount ?? form.infants} 位嬰幼兒` : null,
         submittedDogCount > 0 ? `狗狗 ${submittedDogCount} 隻` : null,
-      ].filter(Boolean).join("｜")
+      ])
     : guestSummary;
   const submittedStayBedSummary = submittedIsRoom ? submittedRoom ? `${bookingRoomName(submittedRoom)}｜最多 ${submittedRoom.capacity} 位` : "單間住宿" :
     formatStayBedSummary(
@@ -1132,7 +1132,6 @@ export default function Booking() {
     field: "dog_under_10kg_count" | "dog_10_to_20kg_count" | "dog_over_20kg_count",
     nextCount: number
   ) {
-    if (isRoomStay) return;
     setForm((current) =>
       normalizePricingGuestLimit({
         ...current,
@@ -1200,8 +1199,8 @@ export default function Booking() {
 
   function selectStayType(stayType: StayType) {
     if (stayType === "room" && (!roomModeVisible || !roomRangeAvailable) || stayType === "villa" && !villaRangeAvailable) return;
-    if (stayType === "room" && (guestSummaryDogCount > 0 || breakfastAddonEntries.length > 0)) {
-      setError("單間住宿暫不提供犬隻入住及早餐加購，請先移除後再選擇。");
+    if (stayType === "room" && breakfastAddonEntries.length > 0) {
+      setError("單間住宿暫不提供早餐加購，請先移除早餐後再選擇。");
       return;
     }
     setForm(current => ({ ...current, stay_type: stayType, room_count: stayType === "room" ? 1 : settings.totalRoomCount }));
@@ -1277,8 +1276,8 @@ export default function Booking() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitInFlight.current) return;
-    if (isRoomStay && (!roomCheckoutReady || guestSummaryDogCount > 0 || breakfastAddonEntries.length > 0)) {
-      setError("請重新確認單間房況與入住人數；單間不提供加購或犬隻入住。");
+    if (isRoomStay && (!roomCheckoutReady || breakfastAddonEntries.length > 0)) {
+      setError("請重新確認單間房況與入住人數；單間暫不提供早餐加購。");
       return;
     }
     const guestName = combineGuestName(guestNameParts.lastName, guestNameParts.firstName);
@@ -1456,7 +1455,7 @@ export default function Booking() {
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-[#f1e8dc] pt-3 first:border-t-0 first:pt-0">
         <div className="min-w-0">
           <p className="text-sm font-medium text-stone-700">{label}</p>
-          <p className="mt-0.5 text-xs text-stone-500">每隻每晚 {formatTwd(unitPrice)}</p>
+          <p className="mt-0.5 text-xs text-stone-500">{`每隻每晚 ${formatTwd(unitPrice)}`}</p>
         </div>
         <div className="grid w-[128px] max-w-full grid-cols-[36px_minmax(0,1fr)_36px] items-center gap-2">
           <button
@@ -1508,7 +1507,7 @@ export default function Booking() {
             </div>
             <p className="mt-1 text-xs leading-5 text-stone-500">
               {formatDayTypeSummary(night.dayType, night.dayTypeLabel)}
-              {night.specialDateLabel ? "｜" + night.specialDateLabel : ""}
+              {night.specialDateLabel ? "｜" + translate(night.specialDateLabel) : ""}
             </p>
           </div>
         )}
@@ -1525,7 +1524,7 @@ export default function Booking() {
               {Boolean(night.regularExtraAdultCount && night.regularExtraAdultFeeAmount) && (
                 <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
                   <span>
-                    成人加人 {night.regularExtraAdultCount} 位 × {formatTwd(night.regularExtraAdultRate)}
+                    {`成人加人 ${night.regularExtraAdultCount} 位 × ${formatTwd(night.regularExtraAdultRate)}`}
                   </span>
                   <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">
                     {formatTwd(night.regularExtraAdultFeeAmount)}
@@ -1535,7 +1534,7 @@ export default function Booking() {
               {Boolean(night.extraBedAdultCount && night.extraBedAdultFeeAmount) && (
                 <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
                   <span>
-                    單人加床成人 {night.extraBedAdultCount} 位 × {formatTwd(night.extraBedAdultRate)}
+                    {`單人加床成人 ${night.extraBedAdultCount} 位 × ${formatTwd(night.extraBedAdultRate)}`}
                   </span>
                   <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">
                     {formatTwd(night.extraBedAdultFeeAmount)}
@@ -1545,7 +1544,7 @@ export default function Booking() {
             </>
           ) : (
             <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
-              <span>{night.formalAdultGuestCount ?? night.baseGuestCount ?? night.pricingGuestCount} 人包棟正式價格</span>
+              <span>{`${night.formalAdultGuestCount ?? night.baseGuestCount ?? night.pricingGuestCount} 人包棟正式價格`}</span>
               <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">
                 {formatTwd(fallbackAdultAmount)}
               </span>
@@ -1561,7 +1560,7 @@ export default function Booking() {
           )}
           {(night.calendarDiscountAmount ?? 0) > 0 && (
             <div className="grid gap-1 text-[#8b6f5b] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
-              <span>日曆優惠（{Number(((night.calendarDiscountRate ?? 1) * 100).toFixed(2))}%）</span>
+              <span>{`日曆優惠（${Number(((night.calendarDiscountRate ?? 1) * 100).toFixed(2))}%）`}</span>
               <span className="shrink-0 whitespace-nowrap font-semibold">-{formatTwd(night.calendarDiscountAmount)}</span>
             </div>
           )}
@@ -1653,7 +1652,7 @@ export default function Booking() {
             <p className="mt-1 font-semibold text-stone-900">
               {formatSearchDate(form.check_in)}－{formatSearchDate(form.check_out)}
             </p>
-            <p className="mt-1 text-xs text-stone-500">共 {nightCount} 晚</p>
+            <p className="mt-1 text-xs text-stone-500">{`共 ${nightCount} 晚`}</p>
           </div>
 
           <div>
@@ -1671,8 +1670,8 @@ export default function Booking() {
 
         <div className="grid gap-2 border-t border-[#f1e8dc] pt-3">
           {renderCompactSummaryRow("住宿費", formatTwd(compactLodgingTotal))}
-          {quoteReady && quoteChildFeeTotal > 0 && renderCompactSummaryRow("孩童費", formatTwd(quoteChildFeeTotal))}
-          {quoteReady && quotePetFeeTotal > 0 && renderCompactSummaryRow("寵物住宿費", formatTwd(quotePetFeeTotal))}
+          {quoteReady && quoteChildFeeTotal > 0 && renderStep3AmountRow("不佔床兒童費", quoteChildFeeTotal, quoteChildFeeSummary)}
+          {quoteReady && quotePetFeeTotal > 0 && renderStep3AmountRow("寵物住宿費", quotePetFeeTotal, quotePetFeeSummary)}
           {quoteReady && breakfastAddonQuantity > 0 && (
             <div className="grid gap-2 border-t border-[#f1e8dc] pt-3">
               <p className="text-xs font-medium text-stone-500">加購商品</p>
@@ -1680,7 +1679,7 @@ export default function Booking() {
                 <p className="font-semibold text-stone-900">{breakfastAddon.name}</p>
                 {quoteBreakfastAddonEntries.map((item) => (
                   <div key={item.date} className="grid gap-1 text-xs leading-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-3">
-                    <span className="text-stone-500">{formatCompactDate(item.date)}｜{item.quantity}份</span>
+                    <span className="text-stone-500">{`${formatCompactDate(item.date)}｜${item.quantity}份`}</span>
                     <span className="font-medium text-stone-700">{formatTwd(item.subtotal)}</span>
                   </div>
                 ))}
@@ -1690,7 +1689,7 @@ export default function Booking() {
           )}
           {nightCount > 0 && (
             <p className="rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
-              官網限定｜本次入住贈慢寶精美文創禮 {nightCount} 份
+              {`官網限定｜本次入住贈慢寶精美文創禮 ${nightCount} 份`}
             </p>
           )}
         </div>
@@ -1699,7 +1698,8 @@ export default function Booking() {
           {renderCompactSummaryRow("總價", formatTwd(displayTotal), true)}
           {renderCompactSummaryRow(`訂金 ${quoteDepositRatePercent ?? 30}%`, formatTwd(displayDepositAmount))}
           {renderCompactSummaryRow(`尾款 ${quoteBalanceRatePercent ?? 70}%`, formatTwd(displayBalanceAmount))}
-          {!isRoomStay && renderCompactSummaryRow("一般住宿押金（入住時另收）", formatTwd(generalAccommodationDepositAmount))}
+          {quotePetDepositAmount > 0 && renderCompactSummaryRow("寵物押金（入住時另收）", formatTwd(quotePetDepositAmount))}
+          {!isRoomStay && <GeneralAccommodationDepositRow />}
           {!isRoomStay && <p className="text-xs leading-5 text-stone-500">{generalAccommodationDepositNotice}</p>}
         </div>
       </aside>
@@ -1711,7 +1711,7 @@ export default function Booking() {
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
         <div className="min-w-0">
           <p className={cn("font-medium text-stone-700", emphasized && "text-base font-semibold text-stone-900")}>{label}</p>
-          {detail && <p className="mt-0.5 text-xs leading-5 text-stone-500">{detail}</p>}
+          {detail && <p className="mt-0.5 whitespace-pre-line text-xs leading-5 text-stone-500">{detail}</p>}
         </div>
         <p className={cn("shrink-0 whitespace-nowrap font-semibold text-stone-900", emphasized && "text-lg text-[#765d4a]")}>
           {formatTwd(amount)}
@@ -1730,7 +1730,7 @@ export default function Booking() {
             <p className="font-semibold text-stone-900">
               {formatSearchDate(form.check_in)}－{formatSearchDate(form.check_out)}
             </p>
-            <p className="text-xs text-stone-500">共 {nightCount} 晚</p>
+            <p className="text-xs text-stone-500">{`共 ${nightCount} 晚`}</p>
             <p className="text-stone-600">{guestSummary}</p>
           </div>
 
@@ -1743,15 +1743,15 @@ export default function Booking() {
 
           <div className="grid gap-3 border-t border-[#f1e8dc] pt-4">
             {renderStep3AmountRow(isRoomStay ? "單間住宿" : "包棟住宿", compactLodgingTotal)}
-            {quoteReady && quoteChildFeeTotal > 0 && renderStep3AmountRow("額外不佔床孩童", quoteChildFeeTotal)}
-            {quoteReady && quotePetFeeTotal > 0 && renderStep3AmountRow("寵物住宿費", quotePetFeeTotal)}
+            {quoteReady && quoteChildFeeTotal > 0 && renderStep3AmountRow("不佔床兒童費", quoteChildFeeTotal, quoteChildFeeSummary)}
+            {quoteReady && quotePetFeeTotal > 0 && renderStep3AmountRow("寵物住宿費", quotePetFeeTotal, quotePetFeeSummary)}
             {quoteReady && breakfastAddonQuantity > 0 && renderStep3AmountRow(breakfastAddon.name, breakfastAddonTotal, `${breakfastAddonQuantity} 份`)}
             {renderStep3AmountRow("總價", displayTotal, undefined, true)}
           </div>
 
           {nightCount > 0 && (
             <p className="rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
-              官網限定｜本次入住贈慢寶精美文創禮 {nightCount} 份
+              {`官網限定｜本次入住贈慢寶精美文創禮 ${nightCount} 份`}
             </p>
           )}
         </div>
@@ -1770,7 +1770,7 @@ export default function Booking() {
         </div>
 
         {!isRoomStay && <div className="mt-4 border-t border-[#f1e8dc] pt-4 text-sm leading-6">
-          {renderStep3AmountRow("一般住宿押金（入住時另收）", generalAccommodationDepositAmount)}
+          <GeneralAccommodationDepositRow />
           <p className="mt-2 text-xs leading-5 text-stone-500">{generalAccommodationDepositNotice}</p>
         </div>}
 
@@ -1924,7 +1924,7 @@ export default function Booking() {
             {isCalendarLoading && <p className="mt-3 text-sm text-stone-500">房況載入中...</p>}
             {!calendarOpen && selectedIsAvailable && (
               <p className="mt-3 text-sm text-[#765d4a]" aria-live="polite">
-                {nightCount} 晚{isQuoteLoading ? " · 房價讀取中…" : quoteTotal != null ? ` · NT$${quoteTotal.toLocaleString("zh-TW")}` : ""}
+                {`${nightCount} 晚`}{isQuoteLoading ? " · 房價讀取中…" : quoteTotal != null ? ` · NT$${quoteTotal.toLocaleString(currentLanguage())}` : ""}
               </p>
             )}
 
@@ -1951,9 +1951,9 @@ export default function Booking() {
                   const stayType = selection.stayType === "room" && settings.roomCheckoutEnabled === true && getBookingRangeIssue({
                     checkIn: selection.checkIn, checkOut: selection.checkOut, minDate, maxDate, getDay: getCalendarDay, saleMode: "room",
                   }) === "ok" ? "room" : "villa";
-                  if (stayType === "room" && (guestSummaryDogCount > 0 || breakfastAddonEntries.length > 0)) {
+                  if (stayType === "room" && breakfastAddonEntries.length > 0) {
                     setCalendarOpen(false);
-                    setError("單間住宿暫不提供犬隻入住及早餐加購，請先移除後再選擇。");
+                    setError("單間住宿暫不提供早餐加購，請先移除早餐後再選擇。");
                     return;
                   }
                   setForm((current) => ({
@@ -1999,13 +1999,13 @@ export default function Booking() {
             {peopleOpen && (
               <section
                 ref={peoplePanelRef}
-                className="absolute left-0 right-0 top-full z-40 mt-3 box-border w-full max-w-[calc(100vw-1.5rem)] min-w-0 rounded-[18px] border border-[#eadfce] bg-white p-3 shadow-xl sm:left-auto sm:right-0 sm:w-[320px] sm:p-4"
+                className="absolute left-0 right-0 top-full z-40 mt-3 box-border w-full max-w-[calc(100vw-1.5rem)] min-w-0 rounded-[18px] border border-[#eadfce] bg-white p-3 shadow-xl sm:left-auto sm:right-0 max-h-[70dvh] overflow-y-auto overscroll-contain sm:w-[380px] sm:p-4"
               >
                 <div className="grid gap-3">
                   <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[12px] border border-[#eadfce] bg-[#fffdf9] px-3 py-3">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-stone-800">成人</p>
-                      <p className="mt-0.5 text-xs text-stone-500">12 歲以上</p>
+                      <p className="mt-0.5 text-xs text-stone-500">13 歲以上</p>
                     </div>
                     <div className="grid w-[136px] max-w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-2">
                       <button
@@ -2033,7 +2033,7 @@ export default function Booking() {
                   <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[12px] border border-[#eadfce] bg-[#fffdf9] px-3 py-3">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-stone-800">孩童</p>
-                      <p className="mt-0.5 text-xs text-stone-500">4～11 歲・不佔床</p>
+                      <p className="mt-0.5 text-xs text-stone-500">4～12 歲・不佔床，每位每晚 NT$500</p>
                     </div>
                     <div className="grid w-[136px] max-w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-2">
                       <button
@@ -2061,7 +2061,7 @@ export default function Booking() {
                   <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[12px] border border-[#eadfce] bg-[#fffdf9] px-3 py-3">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-stone-800">嬰幼兒</p>
-                      <p className="mt-0.5 text-xs text-stone-500">0～3 歲・不佔床免費</p>
+                      <p className="mt-0.5 text-xs text-stone-500">0～3 歲・不佔床，前 2 位免費，第 3 位起每位每晚 NT$300</p>
                     </div>
                     <div className="grid w-[136px] max-w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-2">
                       <button
@@ -2086,7 +2086,7 @@ export default function Booking() {
                     </div>
                   </div>
 
-                  {settings.allowPets && !isRoomStay && (
+                  {settings.allowPets && (
                     <div className="rounded-[12px] border border-[#f1e8dc] bg-white px-3 py-2.5">
                       <button
                         type="button"
@@ -2094,7 +2094,7 @@ export default function Booking() {
                         aria-expanded={otherNeedsOpen}
                         onClick={() => setOtherNeedsOpen((current) => !current)}
                       >
-                        <span>其他需求（選填）</span>
+                        <span>攜帶狗狗（選填）</span>
                         <span className="flex shrink-0 items-center gap-2 text-xs text-stone-500">
                           {petPlan.dogCount > 0 && <span>已填寫</span>}
                           <ChevronRight
@@ -2133,9 +2133,8 @@ export default function Booking() {
                             })}
                           </div>
                           <div className="rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
-                            <p>連續入住第2晚起，狗狗住宿費享95折。</p>
                             <p className="mt-1">
-                              入住時另收 {formatTwd(bookingGuestRules.petDepositAmount)} 寵物押金，退房確認環境、寢具、家具及設備無污損後全額退還。
+                              {`入住時另收 ${formatTwd(bookingGuestRules.petDepositAmount)} 寵物押金，退房確認環境、寢具、家具及設備無污損後全額退還。`}
                             </p>
                           </div>
                         </div>
@@ -2143,9 +2142,11 @@ export default function Booking() {
                     </div>
                   )}
                 </div>
-                {!isRoomStay && <p className="mt-3 rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
-                  成人最多 {MAX_BOOKING_ADULTS} 位，孩童最多 {MAX_BOOKING_CHILDREN} 位；嬰幼兒不佔床免費。超過包棟內含人數後，不佔床孩童每位每晚 NT$500。
-                </p>}
+                <div className="mt-3 space-y-1 rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
+                  <p className="font-semibold">{guestSummary}</p>
+                  <p>{isRoomStay ? roomCapacityPolicy : villaCapacityPolicy}</p>
+                  <p>兒童如需獨立床位，請先聯絡管家確認床位及費用。</p>
+                </div>
               </section>
             )}
           </div>
@@ -2153,13 +2154,17 @@ export default function Booking() {
           {canRenderStepOneStayContent && settings.roomCheckoutEnabled === true && isRoomStay && <section className="mt-6 border-t border-[#eadfce] py-5">
             <h2 className="text-xl font-semibold">單間住宿</h2>
             <p className="mt-2 text-sm">{stayBedSummary || "請選擇房間"}</p>
-            <p className="mt-2 text-sm">{guestSummary} · {nightCount} 晚</p>
+            <p className="mt-2 text-sm">{guestSummary} · {`${nightCount} 晚`}</p>
             {isQuoteLoading && <p role="status" className="mt-2 text-sm">房價讀取中…</p>}
             {priceQuoteError && <p role="alert" className="mt-2 text-sm text-red-700">{priceQuoteError}</p>}
             {quoteReady && <div className="mt-4 grid max-w-md gap-2 text-sm">
-              {renderCompactSummaryRow("房價", formatTwd(quoteTotal), true)}
+              {renderCompactSummaryRow("房價", formatTwd(compactLodgingTotal))}
+              {quoteChildFeeTotal > 0 && renderStep3AmountRow("不佔床兒童費", quoteChildFeeTotal, quoteChildFeeSummary)}
+              {quotePetFeeTotal > 0 && renderStep3AmountRow("寵物住宿費", quotePetFeeTotal, quotePetFeeSummary)}
+              {renderCompactSummaryRow("總價", formatTwd(quoteTotal), true)}
               {renderCompactSummaryRow(`訂金 ${quoteDepositRatePercent}%`, formatTwd(displayDepositAmount))}
               {renderCompactSummaryRow(`尾款 ${quoteBalanceRatePercent}%`, formatTwd(displayBalanceAmount))}
+              {quotePetDepositAmount > 0 && renderCompactSummaryRow("寵物押金（入住時另收）", formatTwd(quotePetDepositAmount))}
             </div>}
             <Button type="button" className="mt-5 h-11 bg-[#8b6f5b] hover:bg-[#765d4a]" disabled={!canProceedToContact} onClick={handleStartBooking}>下一步</Button>
           </section>}
@@ -2230,7 +2235,7 @@ export default function Booking() {
                         <p className="mt-1 break-words font-semibold text-stone-900">
                           {formatSearchDate(form.check_in)}－{formatSearchDate(form.check_out)}
                         </p>
-                        <p className="mt-1 text-xs text-stone-500">共 {nightCount} 晚</p>
+                        <p className="mt-1 text-xs text-stone-500">{`共 ${nightCount} 晚`}</p>
                       </div>
 
                       <div>
@@ -2295,7 +2300,7 @@ export default function Booking() {
                                           </span>
                                           <span className="min-w-0">
                                             <span className="flex min-w-0 flex-wrap items-center gap-2">
-                                              <span className="font-semibold text-stone-900">{formatRoomOptionLabel(roomOption)}</span>
+                                              <span className="font-semibold text-stone-900">{joinBookingLabels(formatRoomOptionLabel(roomOption).split("＋"), "＋")}</span>
                                               {roomOption.id === defaultRoomOptionId && multipleOptions && (
                                                 <span className="rounded-full border border-[#eadfce] bg-white/70 px-2 py-0.5 text-[11px] font-medium text-[#765d4a]">
                                                   建議
@@ -2333,7 +2338,7 @@ export default function Booking() {
                                     <div className="grid gap-2">
                                       {quoteNights.map((night) => {
                                         const daySummary = formatDayTypeSummary(night.dayType, night.dayTypeLabel);
-                                        const specialDateSummary = night.specialDateLabel ? "｜" + night.specialDateLabel : "";
+                                        const specialDateSummary = night.specialDateLabel ? "｜" + translate(night.specialDateLabel) : "";
                                         const discountAmount = night.discountAmount || 0;
                                         const hasDiscount = discountAmount > 0;
                                         const adultStayAmount = getNightAdultStayAmount(night);
@@ -2357,7 +2362,7 @@ export default function Booking() {
                                                   </span>
                                                 </div>
                                               )}
-                                              {(night.calendarDiscountAmount ?? 0) > 0 && <p className="mt-1 text-xs text-[#765d4a]">日曆優惠 {Number(((night.calendarDiscountRate ?? 1) * 100).toFixed(2))}%</p>}
+                                              {(night.calendarDiscountAmount ?? 0) > 0 && <p className="mt-1 text-xs text-[#765d4a]">{`日曆優惠 ${Number(((night.calendarDiscountRate ?? 1) * 100).toFixed(2))}%`}</p>}
                                             </div>
                                             <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">
                                               {formatTwd(adultStayAmount)}
@@ -2399,8 +2404,8 @@ export default function Booking() {
                             {quoteReady && quoteChildFeeTotal > 0 && (
                               <div className="border-t border-[#f1e8dc] pt-3">
                                 <div className="grid gap-2 text-sm">
-                                  <p className="font-semibold text-stone-800">額外不佔床孩童</p>
-                                  <p className="text-xs leading-5 text-stone-500">
+                                  <p className="font-semibold text-stone-800">不佔床兒童費</p>
+                                  <p className="whitespace-pre-line text-xs leading-5 text-stone-500">
                                     {quoteChildFeeSummary}
                                   </p>
                                   <div className="text-xs leading-5">
@@ -2416,29 +2421,7 @@ export default function Booking() {
                                   <div>
                                     <p className="font-semibold text-stone-800">寵物住宿費</p>
                                     <div className="mt-2 grid gap-2">
-                                      {quotePetFeeBreakdown
-                                        .filter((item) => item.count > 0)
-                                        .map((item) => {
-                                          const discountedNightCount = item.discountedNightCount ?? Math.max(0, nightCount - 1);
-                                          const firstNightAmount = item.nightlyAmount ?? item.originalAmount ?? null;
-                                          const continuationTotal =
-                                            firstNightAmount == null ? null : Math.max((item.total || 0) - firstNightAmount, 0);
-                                          const petFeeSummary = [
-                                            `${item.label}｜${item.count} 隻`,
-                                            `首晚 ${formatTwd(firstNightAmount)}`,
-                                            discountedNightCount > 0
-                                              ? `續住 ${discountedNightCount} 晚 ${quotePetDiscountLabel} ${formatTwd(continuationTotal)}`
-                                              : null,
-                                          ].filter(Boolean).join("｜");
-                                          return (
-                                            <div
-                                              key={item.key}
-                                              className="text-xs leading-5 text-stone-500"
-                                            >
-                                              {petFeeSummary}
-                                            </div>
-                                          );
-                                        })}
+                                      <p className="whitespace-pre-line text-xs leading-5 text-stone-500">{quotePetFeeSummary}</p>
                                     </div>
                                   </div>
                                   <div className="border-t border-[#f1e8dc] pt-2 text-xs leading-5">
@@ -2446,7 +2429,7 @@ export default function Booking() {
                                   </div>
                                   {quotePetDepositAmount > 0 && (
                                     <div className="rounded-[10px] border border-[#eadfce] bg-[#fffaf3] px-3 py-2 text-xs leading-5 text-stone-500">
-                                      <p className="font-semibold text-stone-700">寵物押金 {formatTwd(quotePetDepositAmount)}</p>
+                                      <p className="font-semibold text-stone-700">{`寵物押金 ${formatTwd(quotePetDepositAmount)}`}</p>
                                       <p className="mt-0.5">入住時另收，退房確認無污損後全額退還。</p>
                                     </div>
                                   )}
@@ -2462,17 +2445,14 @@ export default function Booking() {
                                 <span className="shrink-0 whitespace-nowrap text-2xl font-semibold text-stone-900">{formatTwd(quoteTotal)}</span>
                               </div>
                               <div className="grid gap-1 text-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2">
-                                <span className="text-stone-600">訂金 {quoteDepositRatePercent ?? 30}%</span>
+                                <span className="text-stone-600">{`訂金 ${quoteDepositRatePercent ?? 30}%`}</span>
                                 <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">{formatTwd(priceQuote?.pricing.depositAmount)}</span>
                               </div>
                               <div className="grid gap-1 text-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2">
-                                <span className="text-stone-600">尾款 {quoteBalanceRatePercent ?? 70}%</span>
+                                <span className="text-stone-600">{`尾款 ${quoteBalanceRatePercent ?? 70}%`}</span>
                                 <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">{formatTwd(priceQuote?.pricing.balanceAmount)}</span>
                               </div>
-                              <div className="grid gap-1 text-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2">
-                                <span className="text-stone-600">一般住宿押金（入住時另收）</span>
-                                <span className="shrink-0 whitespace-nowrap font-semibold text-stone-900">{formatTwd(generalAccommodationDepositAmount)}</span>
-                              </div>
+                              <GeneralAccommodationDepositRow />
                               <p className="text-xs leading-5 text-stone-500">
                                 {generalAccommodationDepositNotice} 此頁不需付款。送出後，我們將依此房價明細與您確認房況及訂房細節。
                               </p>
@@ -2522,7 +2502,7 @@ export default function Booking() {
                         <h3 className="text-lg font-semibold text-stone-900">{breakfastAddon.name}</h3>
                         <p className="mt-1 text-sm leading-6 text-stone-500">{breakfastAddon.note}</p>
                       </div>
-                      <p className="shrink-0 text-sm font-semibold text-[#765d4a]">{formatTwd(breakfastAddon.unitPrice)} / 份</p>
+                      <p className="shrink-0 text-sm font-semibold text-[#765d4a]">{`${formatTwd(breakfastAddon.unitPrice)} / 份`}</p>
                     </div>
 
                     <div className="grid gap-3 border-t border-[#f1e8dc] pt-4">
@@ -2763,7 +2743,7 @@ export default function Booking() {
                 {submittedPayment?.enabled && submittedPaymentStatus === "payment_review" && !paymentReviewExpired && (
                   <div className="mt-5 border-t border-[#f1e8dc] pt-5 text-sm leading-6">
                     <p className="font-semibold text-[#765d4a]">匯款資料已送出，等待館主確認入帳</p>
-                    <p className="mt-1 text-stone-500">付款確認保留至 {formatTaipeiDateTime(paymentDeadline)}</p>
+                    <p className="mt-1 text-stone-500">{`付款確認保留至 ${formatTaipeiDateTime(paymentDeadline)}`}</p>
                   </div>
                 )}
 
@@ -2790,7 +2770,7 @@ export default function Booking() {
                     {renderStep3AmountRow("訂房總額", submittedTotal)}
                     {renderStep3AmountRow(`訂金 ${submittedDepositRatePercent ?? 30}%`, submittedDepositAmount)}
                     {renderStep3AmountRow(`尾款 ${submittedDepositRatePercent == null ? 70 : 100 - submittedDepositRatePercent}%`, submittedBalanceAmount)}
-                    {renderStep3AmountRow("一般住宿押金（入住時另收）", generalAccommodationDepositAmount)}
+                    <GeneralAccommodationDepositRow />
                     {submittedPetDepositAmount > 0 && renderStep3AmountRow("寵物押金（入住時另收）", submittedPetDepositAmount)}
                   </div>
                   <p className="mt-3 text-xs leading-5 text-stone-500">{generalAccommodationDepositNotice}</p>
@@ -2910,9 +2890,9 @@ export default function Booking() {
                   {submittedPaymentStatus === "payment_review" && submittedPayment.report && (
                     <div className="mt-5 border-t border-[#f1e8dc] pt-5 text-sm leading-6 text-stone-600">
                       <p className="font-semibold text-stone-900">匯款資料已送出</p>
-                      <p className="mt-1">帳號末五碼：{submittedPayment.report.bankLast5 || "—"}</p>
+                      <p className="mt-1">{`帳號末五碼：${submittedPayment.report.bankLast5 || "—"}`}</p>
                       {submittedPayment.report.payerName && <p>匯款人：{submittedPayment.report.payerName}</p>}
-                      <p>回報時間：{formatTaipeiDateTime(submittedPayment.report.reportedAt)}</p>
+                      <p>{`回報時間：${formatTaipeiDateTime(submittedPayment.report.reportedAt)}`}</p>
                     </div>
                   )}
                 </section>
@@ -2926,7 +2906,7 @@ export default function Booking() {
                     <p className="mt-1 font-semibold text-stone-900">
                       {formatSearchDate(submittedRequest?.check_in || form.check_in)}－{formatSearchDate(submittedRequest?.check_out || form.check_out)}
                     </p>
-                    <p className="mt-1 text-xs text-stone-500">共 {submittedNightCount} 晚</p>
+                    <p className="mt-1 text-xs text-stone-500">{`共 ${submittedNightCount} 晚`}</p>
                   </div>
                   <div>
                     <p className="text-xs font-medium text-stone-500">入住人數</p>
@@ -2942,7 +2922,7 @@ export default function Booking() {
                     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-t border-[#f1e8dc] pt-4">
                       <div>
                         <p className="font-medium text-stone-700">{breakfastAddon.name}</p>
-                        <p className="mt-0.5 text-xs leading-5 text-stone-500">{submittedBreakfastAddonQuantity} 份</p>
+                        <p className="mt-0.5 text-xs leading-5 text-stone-500">{`${submittedBreakfastAddonQuantity} 份`}</p>
                       </div>
                       <p className="shrink-0 whitespace-nowrap font-semibold text-stone-900">{formatTwd(submittedBreakfastAddonTotal)}</p>
                     </div>
@@ -2954,7 +2934,7 @@ export default function Booking() {
                     {renderStep3AmountRow("總價", submittedTotal, undefined, true)}
                     {renderStep3AmountRow(`應付訂金 ${submittedDepositRatePercent ?? 30}%`, submittedDepositAmount)}
                     {renderStep3AmountRow(`尾款 ${submittedDepositRatePercent == null ? 70 : 100 - submittedDepositRatePercent}%`, submittedBalanceAmount)}
-                    {!submittedIsRoom && renderStep3AmountRow("一般住宿押金（入住時另收）", generalAccommodationDepositAmount)}
+                    {!submittedIsRoom && <GeneralAccommodationDepositRow />}
                     {submittedPetDepositAmount > 0 && renderStep3AmountRow("寵物押金（入住時另收）", submittedPetDepositAmount)}
                   </div>
                   {!submittedIsRoom && <p className="mt-3 text-xs leading-5 text-stone-500">{generalAccommodationDepositNotice}</p>}

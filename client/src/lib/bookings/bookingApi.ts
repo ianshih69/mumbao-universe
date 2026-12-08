@@ -84,6 +84,8 @@ export type BookingPricingBreakdownNight = {
   extraBedCount?: number;
   extraBedUnitPrice?: number;
   extraBedAmount?: number;
+  chargeableInfantCount?: number;
+  infantFeeUnitPrice?: number;
   chargeableChildCount?: number;
   childFeeUnitPrice?: number;
   childFeeAmount?: number;
@@ -175,6 +177,9 @@ export type BookingPricingResult = {
   childCount?: number;
   infantCount?: number;
   actualGuestCount?: number;
+  bedGuestCount?: number;
+  chargeableInfantCount?: number;
+  infantFeeUnitPrice?: number;
   chargeableChildCount?: number;
   childFeeUnitPrice?: number;
   nightlyChildFeeOriginalAmount?: number;

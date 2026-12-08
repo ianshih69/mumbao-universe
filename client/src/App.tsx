@@ -1,9 +1,12 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { updateMetadata } from "./i18n/seo";
 import { useClientReady } from "@/hooks/useClientReady";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Redirect, Route, Switch, useLocation } from "wouter";
+import { Redirect, Route, Router as BaseRouter, Switch, useLocation } from "wouter";
+import { languageFor } from "./i18n/locale";
+import { translate } from "./i18n/translate";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AdminLayout from "@/components/admin/AdminLayout";
 import FixedViewport from "@/components/utils/FixedViewport";
@@ -264,9 +267,21 @@ function Router() {
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
+  const [path] = useLocation();
+  const language = languageFor(path);
+  const base = language !== "zh-TW" ? "/" + language : /^\/zh-TW(?:\/|$)/.test(path) ? "/zh-TW" : "";
+  if (base && /^\/admin(?:\/|$)/.test(path.slice(base.length))) return <NotFound />;
+  return <BaseRouter base={base}><RoutedApp language={language} /></BaseRouter>;
+}
+
+function RoutedApp({language}: {language: ReturnType<typeof languageFor>}) {
   const clientReady = useClientReady();
   const [pathname] = useLocation();
   const isAdminRoute = pathname.startsWith("/admin");
+  useEffect(() => {
+    if (isAdminRoute) document.documentElement.lang = "zh-TW";
+    else updateMetadata(pathname, language);
+  }, [isAdminRoute, pathname, language]);
 
   return (
     <ErrorBoundary>
@@ -277,7 +292,7 @@ function App() {
       >
         <TooltipProvider>
           <CustomerAuthProvider>
-            {clientReady && <Toaster />}
+            {clientReady && <Toaster containerAriaLabel={isAdminRoute ? undefined : translate("通知", language)} />}
             <ScrollToTop />
             <Router />
             {clientReady && !isAdminRoute && <MumbaoChatLauncher />}

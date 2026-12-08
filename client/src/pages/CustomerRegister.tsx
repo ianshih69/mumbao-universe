@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useState } from "react";
 import { Eye, EyeOff, UserPlus } from "lucide-react";
 import { Link } from "wouter";
@@ -160,7 +161,7 @@ export default function CustomerRegister() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="rounded-full bg-white"
+                  className="max-w-full rounded-full bg-white"
                   disabled={isResendingVerification || resendCooldownSeconds > 0}
                   type="button"
                   onClick={handleResendVerification}
@@ -199,7 +200,7 @@ export default function CustomerRegister() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="rounded-full bg-white"
+                      className="max-w-full rounded-full bg-white"
                       disabled={isResendingVerification || resendCooldownSeconds > 0}
                       type="button"
                       onClick={handleResendVerification}

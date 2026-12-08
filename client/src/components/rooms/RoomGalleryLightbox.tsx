@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import type { ComponentProps, KeyboardEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";

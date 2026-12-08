@@ -1,3 +1,4 @@
+import { resolveBookingPetPlan, resolveSharedBedFees } from "../src/lib/bookings/bookingGuestRules.js";
 import { getServerEnv } from "./shopShared.js";
 import { roomInventoryEnabled, roomAvailability } from "./bookingRoomInventory.js";
 import { roomPricingEnabled, loadRoomPricingData } from "./bookingRoomPricing.js";
@@ -32,11 +33,10 @@ export async function quoteRoomStay(input, settings) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(roomId || "")) {
     fail(400, "invalid_room_id", "請選擇一間可入住的房間。");
   }
-  // Phase 3 has no room add-on tariffs. Never silently drop a charge.
+  // Breakfast is still a villa-only add-on. Room capacity includes all guests.
   let breakfast = input.breakfastAddons;
   if (typeof breakfast === "string") { try { breakfast = JSON.parse(breakfast); } catch { fail(400, "invalid_breakfast_addon", "加購資料不正確。"); } }
-  if (input.hasPets || input.dogUnder10kgCount || input.dog10To20kgCount || input.dogOver20kgCount
-    || (Array.isArray(breakfast) ? breakfast.some(x => Number(x?.quantity) !== 0) : breakfast != null && breakfast !== "")) {
+  if (Array.isArray(breakfast) ? breakfast.some(x => Number(x?.quantity) !== 0) : breakfast != null && breakfast !== "") {
     fail(400, "room_addons_not_configured", "單間加購尚未開放。");
   }
   const inventory = await roomAvailability(checkIn, checkOut, settings.allowVillaBooking);
@@ -51,14 +51,20 @@ export async function quoteRoomStay(input, settings) {
   const periods = [...new Set(snapshot.breakdown.map(n => n.ruleSetId))].map(id => data.periods.find(p => p.id === id));
   const rates = [...new Set(periods.map(p => Number(p?.deposit_rate)))];
   if (rates.length !== 1 || !Number.isFinite(rates[0]) || rates[0] <= 0 || rates[0] > 1) fail(409, "pricing_unavailable", "訂金設定不一致，請聯絡我們。");
-  const total = snapshot.total;
+  const sharedBed = resolveSharedBedFees({ children, infants, nights: snapshot.nights });
+  const pets = resolveBookingPetPlan({ ...input, nights: snapshot.nights });
+  if (input.hasPets && !pets.dogCount) fail(400, "missing_dog_counts", "請填寫狗狗重量級距數量。");
+  if (pets.dogCount && !settings.allowPets) fail(400, "pet_booking_disabled", "目前暫未開放攜帶寵物的線上申請。");
+  const total = snapshot.total + sharedBed.childFeeTotal + pets.petFeeTotal;
   const depositRate = rates[0];
   const depositAmount = roundMoney(total * depositRate);
   const room = { roomId, code: option.code, publicName: option.publicName, capacity: option.capacity };
   const breakdown = snapshot.breakdown.map(n => ({ ...n,
     base_price: n.basePrice, calendar_discount_rate: n.calendarDiscountRate,
     price_after_calendar_discount: n.priceAfterCalendarDiscount, stay_discount_rate: n.stayDiscountRate,
-    final_nightly_price: n.finalNightPrice, price: n.finalNightPrice,
+    final_nightly_price: n.finalNightPrice, adultLodgingAmount: n.finalNightPrice,
+    childFeeAmount: sharedBed.nightlyChildFeeOriginalAmount, petFeeAmount: pets.nightlyPetFeeAmount,
+    price: n.finalNightPrice + sharedBed.nightlyChildFeeOriginalAmount + pets.nightlyPetFeeAmount,
     dayType: new Date(n.date + "T00:00:00Z").getUTCDay() === 6 ? "holiday" : new Date(n.date + "T00:00:00Z").getUTCDay() === 5 ? "friday" : "weekday",
     dayTypeLabel: "單間", ruleSetName: data.periods.find(p => p.id === n.ruleSetId)?.name,
   }));
@@ -70,7 +76,7 @@ export async function quoteRoomStay(input, settings) {
       ruleSets: periods.map(p => ({ id: p.id, name: p.name, effectiveFrom: p.effective_from, effectiveTo: p.effective_to, depositRate: Number(p.deposit_rate) })),
       breakdown, subtotal: total, total, lodgingSubtotal: total, depositRate, depositAmount, balanceAmount: total - depositAmount,
       adultCount: adults, childCount: children, infantCount: infants, actualGuestCount: guestCount,
-      childFeeTotal: 0, petFeeTotal: 0, breakfastAddonTotal: 0,
+      ...sharedBed, ...pets, breakfastAddonTotal: 0,
     },
   };
 }

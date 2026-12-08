@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { currentLanguage } from "@/i18n/locale";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { AlertCircle, ArrowLeft, CheckCircle2, PackageSearch, Truck } from "lucide-react";
@@ -125,7 +127,7 @@ export default function OrderLookup() {
             Order Lookup
           </p>
           <h1 className="mt-2 font-serif text-4xl font-light tracking-wide">
-            訂單查詢
+            {currentLanguage() === "zh-TW" ? "訂單查詢" : "商城訂單查詢"}
           </h1>
           <p className="mt-2 text-sm text-stone-500">
             此頁只會顯示查詢連結對應的訂單，收件資料已做遮罩保護。
@@ -214,7 +216,7 @@ export default function OrderLookup() {
                   <dl className="mt-4 space-y-3 text-sm">
                     <div className="flex justify-between gap-4">
                       <dt className="text-stone-500">姓名</dt>
-                      <dd className="text-right font-medium text-stone-800">{order.customer.name || "-"}</dd>
+                      <dd translate="no" className="text-right font-medium text-stone-800">{order.customer.name || "-"}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-stone-500">電話</dt>
@@ -226,7 +228,7 @@ export default function OrderLookup() {
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-stone-500">地址</dt>
-                      <dd className="text-right font-medium text-stone-800">{order.customer.address || "-"}</dd>
+                      <dd translate="no" className="text-right font-medium text-stone-800">{order.customer.address || "-"}</dd>
                     </div>
                   </dl>
                 </div>

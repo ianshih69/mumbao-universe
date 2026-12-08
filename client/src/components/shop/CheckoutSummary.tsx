@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { formatMessage } from "@/i18n/translate";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { formatPrice, getVariantLabel } from "@/lib/shop/format";
@@ -32,9 +34,9 @@ export function CheckoutSummary({
           <div key={item.variantId} className="grid gap-2 text-sm">
             <div className="flex justify-between gap-3">
               <div className="min-w-0">
-                <p className="line-clamp-1 font-medium text-stone-900">{item.name}</p>
+                <p className="break-words font-medium text-stone-900">{item.name}</p>
                 <p className="mt-1 text-xs text-stone-500">
-                  {getVariantLabel(item.variantName, item.variantOption)} / {item.quantity} 件
+                  {formatMessage("{0} / {1} 件", getVariantLabel(item.variantName, item.variantOption), item.quantity)}
                 </p>
               </div>
               <span className="flex-none font-medium text-stone-700">

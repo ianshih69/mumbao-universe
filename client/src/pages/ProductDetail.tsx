@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useRoute } from "wouter";
 import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
@@ -19,6 +20,8 @@ export default function ProductDetail() {
   const [product, setProduct] = useState<ShopProduct | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [stockWarning, setStockWarning] = useState(false);
+  useEffect(() => setStockWarning(false), [selectedVariantId, quantity]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
@@ -84,7 +87,12 @@ export default function ProductDetail() {
 
   const addToCart = () => {
     if (!product || !selectedVariant) return;
-    addCartItem(product, selectedVariant, quantity);
+    if (!addCartItem(product, selectedVariant, quantity)) {
+      setAdded(false);
+      setStockWarning(true);
+      return;
+    }
+    setStockWarning(false);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
@@ -210,6 +218,7 @@ export default function ProductDetail() {
                 </div>
               </div>
 
+              {stockWarning && <p role="alert">加上購物車內的數量已超過目前庫存。</p>}
               <div className="flex flex-wrap items-center gap-4">
                 <QuantityStepper
                   value={quantity}

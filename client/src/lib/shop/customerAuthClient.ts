@@ -1,4 +1,5 @@
 import { createClient, type AuthError, type SupabaseClient } from "@supabase/supabase-js";
+import { unprefixed } from "../../i18n/locale";
 
 export const customerAuthStorageKey = "mumbao_customer_auth";
 export const customerAccountOrigin = "https://www.mumbao.tw";
@@ -131,8 +132,10 @@ export function getSafeAccountReturnTo(value: string | null | undefined, fallbac
   try {
     const url = new URL(trimmedValue, customerAccountOrigin);
     if (url.origin !== customerAccountOrigin) return fallback;
-    if (forbiddenCustomerReturnPathnames.has(url.pathname)) return fallback;
-    return `${url.pathname}${url.search}${url.hash}` || fallback;
+    // Wouter adds the current locale once. Re-check the normalized destination.
+    const path = unprefixed(url.pathname);
+    if (path.startsWith("//") || path.startsWith("/admin") || forbiddenCustomerReturnPathnames.has(path.replace(/\/$/, ""))) return fallback;
+    return `${path}${url.search}${url.hash}` || fallback;
   } catch {
     return fallback;
   }

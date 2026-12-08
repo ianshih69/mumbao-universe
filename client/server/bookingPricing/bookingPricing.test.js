@@ -306,15 +306,30 @@ describe("bookingPricing", () => {
       guestCount: 7,
       pricingGuestCount: 10,
       pricing: {
-        total: 25000,
-        chargeableChildCount: 0,
-        childFeeTotal: 0,
+        total: 26000,
+        chargeableChildCount: 2,
+        childFeeTotal: 1000,
         roomCountMin: 3,
         roomCountMax: 3,
         selectedRoomOptionId: "2q1d",
       },
     });
     expect(fiveAdultsTwoChildren.pricing.roomOptions).toHaveLength(1);
+  });
+
+  it.each([
+    [2, 0, 1, 0], [3, 0, 1, 300], [4, 0, 1, 600], [3, 1, 2, 1600], [0, 1, 1, 500],
+  ])("prices %i infants and %i children for %i nights below package headcount", async (infants, children, nights, fee) => {
+    const result = await quote({ adults: 2, infants, children, checkIn: "2026-11-02", checkOut: nights === 1 ? "2026-11-03" : "2026-11-04" });
+    expect(result.pricing.childFeeTotal).toBe(fee);
+    expect(result.pricing.total).toBe((nights === 1 ? 25000 : 48750) + fee);
+    expect(result.pricing.breakdown.map(n => n.childFeeAmount)).toEqual(Array(nights).fill(fee / nights));
+  });
+
+  it("counts beds separately from registered guests", async () => {
+    const q = await quote({ adults: 20, children: 1, packageType: "villa_18" });
+    expect(q.pricing).toMatchObject({ bedGuestCount: 20, actualGuestCount: 21, childFeeTotal: 500, total: 37100 });
+    expect((await quote({ adults: 21, packageType: "villa_18" })).pricing.reason).toBe("adult_count_exceeds_capacity");
   });
 
   it("calculates non-bed child fees without changing adult pricing rows or room plans", async () => {
@@ -324,14 +339,14 @@ describe("bookingPricing", () => {
       guestCount: 10,
       pricingGuestCount: 10,
       pricing: {
-        chargeableChildCount: 0,
-        childFeeTotal: 0,
+        chargeableChildCount: 2,
+        childFeeTotal: 1000,
         roomPlanHeadcount: 10,
         doubleBedCount: 5,
         roomCountMin: 3,
         roomCountMax: 4,
         selectedRoomOptionId: "2q1d",
-        total: 25000,
+        total: 26000,
       },
     });
     expect(caseA.pricing.roomOptions.map((option) => option.id)).toEqual(["2q1d", "1q3d"]);
@@ -342,40 +357,40 @@ describe("bookingPricing", () => {
       guestCount: 11,
       pricingGuestCount: 10,
       pricing: {
-        chargeableChildCount: 1,
+        chargeableChildCount: 3,
         childFeeUnitPrice: 500,
-        childFeeTotal: 500,
+        childFeeTotal: 1500,
         roomPlanHeadcount: 10,
         doubleBedCount: 5,
         roomCountMin: 3,
         roomCountMax: 4,
         selectedRoomOptionId: "2q1d",
-        total: 25500,
+        total: 26500,
       },
     });
     expect(caseB.pricing.roomOptions.map((option) => option.id)).toEqual(["2q1d", "1q3d"]);
     expect(caseB.pricing.breakdown[0]).toMatchObject({
       baseGuestCount: 10,
       basePrice: 25000,
-      chargeableChildCount: 1,
+      chargeableChildCount: 3,
       childFeeUnitPrice: 500,
-      childFeeAmount: 500,
+      childFeeAmount: 1500,
       roomPlanHeadcount: 10,
       doubleBedCount: 5,
       roomCountMin: 3,
       roomCountMax: 4,
-      price: 25500,
+      price: 26500,
     });
 
     const caseC = await quote({ adults: 8, children: 3, packageType: "villa_10", checkIn: "2026-11-05", checkOut: "2026-11-07" });
-    expect(caseC.pricing.childFeeTotal).toBe(975);
+    expect(caseC.pricing.childFeeTotal).toBe(3000);
 
     const caseD = await quote({ adults: 10, children: 3, packageType: "villa_10", checkIn: "2026-11-05", checkOut: "2026-11-07" });
     expect(caseD).toMatchObject({
       pricingGuestCount: 10,
       pricing: {
         chargeableChildCount: 3,
-        childFeeTotal: 2925,
+        childFeeTotal: 3000,
         roomPlanHeadcount: 10,
         doubleBedCount: 5,
         roomCountMin: 3,
@@ -715,7 +730,7 @@ describe("bookingPricing", () => {
     });
 
     expect(result.pricing.breakdown.map((night) => night.date)).toEqual(["2026-11-05", "2026-11-06"]);
-    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([36000, 40850]);
+    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([36000, 40900]);
     expect(result.pricing.breakdown).toEqual([
       expect.objectContaining({
         dayType: "weekday",
@@ -732,17 +747,17 @@ describe("bookingPricing", () => {
         basePrice: 42000,
         chargeableChildCount: 2,
         childFeeUnitPrice: 500,
-        childFeeAmount: 950,
+        childFeeAmount: 1000,
         preDiscountPrice: 43000,
         discountType: "consecutive_stay_95",
         discountAmount: 2100,
-        price: 40850,
+        price: 40900,
       }),
     ]);
-    expect(result.pricing.childFeeTotal).toBe(1950);
-    expect(result.pricing.total).toBe(76850);
-    expect(result.pricing.depositAmount).toBe(23055);
-    expect(result.pricing.balanceAmount).toBe(53795);
+    expect(result.pricing.childFeeTotal).toBe(2000);
+    expect(result.pricing.total).toBe(76900);
+    expect(result.pricing.depositAmount).toBe(23070);
+    expect(result.pricing.balanceAmount).toBe(53830);
     expect(result.pricing.depositAmount + result.pricing.balanceAmount).toBe(result.pricing.total);
   });
 
@@ -885,19 +900,19 @@ describe("bookingPricing", () => {
       status: "resolved",
       pricingGuestCount: 10,
       pricing: {
-        total: 25500,
+        total: 26500,
         regularExtraAdultCount: 0,
         regularExtraAdultFeeTotal: 0,
-        chargeableChildCount: 1,
-        childFeeTotal: 500,
+        chargeableChildCount: 3,
+        childFeeTotal: 1500,
       },
     });
     expect(childOnlyExtra.pricing.breakdown[0]).toMatchObject({
       base10GuestRate: 25000,
       regularExtraAdultCount: 0,
       regularExtraAdultFeeAmount: 0,
-      childFeeAmount: 500,
-      price: 25500,
+      childFeeAmount: 1500,
+      price: 26500,
     });
   });
 
@@ -998,14 +1013,14 @@ describe("bookingPricing", () => {
       checkIn: "2026-11-05",
       checkOut: "2026-11-07",
     });
-    expect(twentyAdults.pricing.breakdown.map((night) => night.price)).toEqual([41100, 45695]);
+    expect(twentyAdults.pricing.breakdown.map((night) => night.price)).toEqual([41100, 45920]);
     expect(twentyAdults.pricing.extraAdultFeeTotal).toBe(3200);
-    expect(twentyAdults.pricing.childFeeTotal).toBe(8775);
-    expect(twentyAdults.pricing.total).toBe(86795);
+    expect(twentyAdults.pricing.childFeeTotal).toBe(9000);
+    expect(twentyAdults.pricing.total).toBe(87020);
     expect(twentyAdults.pricing.depositAmount + twentyAdults.pricing.balanceAmount).toBe(twentyAdults.pricing.total);
   });
 
-  it("applies consecutive-stay discount to both adult lodging and non-bed child fees", async () => {
+  it("applies the consecutive-stay discount to lodging, not to shared-bed fees", async () => {
     const result = await quote({
       adults: 8,
       children: 3,
@@ -1020,34 +1035,34 @@ describe("bookingPricing", () => {
         dayType: "weekday",
         baseGuestCount: 10,
         basePrice: 25000,
-        chargeableChildCount: 1,
+        chargeableChildCount: 3,
         childFeeUnitPrice: 500,
-        childFeeAmount: 500,
-        preDiscountPrice: 25500,
+        childFeeAmount: 1500,
+        preDiscountPrice: 26500,
         discountType: null,
         discountRate: 1,
         discountAmount: 0,
-        price: 25500,
+        price: 26500,
       }),
       expect.objectContaining({
         date: "2026-11-03",
         dayType: "weekday",
         baseGuestCount: 10,
         basePrice: 25000,
-        chargeableChildCount: 1,
+        chargeableChildCount: 3,
         childFeeUnitPrice: 500,
-        childFeeAmount: 475,
-        preDiscountPrice: 25500,
+        childFeeAmount: 1500,
+        preDiscountPrice: 26500,
         discountType: "consecutive_stay_95",
         discountRate: 0.95,
         discountAmount: 1250,
-        price: 24225,
+        price: 25250,
       }),
     ]);
-    expect(result.pricing.childFeeTotal).toBe(975);
-    expect(result.pricing.total).toBe(49725);
-    expect(result.pricing.depositAmount).toBe(14918);
-    expect(result.pricing.balanceAmount).toBe(34807);
+    expect(result.pricing.childFeeTotal).toBe(3000);
+    expect(result.pricing.total).toBe(51750);
+    expect(result.pricing.depositAmount).toBe(15525);
+    expect(result.pricing.balanceAmount).toBe(36225);
     expect(result.pricing.depositAmount + result.pricing.balanceAmount).toBe(result.pricing.total);
   });
 
@@ -1070,29 +1085,29 @@ describe("bookingPricing", () => {
 
     expect(result.pricing.breakdown.map((night) => night.adultLodgingAmount)).toEqual([25000, 30400, 37050, 23750]);
     expect(result.pricing.breakdown.map((night) => night.petFeeOriginalAmount)).toEqual([2500, 2500, 2500, 2500]);
-    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([2500, 2375, 2375, 2375]);
-    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([27500, 32775, 39425, 26125]);
+    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([2500, 2500, 2500, 2500]);
+    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([27500, 32900, 39550, 26250]);
     expect(result.pricing).toMatchObject({
       dogUnder10kgCount: 1,
       dog10To20kgCount: 1,
       dogOver20kgCount: 1,
       dogCount: 3,
       nightlyPetFeeAmount: 2500,
-      discountedNightlyPetFeeAmount: 2375,
+      discountedNightlyPetFeeAmount: 2500,
       petFeeOriginalTotal: 10000,
-      petFeeDiscountTotal: 375,
-      petFeeTotal: 9625,
+      petFeeDiscountTotal: 0,
+      petFeeTotal: 10000,
       petDepositAmount: 3000,
-      total: 125825,
-      depositAmount: 37748,
-      balanceAmount: 88077,
+      total: 126200,
+      depositAmount: 37860,
+      balanceAmount: 88340,
     });
     expect(result.pricing.depositAmount + result.pricing.balanceAmount).toBe(result.pricing.total);
-    expect(result.pricing.total + result.pricing.petDepositAmount).toBe(128825);
+    expect(result.pricing.total + result.pricing.petDepositAmount).toBe(129200);
     expect(result.pricing.petFeeBreakdown).toEqual([
-      expect.objectContaining({ key: "under10kg", count: 1, unitPrice: 500, total: 1925 }),
-      expect.objectContaining({ key: "mid10to20kg", count: 1, unitPrice: 800, total: 3080 }),
-      expect.objectContaining({ key: "over20kg", count: 1, unitPrice: 1200, total: 4620 }),
+      expect.objectContaining({ key: "under10kg", count: 1, unitPrice: 500, total: 2000 }),
+      expect.objectContaining({ key: "mid10to20kg", count: 1, unitPrice: 800, total: 3200 }),
+      expect.objectContaining({ key: "over20kg", count: 1, unitPrice: 1200, total: 4800 }),
     ]);
   });
 
@@ -1103,18 +1118,18 @@ describe("bookingPricing", () => {
       dogOver20kgCount: 1,
     });
 
-    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([1200, 1140]);
-    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([26200, 24890]);
+    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([1200, 1200]);
+    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([26200, 24950]);
     expect(result.pricing).toMatchObject({
       dogOver20kgCount: 1,
       dogCount: 1,
       nightlyPetFeeAmount: 1200,
-      discountedNightlyPetFeeAmount: 1140,
-      petFeeTotal: 2340,
+      discountedNightlyPetFeeAmount: 1200,
+      petFeeTotal: 2400,
       petDepositAmount: 3000,
-      total: 51090,
-      depositAmount: 15327,
-      balanceAmount: 35763,
+      total: 51150,
+      depositAmount: 15345,
+      balanceAmount: 35805,
     });
     expect(result.pricing.depositAmount + result.pricing.balanceAmount).toBe(result.pricing.total);
   });
@@ -1149,9 +1164,9 @@ describe("bookingPricing", () => {
     });
 
     expect(result.pricing.breakdown.map((night) => night.adultLodgingAmount)).toEqual([35800, 40660, 47310, 34010]);
-    expect(result.pricing.breakdown.map((night) => night.childFeeAmount)).toEqual([3500, 3325, 3325, 3325]);
-    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([1800, 1710, 1710, 1710]);
-    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([41100, 45695, 52345, 39045]);
+    expect(result.pricing.breakdown.map((night) => night.childFeeAmount)).toEqual([3500, 3500, 3500, 3500]);
+    expect(result.pricing.breakdown.map((night) => night.petFeeAmount)).toEqual([1800, 1800, 1800, 1800]);
+    expect(result.pricing.breakdown.map((night) => night.price)).toEqual([41100, 45960, 52610, 39310]);
     expect(result.pricing.breakdown.map((night) => night.discountType)).toEqual([
       null,
       "consecutive_stay_95",
@@ -1164,12 +1179,12 @@ describe("bookingPricing", () => {
         extraAdultCount: 1,
         extraAdultFeeTotal: 3200,
         chargeableChildCount: 7,
-        childFeeTotal: 13475,
-        petFeeTotal: 6930,
+        childFeeTotal: 14000,
+        petFeeTotal: 7200,
         petDepositAmount: 3000,
-        total: 178185,
-        depositAmount: 53456,
-        balanceAmount: 124729,
+        total: 178980,
+        depositAmount: 53694,
+        balanceAmount: 125286,
       },
     });
     expect(result.pricing.depositAmount + result.pricing.balanceAmount).toBe(result.pricing.total);

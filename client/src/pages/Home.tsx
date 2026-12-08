@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -12,9 +13,9 @@ import { consumeCustomerEmailVerificationSuccessNotice } from "@/lib/shop/custom
 
 const enableCruisingMascot =
   import.meta.env.NEXT_PUBLIC_ENABLE_CRUISING_MASCOT === "true";
-const homeSeoTitle =
+export const homeSeoTitle =
   "慢慢蒔光 STime Villa｜宜蘭包棟民宿・慢寶宇宙主題住宿";
-const homeSeoDescription =
+export const homeSeoDescription =
   "慢慢蒔光 STime Villa 位於宜蘭員山，是以慢寶宇宙 MUMBAO Universe 原創 IP 與十二星座房型打造的主題包棟民宿，提供寵物友善住宿，適合家庭旅行、好友聚會與多人包棟。";
 const homeSocialDescription =
   "慢慢蒔光 STime Villa 位於宜蘭員山，是以慢寶宇宙 MUMBAO Universe 原創 IP 與十二星座房型打造的主題包棟民宿，提供寵物友善住宿，適合家庭旅行、好友聚會與多人包棟。";

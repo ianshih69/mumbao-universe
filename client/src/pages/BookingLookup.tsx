@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, Search } from "lucide-react";

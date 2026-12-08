@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Search, ShoppingBag, Sparkles } from "lucide-react";
@@ -7,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { fetchShopProducts } from "@/lib/shop/api";
 import type { ShopProduct } from "@/lib/shop/types";
+import { currentLanguage } from "@/i18n/locale";
+import { formatMessage, translate } from "@/i18n/translate";
 
 const categoryTabs = ["全部", "明信片", "杯墊", "版畫", "房內小物", "慢寶周邊"];
 const sortOptions = [
@@ -33,17 +36,14 @@ function productMatchesSearch(product: ShopProduct, query: string) {
   const normalizedQuery = query.trim().toLowerCase();
   if (!normalizedQuery) return true;
 
-  const variantText = product.variants
-    .map((variant) => `${variant.variant_name} ${variant.variant_option || ""}`)
-    .join(" ");
   const searchableText = [
     product.name,
     product.subtitle,
     product.description,
     product.category,
-    variantText,
+    ...product.variants.flatMap(variant => [variant.variant_name, variant.variant_option]),
   ]
-    .filter(Boolean)
+    .flatMap(value => value ? [value, translate(value)] : [])
     .join(" ")
     .toLowerCase();
 
@@ -75,6 +75,7 @@ function sortProducts(products: ShopProduct[], sort: SortValue) {
 }
 
 export default function Shop() {
+  const language = currentLanguage();
   const [products, setProducts] = useState<ShopProduct[]>([]);
   const [activeCategory, setActiveCategory] = useState("全部");
   const [search, setSearch] = useState("");
@@ -114,7 +115,7 @@ export default function Shop() {
     );
 
     return sortProducts(filteredProducts, sort);
-  }, [activeCategory, products, search, sort]);
+  }, [activeCategory, products, search, sort, language]);
 
   return (
     <div className="min-h-screen bg-[#f8f3eb] text-stone-900">
@@ -186,11 +187,11 @@ export default function Shop() {
           <div className="mb-4 flex flex-col gap-3 border-b border-[#f0e5d7] pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-stone-800">
-                共 {visibleProducts.length} 件商品
+                {formatMessage("共 {0} 件商品", visibleProducts.length)}
               </p>
               <p className="mt-1 text-xs text-stone-500">
                 {activeCategory === "全部" ? "全部分類" : activeCategory}
-                {search.trim() ? ` / 搜尋「${search.trim()}」` : ""}
+                {search.trim() && <span translate="no"> {formatMessage("/ 搜尋「{0}」", search.trim())}</span>}
               </p>
             </div>
 

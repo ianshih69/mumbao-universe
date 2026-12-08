@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 import { motion } from "framer-motion";

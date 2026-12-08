@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, type ReactNode } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "wouter";
@@ -9,10 +10,11 @@ import {
 } from "@/components/ui/accordion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { dogStayPolicy, sharedBedPolicy, villaCapacityPolicy } from "@/data/stayGuide";
 
-const wholeHouseSeoTitle =
+export const wholeHouseSeoTitle =
   "宜蘭多人包棟民宿｜10～20人・KTV・烤肉・麻將｜慢慢蒔光 STime Villa";
-const wholeHouseSeoDescription =
+export const wholeHouseSeoDescription =
   "慢慢蒔光 STime Villa 位於宜蘭員山，提供10～20人多人包棟住宿，適合家庭、好友與團體旅行。了解住宿安排、KTV、麻將、烤肉、公共空間、停車與狗狗入住資訊。";
 const wholeHouseCanonicalUrl = "https://www.mumbao.tw/stay/whole-house";
 const wholeHouseRobotsContent = "noindex,follow";
@@ -78,7 +80,7 @@ const familyNeeds = [
   },
   {
     title: "孩子",
-    description: "兒童住宿會依實際年齡與住宿方式確認，訂房前可先提供同行孩童年齡。",
+    description: sharedBedPolicy,
   },
   {
     title: "長輩",
@@ -91,7 +93,7 @@ const faqs = [
   {
     question: "慢慢蒔光適合幾人包棟？",
     answer:
-      "目前以 10～20 人多人包棟為主要住宿方式。實際住宿安排會依入住人數與同行組成確認。",
+      "目前以 10～20 人多人包棟為主要住宿方式。實際住宿安排會依入住人數與同行組成確認。" + "\n" + villaCapacityPolicy,
   },
   {
     question: "有 KTV 嗎？",
@@ -108,12 +110,15 @@ const faqs = [
   },
   {
     question: "可以帶狗狗入住嗎？",
-    answer:
-      "可以。慢慢蒔光開放狗狗依規定入住，大型犬也可以同行。入住前請先告知狗狗數量與體型。",
+    answer: dogStayPolicy,
   },
   {
     question: "可以停幾台車？",
     answer: "館內停車空間一般車輛約可停放 8 台，實際仍依車型與當日停放方式為準。",
+  },
+  {
+    question: "不佔床兒童如何計費？",
+    answer: sharedBedPolicy,
   },
   {
     question: "帶小孩或長輩一起入住適合嗎？",
@@ -394,9 +399,9 @@ export default function WholeHouse() {
             />
             <div className="order-2 space-y-8 lg:order-none">
               <SectionIntro eyebrow="DOG FRIENDLY STAY" title="狗狗也可以一起來" align="left">
-                <p>慢慢蒔光開放狗狗依規定入住，大型犬也可以一起旅行。</p>
+                <p>{dogStayPolicy}</p>
                 <p>
-                  入住前請先確認狗狗數量與體型，並遵守館內寵物入住規範，讓人與狗狗都能舒服地享受這段旅程。
+                  請遵守館內寵物入住規範，讓人與狗狗都能舒服地享受這段旅程。
                 </p>
                 <p>
                   館內可提供寵物圍籬、食碗、水碗與睡墊，實際依現場數量為準；狗狗慣用用品建議自行攜帶。

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Link } from "wouter";
 import { MumbaoChat } from "@/components/ai/MumbaoChat";
 

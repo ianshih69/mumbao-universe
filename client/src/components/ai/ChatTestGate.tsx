@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 export const chatTestLockedEvent = "mumbao-chat-test-locked";

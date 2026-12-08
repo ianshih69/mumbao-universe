@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Link } from "wouter";
 import { ShoppingBag, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";

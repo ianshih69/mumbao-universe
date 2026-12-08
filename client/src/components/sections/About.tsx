@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { aboutOriginContent } from "@/data/aboutContent";

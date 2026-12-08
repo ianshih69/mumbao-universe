@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { VisitorPage } from "@/components/layout/VisitorPage";
 import { stayGuideTitle, stayGuideIntroduction, stayGuideSections } from "@/data/stayGuide";
 import { stayGuideSeo } from "@/lib/publicPageSeo";

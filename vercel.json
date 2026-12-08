@@ -5,6 +5,16 @@
   "rewrites": [
     { "source": "/stay-guide", "destination": "/stay-guide/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {"source":"/","destination":"/index.html"},
+    {"source":"/:lang(en|ja|ko)","destination":"/:lang/index.html"},
+    {"source":"/:page(about|privacy|terms|data-deletion|facilities|mumbao|rooms|stay-guide|contact|news)","destination":"/:page/index.html"},
+    {"source":"/:lang(en|ja|ko)/:page(about|privacy|terms|data-deletion|facilities|mumbao|rooms|stay-guide|contact|news)","destination":"/:lang/:page/index.html"},
+    {"source":"/stay/whole-house","destination":"/stay/whole-house/index.html"},
+    {"source":"/:lang(en|ja|ko)/stay/whole-house","destination":"/:lang/stay/whole-house/index.html"},
+    {"source":"/:lang(en|ja|ko)/rooms/:slug(room-521-yunxin|room-360-senguang|room-530-nuanjin|room-666-anhe|room-888-xinghuo)","destination":"/:lang/rooms/:slug/index.html"},
+    {"source":"/news/:slug(mumbao-universe-goes-global|private-event-and-production-venue|mumbao-ip-copyright|mumbao-universe-starry-fashion-exhibition-2026|mumbao-line-stickers-coming-soon|stime-villa-summer-preview-preparation|mumbao-goods-coming-soon|stime-villa-website-updates)","destination":"/news/:slug/index.html"},
+    {"source":"/:lang(en|ja|ko)/news/:slug(mumbao-universe-goes-global|private-event-and-production-venue|mumbao-ip-copyright|mumbao-universe-starry-fashion-exhibition-2026|mumbao-line-stickers-coming-soon|stime-villa-summer-preview-preparation|mumbao-goods-coming-soon|stime-villa-website-updates)","destination":"/:lang/news/:slug/index.html"},
+    {"source":"/rooms/:slug(room-521-yunxin|room-360-senguang|room-530-nuanjin|room-666-anhe|room-888-xinghuo)","destination":"/rooms/:slug/index.html"},
+    { "source": "/((?!api(?:/|$)).*)", "destination": "/spa.html" }
   ]
 }

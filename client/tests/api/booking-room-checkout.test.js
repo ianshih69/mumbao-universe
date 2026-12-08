@@ -24,7 +24,7 @@ beforeEach(()=>{
  stored=null;enabled=true;capacity=2;base=4900;conflict=false;
  inventory={roomBookingEnabled:true,villaBookable:true,roomBookable:true,availableRoomOptions:[{roomId,code:"S521",publicName:"雲心 S521"}]};
  supabaseRequest.mockImplementation(async(path,options)=>{
-   if(path.startsWith("/booking_settings"))return[{allow_room_booking:enabled,allow_villa_booking:true,booking_window_months:6}];
+   if(path.startsWith("/booking_settings"))return[{allow_pets:true,allow_room_booking:enabled,allow_villa_booking:true,booking_window_months:6}];
    if(path.startsWith("/booking_price_rule_sets"))return[{id:period,is_active:true,effective_from:"2026-11-01",effective_to:"2027-12-31",deposit_rate:.3}];
    if(path.startsWith("/booking_rooms"))return[{id:roomId,capacity}];
    if(path.startsWith("/booking_room_pricing_settings"))return[{rule_set_id:period,room_weekday_discount_rate:.8,room_weekend_discount_rate:.9}];
@@ -48,6 +48,21 @@ beforeEach(()=>{
 });
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();vi.unstubAllEnvs();});
 describe("actual room message-free booking handler",()=>{
+ it.each(["room","villa"])("blocks hosted %s submissions before reading settings or holding inventory",async stay_type=>{
+   vi.stubEnv("VERCEL_ENV","production");
+   const response=await call("request",{...stay,stay_type});
+   expect(response.statusCode).toBe(403);
+   expect(response.payload.error).toBe("booking_under_construction");
+   expect(supabaseRequest).not.toHaveBeenCalled();
+   expect(supabaseRpc).not.toHaveBeenCalled();
+ });
+ it("keeps hosted quotes read-only even without VERCEL_ENV",async()=>{
+   vi.stubEnv("VERCEL_ENV",undefined);
+   vi.stubEnv("VERCEL","1");
+   expect((await call("quote",stay)).statusCode).toBe(200);
+   expect((await call("request",stay)).statusCode).toBe(403);
+   expect(stored).toBeNull();
+ });
  it.each(["settings", "inventory", "pricing", "checkout"])("public room UI fails closed when %s is off",async gate=>{
    if(gate === "settings") enabled=false;
    else vi.stubEnv(`BOOKING_ROOM_${gate.toUpperCase()}_ENABLED`,"false");
@@ -61,6 +76,16 @@ describe("actual room message-free booking handler",()=>{
      expect(day.villaBookable).toBe(true);
    }
    expect(supabaseRequest.mock.calls.some(([path])=>path.startsWith("/booking_room_rates"))).toBe(false);
+ });
+ it("reprices shared beds and dogs at the handler before requesting a hold", async()=>{
+   capacity=5;
+   const party={...stay,children:1,infants:2,dog_under_10kg_count:1,dog_10_to_20kg_count:1};
+   const quote=await call("quote",party);
+   expect(quote.payload.pricing).toMatchObject({childFeeTotal:1000,petFeeTotal:2600,total:11244,depositAmount:3373,balanceAmount:7871});
+   const request=await call("request",{...party,has_pets:true,guest_count:5,quoted_total:1});
+   expect(request.statusCode).toBe(200);
+   expect(stored).toMatchObject({guest_count:5,quoted_total:11244,pet_count:2,
+     pricing_breakdown:{childFeeTotal:1000,petFeeTotal:2600,petDepositAmount:3000}});
  });
  it("all public room capabilities return when all checkout gates are on",async()=>{
    const calendar=await call("calendar",{from:"2026-11-02",guestCount:2});

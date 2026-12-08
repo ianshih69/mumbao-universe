@@ -1,0 +1,59 @@
+{
+  "Navigation Menu": ["Navigation menu","ナビゲーションメニュー","탐색 메뉴"],
+  "您造訪的頁面不存在或已移動，": ["This page could not be found or may have moved.", "お探しのページが見つかりません。", "찾으시는 페이지가 없거나 이동되었습니다."],
+  "請返回慢慢蒔光 STime Villa 官方網站繼續瀏覽。": ["Please return to the STime Villa homepage to continue browsing.", "引き続き、STime Villa公式サイトのトップページからご覧ください。", "STime Villa 공식 홈페이지로 돌아가 계속 둘러보세요."],
+  "Create Account": ["Create account","新規会員登録","회원 가입"],
+  "View Room": ["View room","客室を詳しく見る","객실 자세히 보기"],
+  "Exhibition": ["Exhibition","展覧会","전시"],
+  "News": ["News","お知らせ","새 소식"],
+  "Goods": ["Goods","グッズ","굿즈"],
+  "Guests": ["Guests","名様","명"],
+  "Preview": ["Preview","予告","미리 보기"],
+  "STime Villa Booking": ["STime Villa Booking","STime Villa ご予約","STime Villa 예약"],
+  "MUMBAO SHOP": ["MUMBAO SHOP","MUMBAOショップ","MUMBAO 스토어"],
+  "Start Your Journey": ["Start your journey","旅を始める","여행 시작하기"],
+  "Warm Cabin Night": ["Warm cabin at night","夜のあたたかなコテージ","따뜻한 불빛이 있는 밤의 오두막"],
+  "前往第 {0} 張投影片": ["Go to slide {0}","スライド{0}へ","{0}번 슬라이드로 이동"],
+  "通知": ["Notifications","通知","알림"],
+  "Member Registration": ["Member Registration","会員登録","회원 가입"],
+  "SUMMARY": ["Summary","お見積もり","요약"],
+  "DETAILS": ["Details","詳細","상세 정보"],
+  "訂單管理": ["Manage your booking", "予約の管理", "예약 관리"],
+  "問慢寶": ["Ask MUMBAO","MUMBAOに聞く","MUMBAO에게 묻기"],
+  "商城訂單查詢": ["Order lookup", "注文照会", "스토어 주문 조회"],
+  "訂單完成": ["Order complete","ご注文完了","주문 완료"],
+  "找不到頁面": ["Page not found","ページが見つかりません","페이지를 찾을 수 없습니다"],
+  "慢寶宇宙": ["MUMBAO Universe","MUMBAOユニバース","MUMBAO 유니버스"],
+  "Email": ["Email","メールアドレス","이메일"],
+  "My Booking": ["My Booking","ご予約内容","내 예약"],
+  "Member Login": ["Member Login","会員ログイン","회원 로그인"],
+  "Member Center": ["Member Center","マイページ","마이페이지"],
+  "Profile": ["Profile","プロフィール","프로필"],
+  "Password Reset": ["Password Reset","パスワードの再設定","비밀번호 재설정"],
+  "Reset Password": ["Reset Password","パスワードの再設定","비밀번호 재설정"],
+  "雲心 S521 是慢慢蒔光 STime Villa 的雙子 × 水瓶主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受屬於雙子與水瓶的自由靈感。": [
+    "Discover 雲心 S521, the Gemini and Aquarius room at STime Villa in Yuanshan, Yilan. Art inspired by the MUMBAO Universe and the twelve zodiac signs captures the free spirit of Gemini and Aquarius.",
+    "宜蘭・員山のSTime Villa、雲心 S521。MUMBAOユニバースと12星座のアートに、ふたご座とみずがめ座の自由な発想が息づくお部屋です。",
+    "대만 이란현 위안산향에 있는 STime Villa의 雲心 S521은 쌍둥이자리와 물병자리를 테마로 한 객실입니다. MUMBAO 유니버스와 열두 별자리 작품 속에서 두 별자리가 전하는 자유로운 영감을 느껴 보세요."
+  ],
+  "畫雲 S360 是慢慢蒔光 STime Villa 的天蠍 × 雙魚主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山展開帶有夢境與想像的住宿體驗。": [
+    "Step into 畫雲 S360, the Scorpio and Pisces room at STime Villa in Yuanshan, Yilan. Art inspired by the MUMBAO Universe and the twelve zodiac signs sets the scene for a stay filled with dreams and imagination.",
+    "宜蘭・員山のSTime Villa、畫雲 S360。MUMBAOユニバースと12星座の作品を通じて、さそり座とうお座の夢と想像の世界へ。",
+    "대만 이란현 위안산향에 있는 STime Villa의 畫雲 S360은 전갈자리와 물고기자리를 테마로 한 객실입니다. MUMBAO 유니버스와 열두 별자리 작품에 둘러싸여 꿈과 상상으로 가득한 밤을 보내세요."
+  ],
+  "雲間 S530 是慢慢蒔光 STime Villa 的處女 × 射手主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受細膩與自由交會的住宿空間。": [
+    "In 雲間 S530, the Virgo and Sagittarius room at STime Villa in Yuanshan, Yilan, Virgo’s eye for detail meets Sagittarius’s free spirit in art inspired by the MUMBAO Universe and the twelve zodiac signs.",
+    "宜蘭・員山のSTime Villa、雲間 S530。MUMBAOユニバースと12星座のアートに、おとめ座の繊細さといて座の自由さが響き合います。",
+    "대만 이란현 위안산향에 있는 STime Villa의 雲間 S530은 처녀자리와 사수자리를 테마로 한 객실입니다. MUMBAO 유니버스와 열두 별자리 작품 속에서 섬세함과 자유로움이 만나는 공간을 경험해 보세요."
+  ],
+  "牧雲 S666 是慢慢蒔光 STime Villa 的牡羊 × 獅子主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受熱情、自信與勇氣交織的住宿氛圍。": [
+    "Stay in 牧雲 S666, the Aries and Leo room at STime Villa in Yuanshan, Yilan. Art inspired by the MUMBAO Universe and the twelve zodiac signs fills the room with passion, confidence and courage.",
+    "宜蘭・員山のSTime Villa、牧雲 S666。MUMBAOユニバースと12星座のアートに、おひつじ座としし座の情熱、自信、勇気が溶け合います。",
+    "대만 이란현 위안산향에 있는 STime Villa의 牧雲 S666은 양자리와 사자자리를 테마로 한 객실입니다. MUMBAO 유니버스와 열두 별자리 작품 속에서 열정과 자신감, 용기가 어우러진 분위기를 느껴 보세요."
+  ],
+  "雲容 S888 是慢慢蒔光 STime Villa 的天秤 × 金牛主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受美感、平衡與慢生活交織的住宿空間。": [
+    "Explore 雲容 S888, the Libra and Taurus room at STime Villa in Yuanshan, Yilan. The MUMBAO Universe and the twelve zodiac signs inspire a space devoted to beauty, balance and a slower pace of life.",
+    "宜蘭・員山のSTime Villa、雲容 S888。MUMBAOユニバースと12星座のアートに、てんびん座とおうし座の美意識、調和、ゆったりした暮らしが織り込まれています。",
+    "대만 이란현 위안산향에 있는 STime Villa의 雲容 S888은 천칭자리와 황소자리를 테마로 한 객실입니다. MUMBAO 유니버스와 열두 별자리 작품에 둘러싸여 아름다움과 균형, 느긋한 일상의 여유를 만끽해 보세요."
+  ]
+}

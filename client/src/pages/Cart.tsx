@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ShoppingBag } from "lucide-react";

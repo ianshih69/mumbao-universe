@@ -180,7 +180,7 @@ function localApiPlugin() {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   for (const name of [
@@ -201,7 +201,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [localApiPlugin(), react(), tailwindcss(), vitePluginManusRuntime(), publicPagesPrerender(), facilitiesPhotosPlugin()],
+    plugins: [localApiPlugin(), react(), tailwindcss(), command === "serve" && vitePluginManusRuntime(), publicPagesPrerender(), facilitiesPhotosPlugin()],
     envPrefix: ["VITE_", "NEXT_PUBLIC_"],
     resolve: {
       alias: {

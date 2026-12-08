@@ -1,0 +1,17 @@
+{
+  "慢慢蒔光 villa 主視覺": ["The white exterior of STime Villa", "STime Villaの白い外観", "STime Villa의 하얀 외관"],
+  "✨ 沉浸式十二星座空間": ["Spaces inspired by the twelve zodiac signs", "12星座の世界に浸る空間", "열두 별자리를 테마로 한 공간"],
+  "☕ 慢靈魂迎賓下午茶": ["Welcome afternoon tea", "ウェルカムアフタヌーンティー", "웰컴 애프터눈 티"],
+  "🎤 極致歡唱 KTV": ["Karaoke lounge", "カラオケラウンジ", "노래방 시설을 갖춘 거실"],
+  "🀄 沉浸式麻將房": ["MUMBAO mahjong room", "MUMBAOの麻雀ルーム", "MUMBAO 테마 마작방"],
+  "🍳 美拉德中古奶油餐廚": ["Vintage kitchen and dining room in caramel and cream", "キャラメルとクリーム色のヴィンテージダイニングキッチン", "캐러멜과 크림색이 어우러진 빈티지 주방과 다이닝룸"],
+  "👶 親子與長輩的溫柔降落": ["Amenities for families and older guests", "お子様連れやご年配の方のための設備", "아이 동반 가족과 어르신을 위한 편의시설"],
+  "🛸 登陸限定！星際旅客火箭筒 Mini 吧": ["Space Traveler’s Rocket Minibar", "宇宙旅行者のロケット型ミニバー", "우주 여행자를 위한 로켓 미니바"],
+  "🎁 宇宙的雙向奔赴｜專屬藏家禮": ["Exclusive collector’s gift", "コレクター限定ギフト", "컬렉터 한정 선물"],
+  "💦 慢寶夏日水上藝術雙池": ["MUMBAO’s two summer art pools", "MUMBAOの夏を彩る2つのアートプール", "MUMBAO 여름 아트 풀 2곳"],
+  "🐾 頂級寵物友善": ["Amenities for pets", "ペット用アメニティ", "반려동물용 편의용품"],
+  "{0}照片 {1}": ["{0}, photo {1}", "{0}の写真 {1}", "{0} 사진 {1}"],
+  "放大照片：{0}照片 {1}": ["Enlarge photo {1}: {0}", "写真を拡大：{0}の写真 {1}", "사진 확대: {0} 사진 {1}"],
+  "點擊放大；放大照片：{0}照片 {1}": ["Tap to enlarge photo {1}: {0}", "タップして拡大：{0}の写真 {1}", "눌러서 확대: {0} 사진 {1}"],
+  "查看全部 {0} 張照片；放大照片：{1}照片 {2}": ["View all {0} photos. Enlarge photo {2}: {1}", "全{0}枚を見る。写真を拡大：{1}の写真 {2}", "사진 {0}장 모두 보기. 사진 확대: {1} 사진 {2}"]
+}

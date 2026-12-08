@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion, useReducedMotion } from "framer-motion";

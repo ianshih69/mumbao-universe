@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { useEffect } from "react";
 import { useRoute } from "wouter";
 import { ArrowLeft } from "lucide-react";
@@ -268,11 +270,14 @@ export default function RoomDetail() {
               </p>
             )}
 
-            {(!gallery || room.slug === "room-666-anhe") && <section className="space-y-3 rounded-[12px] bg-white/55 p-5 text-sm leading-[2] text-[#7f7064] md:p-6 md:text-base">
-              {sharedNotice.map((paragraph) => (
+            <section className="space-y-3 rounded-[12px] bg-white/55 p-5 text-sm leading-[2] text-[#7f7064] md:p-6 md:text-base">
+              <p>{roomCapacityPolicy}</p>
+              <p>{sharedBedPolicy}</p>
+              <p>{dogStayPolicy}</p>
+              {(!gallery || room.slug === "room-666-anhe") && sharedNotice.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </section>}
+            </section>
 
             <a
               href="/#rooms"

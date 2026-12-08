@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion"; // Added AnimatePresence

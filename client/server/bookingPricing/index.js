@@ -108,6 +108,9 @@ function guestPlanPricingDetails(guestPlan) {
     childCount: guestPlan.childCount,
     infantCount: guestPlan.infantCount,
     actualGuestCount: guestPlan.actualGuestCount,
+    bedGuestCount: guestPlan.bedGuestCount,
+    chargeableInfantCount: guestPlan.chargeableInfantCount,
+    infantFeeUnitPrice: guestPlan.infantFeeUnitPrice,
     chargeableChildCount: guestPlan.chargeableChildCount,
     childFeeUnitPrice: guestPlan.childFeeUnitPrice,
     childFeeTotal: guestPlan.childFeeTotal,
@@ -639,7 +642,7 @@ export async function calculateBookingQuote(input, options = {}) {
       Number.isFinite(adultBreakdownTargetPrice) &&
       Math.abs(base10GuestRate + regularExtraAdultFeeAmount - adultBreakdownTargetPrice) < 0.0001;
     const nightlyExtraAdultFeeAmount = pricingGuest.plan.extraAdultCount * bookingGuestRules.extraAdultUnitPrice;
-    const nightlyChildFeeOriginalAmount = pricingGuest.plan.chargeableChildCount * bookingGuestRules.childFeeUnitPrice;
+    const nightlyChildFeeOriginalAmount = pricingGuest.plan.nightlyChildFeeOriginalAmount;
     const adultLodgingPreDiscountAmount = basePrice + nightlyExtraAdultFeeAmount;
     const calendarDiscount = resolveCalendarDiscount({ date, ruleSet, specialDate, requestedDayType });
     if (!calendarDiscount.ok) {
@@ -652,13 +655,9 @@ export async function calculateBookingQuote(input, options = {}) {
     const adultLodgingAmount = hasConsecutiveStayDiscount
       ? roundMoney(priceAfterCalendarDiscount * discountRate)
       : priceAfterCalendarDiscount;
-    const nightlyChildFeeAmount = hasConsecutiveStayDiscount
-      ? roundMoney(nightlyChildFeeOriginalAmount * discountRate)
-      : nightlyChildFeeOriginalAmount;
-    const nightlyPetOriginalAmount = petPlan.nightlyPetFeeOriginalAmount ?? petPlan.nightlyPetFeeAmount;
-    const nightlyPetFeeAmount = hasConsecutiveStayDiscount
-      ? roundMoney(nightlyPetOriginalAmount * discountRate)
-      : nightlyPetOriginalAmount;
+    const nightlyChildFeeAmount = nightlyChildFeeOriginalAmount;
+    const nightlyPetOriginalAmount = petPlan.nightlyPetFeeAmount;
+    const nightlyPetFeeAmount = nightlyPetOriginalAmount;
     const nightTotal = adultLodgingAmount + nightlyChildFeeAmount + nightlyPetFeeAmount;
     const preDiscountPrice = adultLodgingPreDiscountAmount + nightlyChildFeeOriginalAmount + nightlyPetOriginalAmount;
     const discountAmount = priceAfterCalendarDiscount - adultLodgingAmount;
@@ -706,29 +705,23 @@ export async function calculateBookingQuote(input, options = {}) {
       extraBedAdultFeeAmount,
       extraBedCount: 0,
       extraBedAmount: 0,
+      chargeableInfantCount: pricingGuest.plan.chargeableInfantCount,
+      infantFeeUnitPrice: pricingGuest.plan.infantFeeUnitPrice,
       chargeableChildCount: pricingGuest.plan.chargeableChildCount,
       childFeeUnitPrice: bookingGuestRules.childFeeUnitPrice,
       childFeeOriginalAmount: nightlyChildFeeOriginalAmount,
       childFeeAmount: nightlyChildFeeAmount,
-      childFeeDiscountRate: discountRate,
-      childFeeDiscountType: hasConsecutiveStayDiscount ? consecutiveStayDiscountType : null,
+      childFeeDiscountRate: 1,
+      childFeeDiscountType: null,
       childFeeDiscountAmount,
       petFeeOriginalAmount: nightlyPetOriginalAmount,
       petFeeAmount: nightlyPetFeeAmount,
-      petFeeDiscountRate: discountRate,
-      petFeeDiscountType: hasConsecutiveStayDiscount ? consecutiveStayDiscountType : null,
+      petFeeDiscountRate: 1,
+      petFeeDiscountType: null,
       petFeeDiscountAmount,
-      petFeeBreakdown: petPlan.petFeeBreakdown.map((item) => {
-        const itemFinalAmount = hasConsecutiveStayDiscount ? roundMoney(item.nightlyAmount * discountRate) : item.nightlyAmount;
-        return {
-          ...item,
-          originalAmount: item.nightlyAmount,
-          discountType: hasConsecutiveStayDiscount ? consecutiveStayDiscountType : null,
-          discountRate,
-          discountAmount: item.nightlyAmount - itemFinalAmount,
-          total: itemFinalAmount,
-        };
-      }),
+      petFeeBreakdown: petPlan.petFeeBreakdown.map(item => ({
+        ...item, originalAmount: item.nightlyAmount, discountType: null, total: item.nightlyAmount,
+      })),
       dogUnder10kgCount: petPlan.dogUnder10kgCount,
       dog10To20kgCount: petPlan.dog10To20kgCount,
       dogOver20kgCount: petPlan.dogOver20kgCount,
@@ -780,8 +773,8 @@ export async function calculateBookingQuote(input, options = {}) {
   const childFeeTotal = breakdown.reduce((total, night) => total + (night.childFeeAmount || 0), 0);
   const childFeeOriginalTotal = breakdown.reduce((total, night) => total + (night.childFeeOriginalAmount || 0), 0);
   const childFeeDiscountTotal = childFeeOriginalTotal - childFeeTotal;
-  const nightlyChildFeeOriginalAmount = pricingGuest.plan.chargeableChildCount * bookingGuestRules.childFeeUnitPrice;
-  const discountedNightlyChildFeeAmount = roundMoney(nightlyChildFeeOriginalAmount * consecutiveStayDiscountRate);
+  const nightlyChildFeeOriginalAmount = pricingGuest.plan.nightlyChildFeeOriginalAmount;
+  const discountedNightlyChildFeeAmount = nightlyChildFeeOriginalAmount;
   const depositRate = depositRates[0];
   const depositAmount = roundMoney(subtotal * depositRate);
   const balanceAmount = subtotal - depositAmount;
@@ -815,7 +808,7 @@ export async function calculateBookingQuote(input, options = {}) {
       ...guestPlanPricingDetails(pricingGuest.plan),
       nightlyChildFeeOriginalAmount,
       discountedNightlyChildFeeAmount,
-      childFeeDiscountRate: consecutiveStayDiscountRate,
+      childFeeDiscountRate: 1,
       childFeeOriginalTotal,
       childFeeDiscountTotal,
       childFeeTotal,

@@ -12,7 +12,7 @@ vi.mock("./bookingRoomPricing.js", () => ({
 import { quoteRoomStay, pricedRoomAvailability, roomCheckoutEnabled, roomGuestCount } from "./bookingRoomCheckout.js";
 const id = "00000000-0000-4000-8000-000000000360";
 const period = "00000000-0000-4000-8000-000000000001";
-const settings = { allowRoomBooking: true, allowVillaBooking: true };
+const settings = { allowPets: true, allowRoomBooking: true, allowVillaBooking: true };
 const input = { roomId: id, checkIn: "2026-11-02", checkOut: "2026-11-04", adults: 4, children: 0, infants: 0 };
 beforeEach(() => {
   state.flags = { BOOKING_ROOM_INVENTORY_ENABLED: "true", BOOKING_ROOM_PRICING_ENABLED: "true", BOOKING_ROOM_CHECKOUT_ENABLED: "true" };
@@ -70,8 +70,17 @@ describe("room checkout shared pricing adapter", () => {
     const q=await quoteRoomStay({...input,checkIn:"2026-11-05",checkOut:"2026-11-08"},settings);
     expect(q.pricing).toMatchObject({total:11351,depositAmount:3405,balanceAmount:7946});
   });
+  it("keeps room discounts, dog fees and the refundable deposit separate", async () => {
+    const { pricing } = await quoteRoomStay({ ...input, dogUnder10kgCount: 1, dog10To20kgCount: 1 }, settings);
+    expect(pricing).toMatchObject({ petFeeTotal: 2600, petDepositAmount: 3000, total: 14144, depositAmount: 4243, balanceAmount: 9901 });
+    expect(pricing.breakdown.map(n => n.price)).toEqual([7220, 6924]);
+  });
+  it("applies the same infant allowance in one room without relaxing capacity", async () => {
+    const q = await quoteRoomStay({ ...input, adults: 1, infants: 3 }, settings);
+    expect(q.pricing).toMatchObject({ childFeeTotal: 600, total: 12144, actualGuestCount: 4 });
+  });
   it("rejects unconfigured extras rather than silently dropping charges",async()=>{
-    await expect(quoteRoomStay({...input,dogUnder10kgCount:1},settings)).rejects.toMatchObject({code:"room_addons_not_configured"});
+    await expect(quoteRoomStay({...input,dogUnder10kgCount:1},{...settings,allowPets:false})).rejects.toMatchObject({code:"pet_booking_disabled"});
     await expect(quoteRoomStay({...input,breakfastAddons:[{date:"2026-11-03",quantity:1}]},settings)).rejects.toMatchObject({code:"room_addons_not_configured"});
   });
   it.each([0,-1,1.5,"no",Infinity])("rejects invalid guest count %s",n=>expect(()=>roomGuestCount(n)).toThrow());

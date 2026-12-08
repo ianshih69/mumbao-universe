@@ -26,6 +26,7 @@ function sanitizeCartItem(item: CartItem): CartItem | null {
     variantName: String(item.variantName || ""),
     variantOption: item.variantOption ? String(item.variantOption) : "",
     price: Number(item.price || 0),
+    inventory: Number.isSafeInteger(item.inventory) ? item.inventory : undefined,
     quantity: Number.isFinite(quantity) && quantity > 0 ? quantity : 1,
   };
 }
@@ -63,6 +64,7 @@ export function addCartItem(product: ShopProduct, variant: ShopVariant, quantity
   const current = readCartItems();
   const nextQuantity = Math.max(1, Math.floor(quantity || 1));
   const existingIndex = current.findIndex((item) => item.variantId === variant.id);
+  if (nextQuantity + (current[existingIndex]?.quantity ?? 0) > variant.inventory) return false;
   const imageUrl =
     product.cover_image_url || product.images?.[0]?.image_url || "/images/logo.webp";
 
@@ -70,11 +72,12 @@ export function addCartItem(product: ShopProduct, variant: ShopVariant, quantity
     const existing = current[existingIndex];
     current[existingIndex] = {
       ...existing,
+      inventory: variant.inventory,
       price: variant.price,
       quantity: existing.quantity + nextQuantity,
     };
     writeCartItems(current);
-    return;
+    return true;
   }
 
   writeCartItems([
@@ -85,12 +88,14 @@ export function addCartItem(product: ShopProduct, variant: ShopVariant, quantity
       name: product.name,
       imageUrl,
       variantId: variant.id,
+      inventory: variant.inventory,
       variantName: variant.variant_name,
       variantOption: variant.variant_option || "",
       price: variant.price,
       quantity: nextQuantity,
     },
   ]);
+  return true;
 }
 
 export function updateCartItemQuantity(variantId: string, quantity: number) {

@@ -91,9 +91,9 @@ describe("calendar discount through the shared quote engine",()=>{
     expect(q.pricing.breakdown.map(n=>n.priceAfterCalendarDiscount)).toEqual([28640,38520]);
     expect(q.pricing.breakdown.map(n=>n.adultLodgingAmount)).toEqual([28640,36594]);
     expect(q.pricing.breakdown.map(n=>n.discountAmount)).toEqual([0,1926]);
-    expect(q.pricing.breakdown.map(n=>n.childFeeAmount)).toEqual([500,475]);
-    expect(q.pricing.breakdown.map(n=>n.petFeeAmount)).toEqual([800,760]);
-    expect(q.pricing.total).toBe(68019);
+    expect(q.pricing.breakdown.map(n=>n.childFeeAmount)).toEqual([500,500]);
+    expect(q.pricing.breakdown.map(n=>n.petFeeAmount)).toEqual([800,800]);
+    expect(q.pricing.total).toBe(68084);
     for(const n of q.pricing.breakdown) expect(n.preDiscountPrice-n.calendarDiscountAmount-n.discountAmount-n.childFeeDiscountAmount-n.petFeeDiscountAmount).toBe(n.price);
   });
   it("updates future quotes without changing persisted snapshots",async()=>{

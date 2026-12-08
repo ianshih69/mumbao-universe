@@ -736,6 +736,8 @@ async function handleRequest(req, res, requestId) {
       extra_bed_adult_count: quote.pricing.extraBedAdultCount,
       extra_bed_adult_unit_price: quote.pricing.extraBedAdultUnitPrice,
       extra_bed_adult_fee_total: quote.pricing.extraBedAdultFeeTotal,
+      chargeable_infant_count: quote.pricing.chargeableInfantCount,
+      infant_fee_unit_price: quote.pricing.infantFeeUnitPrice,
       chargeable_child_count: quote.pricing.chargeableChildCount,
       child_fee_total: quote.pricing.childFeeTotal,
       dog_under_10kg_count: quote.pricing.dogUnder10kgCount || 0,
@@ -978,7 +980,16 @@ async function dispatch(req, res, requestId) {
   if (req.method === "GET" && action === "availability") return handleAvailability(req, res, requestId);
   if (req.method === "GET" && action === "room-availability") return handleRoomAvailability(req, res, requestId);
   if (req.method === "GET" && action === "quote") return handleQuote(req, res, requestId);
-  if (req.method === "POST" && action === "request") return handleRequest(req, res, requestId);
+  if (req.method === "POST" && action === "request") {
+    // The client test password unlocks estimates, never a live reservation.
+    // Keep writes closed until room totals have passed isolated DB acceptance.
+    if (process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production") {
+      return sendJson(res, 403, {
+        ok: false, requestId, error: "booking_under_construction", message: "線上訂房系統建置中",
+      });
+    }
+    return handleRequest(req, res, requestId);
+  }
   if (req.method === "POST" && action === "recover") return handleRecovery(req, res, requestId);
   if (req.method === "POST" && action === "report-payment") return handlePaymentReport(req, res, requestId);
   if (req.method === "POST" && action === "lookup") {

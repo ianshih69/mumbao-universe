@@ -1,0 +1,27 @@
+/* Foreign copy can span more lines. Keep the original Chinese composition intact. */
+html:is(:lang(en), :lang(ja), :lang(ko)) :where(h1, h2, h3, p, li, label, button, a) {
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+html:is(:lang(en), :lang(ja), :lang(ko)) :where(h1, h2, h3, p, button, a, span, label)[class*="tracking-"] {
+  letter-spacing: normal;
+}
+html:lang(ko) :where(p, h1, h2, h3, li) { word-break: keep-all; }
+html:lang(ja) { --font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; }
+html:lang(ko) { --font-serif: "AppleMyungjo", "Batang", "Noto Serif KR", serif; }
+html:is(:lang(en), :lang(ja), :lang(ko)) :where(a, button).whitespace-nowrap:not([data-language-switch]) {
+  height: auto;
+  min-height: 2.5rem;
+  white-space: normal;
+}
+html:is(:lang(en), :lang(ja), :lang(ko)) [data-language-switch] {
+  min-height: 44px;
+  white-space: nowrap;
+  padding-inline: 4px;
+  letter-spacing: normal;
+}
+@media (max-width: 480px) {
+  html:is(:lang(en), :lang(ja), :lang(ko)) header img[src="/images/logo.webp"] {
+    max-width: 36vw;
+  }
+}

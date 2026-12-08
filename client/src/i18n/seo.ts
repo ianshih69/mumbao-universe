@@ -62,7 +62,7 @@ export function metadata(pathname: string, language: Locale) {
     const key = utility[path] || (path.startsWith("/shop/") ? "宇宙碎品" : path.startsWith("/order-complete/") ? "訂單完成" : "找不到頁面");
     title = t(key) + "｜" + brand;
   }
-  const indexable = staticPaths.includes(path) && path !== "/stay/whole-house";
+  const indexable = staticPaths.includes(path);
   const url = (locale: Locale) => origin + localizedPath(path === "/about-mumbao" ? "/mumbao" : path, locale);
   const alternates = indexable ? [...locales.map(lang => ({lang, href: url(lang)})), {lang: "x-default", href: url("zh-TW")}] : [];
   return { title, description, language, indexable, alternates, homeDescription: t(homeSeoDescription),

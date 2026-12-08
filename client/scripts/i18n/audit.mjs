@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {parse} from "parse5";
+import {XMLParser, XMLValidator} from "fast-xml-parser";
 import ts from "typescript";
 const root=fileURLToPath(new URL("../../../",import.meta.url));
 const source=path.join(root,"client/src/i18n");
@@ -53,7 +54,10 @@ if(exportIndex!==-1){
   for(const [key,value] of Object.entries(data.publicLabels||{}))inspect(key,value);
 }
 const sitemap=read(path.join(dist,"sitemap.xml"));
-const urls=Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
+check(XMLValidator.validate(sitemap)===true,"invalid sitemap XML");
+const entries=new XMLParser({ignoreAttributes:false}).parse(sitemap).urlset.url;
+const urls=entries.map(entry=>entry.loc);
+check(read(path.join(dist,"spa.html")).includes('name="robots" content="noindex,follow"'),"non-public routes");
 const prev=Array.from(read(path.join(root,"client/public/sitemap.xml")).matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
 check(prev.every(u=>urls.includes(u))&&new Set(urls).size===urls.length,"sitemap");
 const pages=[];
@@ -70,21 +74,25 @@ for(const file of fs.readdirSync(dist,{recursive:true}).map(f=>f.replaceAll("\\"
   const meta=k=>attr(byTag("meta").find(n=>attr(n,"property")===k||attr(n,"name")===k),"content");
   const title=content(byTag("title")[0]),description=meta("description");
   const body=content(byTag("main")[0]);
-  const indexable=plain!=="/stay/whole-house";
+  const entry=entries.find(item=>item.loc===url(lang));
+  const indexable=meta("robots")==="index,follow";
   check(attr(byTag("html")[0],"lang")===lang&&body.length>24&&content(byTag("h1")[0]),"html",route);
   check(!/undefined|\{\d+\}|\uFFFD/.test(body+" "+title+" "+description),"render",route);
   check(!/夜間噪音（宜蘭縣法規）|宜蘭縣民宿經營管理及管制事項|發展觀光條例|50,000/.test(plain==="/stay-guide"?body:""),"withdrawn",route);
-  check(byTag("link").filter(n=>attr(n,"rel")==="canonical"&&attr(n,"href")===url(lang)).length===1,"canonical",route);
+  const canonical=byTag("link").filter(n=>attr(n,"rel")==="canonical");
+  check(canonical.length===1&&attr(canonical[0],"href")===url(lang),"canonical",route);
   check(Boolean(title&&description)&&meta("og:title")===title&&meta("og:description")===description&&meta("og:url")===url(lang)&&meta("og:locale")?.startsWith(lang.slice(0,2))&&meta("og:image")?.startsWith("https://"),"meta",route);
-  check(urls.includes(url(lang))===indexable&&!!meta("robots")?.includes("noindex")!==indexable,"index",route);
-  if(indexable)for(const other of [...locales,"x-default"]){
+  check(entry&&indexable&&byTag("meta").filter(n=>attr(n,"name")==="robots").length===1,"index",route);
+  for(const other of [...locales,"x-default"]){
     const href=url(other==="x-default"?"zh-TW":other);
-    check(urls.includes(href)&&byTag("link").some(n=>attr(n,"hreflang")===other&&attr(n,"href")===href),"alternate",route,other);
+    check(urls.includes(href)&&byTag("link").some(n=>attr(n,"rel")==="alternate"&&attr(n,"hreflang")===other&&attr(n,"href")===href),"alternate",route,other);
+    check(entry?.["xhtml:link"]?.some(n=>n["@_rel"]==="alternate"&&n["@_hreflang"]===other&&n["@_href"]===href),"sitemap alternate",route,other);
   }
   pages.push({route,lang,indexable,title,description,characters:body.length});
 }
 check(pages.filter(p=>p.indexable).length===urls.length&&urls.length>=prev.length*4,"count");
 const report={counts,unique:messages.size,inventory:Object.keys(loc).length,missing,pending,conflicts,numerals,urls:urls.length,pages,failures};
+fs.mkdirSync(path.join(root,"docs/i18n"),{recursive:true});
 fs.writeFileSync(path.join(root,"docs/i18n/audit.json"),JSON.stringify(report,null,2)+"\n");
 console.log({entries:report.unique,inventory:report.inventory,missing:missing.length,conflicts:conflicts.length,numeralReview:numerals.length,pending:pending.length,urls:urls.length,html:pages.length,failures:failures.length});
 for(const [code,file,key,lang,value] of failures.slice(0,12))console.error(code,String(file).slice(0,65),String(key).slice(0,34),lang,value);

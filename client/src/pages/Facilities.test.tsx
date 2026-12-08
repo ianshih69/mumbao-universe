@@ -5,6 +5,7 @@ import { Router } from "wouter";
 import postcss from "postcss";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Facilities from "./Facilities";
+import { approvedFacilities } from "../data/__fixtures__/approvedFacilities";
 
 import { facilitiesAlbums, facilitiesAlbumSelection, facilitiesPhoto, facilitiesHero } from "@/data/facilitiesGallery";
 import { parse } from "parse5";
@@ -68,7 +69,7 @@ describe("Facilities hero viewport contract", () => {
     expect(readFileSync(new URL("./Facilities.module.css", import.meta.url), "utf8")).not.toContain("url(");
   });
   it("renders Appendix A once, with exact punctuation and reading order", () => {
-    const approved = readFileSync(new URL("../data/__fixtures__/facilities-approved-20261114.txt", import.meta.url), "utf8");
+    const approved = approvedFacilities;
     const nodes: any[] = [];
     const walk = (n: any) => { if (n.attrs?.some((a: any) => a.name === "data-approved-copy")) nodes.push(n); (n.childNodes ?? []).forEach(walk); };
     const text = (n: any): string => n.nodeName === "#text" ? n.value : (n.childNodes ?? []).map(text).join("");

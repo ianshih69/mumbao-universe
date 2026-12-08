@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { AlertCircle, ArrowLeft, CreditCard, MapPin, MessageSquare, UserRound } from "lucide-react";

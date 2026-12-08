@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
 import { Link, useRoute } from "wouter";
 import { CheckCircle2, Home, MessageCircle, Search, ShoppingBag } from "lucide-react";

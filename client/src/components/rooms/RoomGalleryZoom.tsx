@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { attachGalleryZoom, type Size } from "./galleryZoom";

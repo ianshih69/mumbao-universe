@@ -99,7 +99,11 @@ describe.each(expected)("public HTML %s", (pathname, title, h1) => {
   });
 });
 
-it("prerenders the existing paths and two new visitor pages, not older News or booking", () => {
+it("keeps legacy metadata compatible and renders all four public locales without booking data", () => {
+  for (const prefix of ["", "/en", "/ja", "/ko"]) {
+    expect(pages.some(page => page.pathname === prefix + "/news/stime-villa-summer-preview-preparation")).toBe(true);
+    expect(pages.some(page => page.pathname === prefix + "/booking")).toBe(false);
+  }
   expect([...prerenderPaths]).toEqual(expected.map(([pathname]) => pathname));
   expect(getPublicPageSeo("/rooms/not-a-room")).toBeUndefined();
   expect(
@@ -139,10 +143,10 @@ describe("Vercel nested prerender routing", () => {
   it("keeps missing rooms and unrelated pages on the existing SPA fallback", () => {
     expect(rewrites[fallbackIndex]).toEqual({
       source: "/((?!api(?:/|$)).*)",
-      destination: "/index.html",
+      destination: "/spa.html",
     });
     expect(rewrites.filter(route => route.source.startsWith("/rooms"))).toEqual(
-      expected.filter(([path]) => path.startsWith("/rooms/")).map(([pathname]) => ({
+      [...expected.filter(([path]) => path.startsWith("/rooms/")), ["/rooms/room-521-yunxin"]].map(([pathname]) => ({
         source: pathname,
         destination: `${pathname}/index.html`,
       }))

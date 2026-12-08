@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect } from "react";
 import { Link, useSearch } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -5,8 +6,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { newsItems } from "@/data/news";
 
-const newsSeoTitle = "最新消息｜慢慢蒔光 STime Villa";
-const newsSeoDescription =
+export const newsSeoTitle = "最新消息｜慢慢蒔光 STime Villa";
+export const newsSeoDescription =
   "慢慢蒔光 STime Villa 最新消息，分享慢寶 MUMBAO 原創 IP、LINE 貼圖、文創商品、官網更新與品牌動態。";
 const newsCanonicalUrl = "https://www.mumbao.tw/news";
 const newsItemsPerPage = 6;

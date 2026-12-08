@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Link } from "wouter";
 import { Eye, PackageCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -93,8 +94,8 @@ export function ProductCard({ product }: { product: ShopProduct }) {
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#f0e5d7] pt-3">
-          <span className="inline-flex min-w-0 items-center gap-1 truncate text-[11px] text-stone-500">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#f0e5d7] pt-3">
+          <span className="inline-flex min-w-0 items-center gap-1 text-[11px] leading-relaxed text-stone-500">
             <PackageCheck className="h-3.5 w-3.5 flex-none text-[#b99aa2]" />
             {isSoldOut ? "等待補貨" : "人工確認付款"}
           </span>

@@ -51,10 +51,10 @@ describe("configured fee through the official booking quote engine", () => {
     const q=await f.quote(19,{checkIn:"2026-11-05",checkOut:"2026-11-07",children:1,dog10To20kgCount:1,breakfastAddons:[{date:"2026-11-06",quantity:1}]});
     expect(q.pricing.breakdown.map(n=>n.adultLodgingPreDiscountAmount)).toEqual([35800,42800]);
     expect(q.pricing.breakdown.map(n=>n.adultLodgingAmount)).toEqual([35800,40660]);
-    expect(q.pricing.breakdown.map(n=>n.childFeeAmount)).toEqual([500,475]);
-    expect(q.pricing.breakdown.map(n=>n.petFeeAmount)).toEqual([800,760]);
+    expect(q.pricing.breakdown.map(n=>n.childFeeAmount)).toEqual([500,500]);
+    expect(q.pricing.breakdown.map(n=>n.petFeeAmount)).toEqual([800,800]);
     expect(q.pricing.breakfastAddonTotal).toBe(250);
-    expect(q.pricing.total).toBe(79245);
+    expect(q.pricing.total).toBe(79310);
   });
   it.each([null,-1,1.5,""])("fails closed for configured invalid fee %s", async value => {
     const f=fixture();f.rule.guest_11_18_fee=value;

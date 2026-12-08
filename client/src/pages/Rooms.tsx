@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -181,6 +183,11 @@ export default function RoomsPage() {
                 </article>
               </Link>
             ))}
+          </div>
+          <div className="mx-auto mt-10 max-w-3xl space-y-3 text-sm leading-7 text-[#75685d]">
+            <p>{roomCapacityPolicy}</p>
+            <p>{sharedBedPolicy}</p>
+            <p>{dogStayPolicy}</p>
           </div>
         </section>
       </main>

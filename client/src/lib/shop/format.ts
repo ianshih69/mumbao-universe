@@ -1,3 +1,5 @@
+import { translate } from "../../i18n/translate";
+
 export function formatPrice(value: number) {
   return new Intl.NumberFormat("zh-TW", {
     style: "currency",
@@ -7,5 +9,5 @@ export function formatPrice(value: number) {
 }
 
 export function getVariantLabel(variantName?: string, variantOption?: string) {
-  return [variantName, variantOption].filter(Boolean).join(" / ");
+  return [variantName, variantOption].filter(Boolean).map(value => translate(value!)).join(" / ");
 }

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useMobileViewportHeight } from "@/hooks/useMobileViewportHeight";
@@ -109,7 +110,7 @@ export function Hero() {
           </p>
 
           <h1 className="font-serif font-light leading-none tracking-[0.16em] text-white">
-            <span className="block text-[48px] sm:text-[52px] md:text-[82px] lg:text-[88px]">
+            <span translate="no" className="block text-[48px] sm:text-[52px] md:text-[82px] lg:text-[88px]">
               {heroCopy.title}
             </span>
             <span className="mt-4 block text-[36px] tracking-[0.18em] text-white/82 sm:text-[40px] md:text-[60px] lg:text-[68px]">

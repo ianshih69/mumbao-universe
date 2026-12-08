@@ -56,6 +56,22 @@ export function renderPageHtml(template, page) {
     node => node.tagName === "link" && attribute(node, "rel") === "canonical"
   );
   setAttribute(canonical, "href", page.canonical);
+  setAttribute(required(node => node.tagName === "html"), "lang", page.language || "zh-TW");
+  const head = canonical.parentNode;
+  for (const node of parseFragment(
+    '<meta property="og:locale" content="' + (page.ogLocale || "zh_TW") + '">' +
+    (page.alternates || []).map(({lang,href}) =>
+      '<link rel="alternate" hreflang="' + lang + '" href="' + href + '">').join("")
+  ).childNodes) {
+    node.parentNode = head;
+    head.childNodes.push(node);
+  }
+  const business = find(document, node => node.tagName === "script" && attribute(node, "type") === "application/ld+json");
+  if (business && page.homeDescription) {
+    const schema = JSON.parse(business.childNodes[0].value);
+    schema.description = page.homeDescription;
+    business.childNodes[0].value = JSON.stringify(schema).replaceAll("<", "\\u003c");
+  }
   if (page.image) {
     for (const key of ["og:image", "twitter:image"]) {
       const meta = required(node => node.tagName === "meta" &&
@@ -67,8 +83,14 @@ export function renderPageHtml(template, page) {
     document,
     node => node.tagName === "meta" && attribute(node, "name") === "robots"
   );
-  if (robots) setAttribute(robots, "content", "index,follow");
+  if (robots) setAttribute(robots, "content", page.indexable === false ? "noindex,follow" : "index,follow");
+  else if (page.indexable === false) {
+    const node = parseFragment('<meta name="robots" content="noindex,follow">').childNodes[0];
+    node.parentNode = head;
+    head.childNodes.push(node);
+  }
   const root = required(node => attribute(node, "id") === "root");
+  setAttribute(root, "data-page", page.pathname);
   setAttribute(root, "data-prerendered", "true");
   root.childNodes = parseFragment(page.body).childNodes;
   root.childNodes.forEach(child => {
@@ -81,9 +103,13 @@ export function renderPageHtml(template, page) {
 
 export function publicPagesPrerender() {
   let config;
+  const modules = {};
   return {
     name: "mumbao-public-pages-prerender",
     apply: "build",
+    config() {
+      return { css: { modules: { getJSON(file, mapping) { modules[path.basename(file)] = mapping; } } } };
+    },
     configResolved(resolved) {
       config = resolved;
     },
@@ -95,6 +121,7 @@ export function publicPagesPrerender() {
           path.join(config.root, "scripts", "prerender.mjs"),
           config.root,
           path.resolve(config.root, config.build.outDir),
+          JSON.stringify(modules),
         ],
         { maxBuffer: 1024 * 1024 }
       );
@@ -103,7 +130,7 @@ export function publicPagesPrerender() {
   };
 }
 
-async function prerender(root, outDir) {
+async function prerender(root, outDir, modules) {
   const source = path.join(root, "src");
   // Resolve external dependencies before importing the in-memory server bundle.
   const result = await build({
@@ -120,6 +147,9 @@ async function prerender(root, outDir) {
       {
         name: "facilities-folder-photos",
         setup(build) {
+          build.onLoad({ filter: /\.module\.css$/ }, args => ({
+            contents: JSON.stringify(modules[path.basename(args.path)]), loader: "json",
+          }));
           build.onResolve({ filter: /^virtual:facilities-photos$/ }, () => ({ path: "photos", namespace: "facilities-photos" }));
           build.onLoad({ filter: /.*/, namespace: "facilities-photos" }, () => ({
             contents: "export default " + JSON.stringify(scanPhotos(path.join(root, "public/images/public"))) + ";",
@@ -155,7 +185,17 @@ async function prerender(root, outDir) {
     /* @vite-ignore */ `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
   );
   const template = await readFile(path.join(outDir, "index.html"), "utf8");
-  for (const page of renderPublicPages()) {
+  await writeFile(path.join(outDir, "spa.html"), template.replace("<head>", '<head><meta name="robots" content="noindex,follow">'));
+  const pages = renderPublicPages();
+  const urls = pages.filter(page => page.indexable).map(page =>
+    "  <url><loc>" + page.canonical + "</loc>" + page.alternates.map(({lang, href}) =>
+      '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + '"/>').join("") + "</url>");
+  await writeFile(path.join(outDir, "sitemap.xml"), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls, "</urlset>", "",
+  ].join("\n"));
+  for (const page of pages) {
     const directory = path.join(outDir, page.pathname.slice(1));
     await mkdir(directory, { recursive: true });
     await writeFile(
@@ -171,7 +211,7 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  prerender(path.resolve(process.argv[2]), path.resolve(process.argv[3])).catch(
+  prerender(path.resolve(process.argv[2]), path.resolve(process.argv[3]), JSON.parse(process.argv[4] || "{}")).catch(
     error => {
       console.error("Prerender failed:", error.message);
       process.exitCode = 1;

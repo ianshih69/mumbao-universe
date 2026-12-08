@@ -1,9 +1,12 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { fetchBookingQuote, type BookingPriceQuoteResult } from "@/lib/bookings/bookingApi";
 import { bookingMonthDates, calendarQuoteRanges, canSelectBookingDate, firstNightDisplayPrice, formatCalendarPrice, selectBookingDate, shiftBookingMonth, type CalendarBounds, type DateSelection } from "@/lib/bookings/bookingDatePicker";
 import { cn } from "@/lib/utils";
+import { currentLanguage } from "@/i18n/locale";
+import { translate } from "@/i18n/translate";
 import { getBookingRangeIssue, stayTypeToSaleMode } from "@/lib/bookings/bookingCalendarView";
 
 type QuoteInput = Parameters<typeof fetchBookingQuote>[0];
@@ -18,6 +21,9 @@ type Props = CalendarBounds & {
 };
 
 function monthLabel(month: string) {
+  if (currentLanguage() !== "zh-TW") {
+    return new Intl.DateTimeFormat(currentLanguage(), { year:"numeric", month:"long", timeZone:"UTC" }).format(new Date(month + "-01T00:00:00Z"));
+  }
   return `${month.slice(0, 4)} 年 ${Number(month.slice(5))} 月`;
 }
 const money = (value: number) => `NT$${value.toLocaleString("zh-TW")}`;
@@ -118,7 +124,7 @@ export function BookingDatePicker({ initial, mode, party, today, minDate, maxDat
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
-      <DialogContent aria-describedby={undefined} className="z-[100] flex max-h-[90dvh] w-[calc(100%-1rem)] max-w-[900px] flex-col gap-0 overflow-hidden rounded-lg border-[#eadfce] bg-[#fffdf9] p-0 text-stone-800 shadow-lg sm:max-w-[900px]">
+      <DialogContent closeLabel={translate("關閉日期選擇器")} aria-describedby={undefined} className="z-[100] flex max-h-[90dvh] w-[calc(100%-1rem)] max-w-[900px] flex-col gap-0 overflow-hidden rounded-lg border-[#eadfce] bg-[#fffdf9] p-0 text-stone-800 shadow-lg sm:max-w-[900px]">
         <div className="shrink-0 border-b border-[#eadfce] px-4 pb-3 pt-5 md:px-6">
           <DialogTitle className="pr-8 font-serif text-xl font-medium">選擇住宿日期</DialogTitle>
           <p className="mt-1 text-sm text-stone-500">{selection.checkIn ? `${selection.checkIn.replaceAll("-", "/")}${selection.checkOut ? ` — ${selection.checkOut.replaceAll("-", "/")}` : " 入住"}` : "請選擇入住日期"}</p>
@@ -146,7 +152,9 @@ export function BookingDatePicker({ initial, mode, party, today, minDate, maxDat
                     const day = getDay(date);
                     const showRoomPrice = allowModeSelection && (selection.stayType === "room" || day.villaBookable === false);
                     const amount = showRoomPrice ? day.roomFirstNightFrom : displayedPrices[date];
-                    const label = showRoomPrice ? amount == null ? "--" : `${formatCalendarPrice(amount)} 起` : amount == null ? (amount === null ? "待確認" : "…") : formatCalendarPrice(amount);
+                    const price = amount == null ? null : currentLanguage() === "en"
+                      ? amount.toLocaleString("en-US") : formatCalendarPrice(amount);
+                    const label = showRoomPrice ? price == null ? "--" : `${price} 起` : price ?? (amount === null ? "待確認" : "…");
                     return (
                       <button type="button" key={date} disabled={!enabled} data-booking-date={date}
                         aria-label={`${date}${isIn ? " 入住" : isOut ? " 退房" : ""}${bookable ? `，首晚 ${amount == null ? label : money(amount)}` : enabled ? "，可退房" : "，不可入住"}`}
@@ -164,7 +172,9 @@ export function BookingDatePicker({ initial, mode, party, today, minDate, maxDat
                           enabled && "hover:bg-[#e9dccb]",
                           isIn && "rounded-l-lg", isOut && "rounded-r-lg") }>
                         <span className={cn("flex h-7 w-7 items-center justify-center rounded-full", date === today && "ring-1 ring-[#d7c5b2]", isIn && "bg-[#80614c] font-semibold text-white", isOut && "border border-[#80614c] bg-[#fffdf9] font-semibold text-[#765d4a]")}>{Number(date.slice(8))}</span>
-                        <span className={cn("text-[11px] leading-4 sm:text-xs", enabled ? "text-[#765d4a]" : "text-stone-300")}>{bookable ? label : enabled ? "退房" : showRoomPrice ? "--" : "—"}</span>
+                        <span title={bookable && label === "待確認" ? label : undefined} className={cn("text-[11px] leading-4 sm:text-xs", enabled ? "text-[#765d4a]" : "text-stone-300")}>
+                          {bookable ? label === "待確認" && currentLanguage() === "en" ? "TBC" : label : enabled ? "退房" : showRoomPrice ? "--" : "—"}
+                        </span>
                       </button>
                     );
                   })}

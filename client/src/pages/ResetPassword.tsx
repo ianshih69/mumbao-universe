@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useState } from "react";
 import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { Link } from "wouter";

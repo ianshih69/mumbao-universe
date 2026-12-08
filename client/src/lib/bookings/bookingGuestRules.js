@@ -5,6 +5,8 @@ export const bookingGuestRules = {
   maxAdultCount: 20,
   maxChildCount: 9,
   childFeeUnitPrice: 500,
+  freeInfantCount: 2,
+  infantFeeUnitPrice: 300,
   extraAdultUnitPrice: 800,
   petDepositAmount: 3000,
   dogFeeTiers: [
@@ -173,8 +175,9 @@ export function resolveBookingPetPlan(input = {}) {
   const counts = normalizeDogCounts(input);
   const nights = Math.max(0, parseGuestCount(input.nights, 0));
   const dogCount = counts.dogUnder10kgCount + counts.dog10To20kgCount + counts.dogOver20kgCount;
-  const discountedPetNightCount = Math.max(0, nights - 1);
-  const petFeeDiscountRate = 0.95;
+  // Keep the quote snapshot fields, but consecutive-stay discounts apply to lodging only.
+  const discountedPetNightCount = 0;
+  const petFeeDiscountRate = 1;
   const petFeeBreakdown = bookingGuestRules.dogFeeTiers.map((tier) => {
     const count =
       tier.key === "under10kg"
@@ -194,12 +197,12 @@ export function resolveBookingPetPlan(input = {}) {
       discountedNightCount: discountedPetNightCount,
       discountRate: petFeeDiscountRate,
       discountAmount: nightlyAmount - discountedNightlyAmount,
-      total: nights > 0 ? nightlyAmount + discountedNightlyAmount * discountedPetNightCount : 0,
+      total: nightlyAmount * nights,
     };
   });
   const nightlyPetFeeAmount = petFeeBreakdown.reduce((total, item) => total + item.nightlyAmount, 0);
   const discountedNightlyPetFeeAmount = Math.round(nightlyPetFeeAmount * petFeeDiscountRate);
-  const petFeeTotal = nights > 0 ? nightlyPetFeeAmount + discountedNightlyPetFeeAmount * discountedPetNightCount : 0;
+  const petFeeTotal = nightlyPetFeeAmount * nights;
   const petFeeOriginalTotal = nightlyPetFeeAmount * nights;
   const petFeeDiscountTotal = petFeeOriginalTotal - petFeeTotal;
 
@@ -225,12 +228,21 @@ export function calculateActualGuestCount(input = {}) {
 }
 
 export function calculateChargeableChildCount(input = {}) {
-  const { adults, children } = normalizeGuestRuleCounts(input);
-  if (children <= 0) return 0;
-  if (adults <= bookingGuestRules.basePackageGuestCount) {
-    return Math.max(0, adults + children - bookingGuestRules.basePackageGuestCount);
-  }
-  return children;
+  return normalizeGuestRuleCounts(input).children;
+}
+
+export function resolveSharedBedFees(input = {}) {
+  const { children, infants, nights } = normalizeGuestRuleCounts(input);
+  const { freeInfantCount, infantFeeUnitPrice, childFeeUnitPrice } = bookingGuestRules;
+  const chargeableInfantCount = Math.max(0, infants - freeInfantCount);
+  const chargeableChildCount = calculateChargeableChildCount({ children });
+  const nightlyChildFeeOriginalAmount =
+    chargeableInfantCount * infantFeeUnitPrice + chargeableChildCount * childFeeUnitPrice;
+  return {
+    chargeableInfantCount, infantFeeUnitPrice, chargeableChildCount, childFeeUnitPrice,
+    nightlyChildFeeOriginalAmount,
+    childFeeTotal: nightlyChildFeeOriginalAmount * nights,
+  };
 }
 
 export function calculateExtraAdultCount(input = {}) {
@@ -317,13 +329,12 @@ function resolveRoomPlanForCounts(counts) {
 export function resolveBookingGuestPlan(input = {}) {
   const counts = normalizeGuestRuleCounts(input);
   const actualGuestCount = counts.adults + counts.children + counts.infants;
-  const chargeableChildCount = calculateChargeableChildCount(counts);
+  const sharedBedFees = resolveSharedBedFees(counts);
   const extraAdultCount = calculateExtraAdultCount(counts);
   const regularExtraAdultCount = calculateRegularExtraAdultCount(counts);
   const { roomPlanHeadcount, roomPlan } = resolveRoomPlanForCounts(counts);
   const roomOptions = roomPlan?.roomOptions || [];
   const defaultRoomOption = getDefaultRoomOption(roomOptions);
-  const childFeeTotal = chargeableChildCount * bookingGuestRules.childFeeUnitPrice * counts.nights;
   const extraAdultFeeTotal = extraAdultCount * bookingGuestRules.extraAdultUnitPrice * counts.nights;
   const isAdultCountSupported = counts.adults >= 1 && counts.adults <= bookingGuestRules.maxAdultCount;
   const isChildCountSupported = counts.children <= bookingGuestRules.maxChildCount;
@@ -340,9 +351,8 @@ export function resolveBookingGuestPlan(input = {}) {
     childCount: counts.children,
     infantCount: counts.infants,
     actualGuestCount,
-    chargeableChildCount,
-    childFeeUnitPrice: bookingGuestRules.childFeeUnitPrice,
-    childFeeTotal,
+    bedGuestCount: counts.adults,
+    ...sharedBedFees,
     regularExtraAdultCount,
     extraAdultCount,
     extraAdultUnitPrice: bookingGuestRules.extraAdultUnitPrice,

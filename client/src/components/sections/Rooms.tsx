@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import * as React from "react";
 import {
   Carousel,
@@ -22,7 +23,8 @@ function getVisibleRoomCount() {
 export function Rooms() {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
-  const [visibleCount, setVisibleCount] = React.useState(getVisibleRoomCount);
+  // Match the static HTML until the resize effect measures this viewport.
+  const [visibleCount, setVisibleCount] = React.useState(1);
   const maxStartIndex = Math.max(rooms.length - visibleCount, 0);
   const pageCount = maxStartIndex + 1;
   const canScrollPrev = current > 0;
@@ -210,7 +212,7 @@ export function Rooms() {
                 current === index ? "w-6 bg-gray-800" : "w-2 bg-gray-300 hover:bg-gray-400",
               )}
               onClick={() => scrollToRoom(index)}
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={`前往第 ${index + 1} 張投影片`}
             />
           ))}
         </div>

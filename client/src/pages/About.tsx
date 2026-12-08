@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -5,9 +6,9 @@ import { aboutOriginContent, aboutUniverseParagraphs } from "@/data/aboutContent
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 
-const aboutSeoTitle =
+export const aboutSeoTitle =
   "關於慢慢蒔光｜宜蘭員山包棟民宿・寵物友善住宿・慢寶 MUMBAO 原創 IP";
-const aboutSeoDescription =
+export const aboutSeoDescription =
   "慢慢蒔光 STime Villa 是位於宜蘭員山的包棟民宿，以療癒空間、寵物友善與慢寶 MUMBAO 原創 IP 為核心，提供家庭、朋友與毛孩同行的宜蘭住宿體驗。";
 const aboutCanonicalUrl = "https://www.mumbao.tw/about";
 

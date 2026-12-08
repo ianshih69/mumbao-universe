@@ -1,0 +1,4477 @@
+{
+  "客服測試暫時無法使用，請稍後再試。": [
+    "components/ai/ChatTestGate.tsx:69",
+    "components/ai/ChatTestGate.tsx:74"
+  ],
+  "問慢寶測試驗證": [
+    "components/ai/ChatTestGate.tsx:81"
+  ],
+  "問慢寶客服測試中": [
+    "components/ai/ChatTestGate.tsx:83"
+  ],
+  "此功能目前正在測試中，尚未正式開放。": [
+    "components/ai/ChatTestGate.tsx:84",
+    "pages/Booking.tsx:1800"
+  ],
+  "正在確認測試授權…": [
+    "components/ai/ChatTestGate.tsx:85"
+  ],
+  "測試密碼": [
+    "components/ai/ChatTestGate.tsx:88",
+    "pages/Booking.tsx:1804"
+  ],
+  "驗證中…": [
+    "components/ai/ChatTestGate.tsx:94"
+  ],
+  "進入測試": [
+    "components/ai/ChatTestGate.tsx:94",
+    "components/shop/ShopTestGate.tsx:92",
+    "pages/Booking.tsx:1821"
+  ],
+  "?撖?AI摰Ｘ?": [
+    "components/ai/MumbaoChatLauncher.tsx:442"
+  ],
+  "關閉問慢寶": [
+    "components/ai/MumbaoChatLauncher.tsx:450",
+    "components/ai/MumbaoChatLauncher.tsx:453",
+    "components/ai/MumbaoChatLauncher.tsx:509",
+    "components/ai/MumbaoChatLauncher.tsx:512"
+  ],
+  "問慢寶，有管家新回覆": [
+    "components/ai/MumbaoChatLauncher.tsx:529"
+  ],
+  "打開問慢寶 AI客服": [
+    "components/ai/MumbaoChatLauncher.tsx:529"
+  ],
+  "有管家新回覆": [
+    "components/ai/MumbaoChatLauncher.tsx:538"
+  ],
+  "管家有新回覆": [
+    "components/ai/MumbaoChatLauncher.tsx:539"
+  ],
+  "慢寶客服": [
+    "components/ai/MumbaoChatLauncher.tsx:549"
+  ],
+  "{0} 年 {1} 月": [
+    "components/bookings/BookingDatePicker.tsx:27"
+  ],
+  "此期間暫無可用房價，請選擇其他日期。": [
+    "components/bookings/BookingDatePicker.tsx:109"
+  ],
+  "房價讀取失敗，請稍後重新開啟日曆。": [
+    "components/bookings/BookingDatePicker.tsx:112"
+  ],
+  "關閉日期選擇器": [
+    "components/bookings/BookingDatePicker.tsx:127"
+  ],
+  "選擇住宿日期": [
+    "components/bookings/BookingDatePicker.tsx:129"
+  ],
+  "入住": [
+    "components/bookings/BookingDatePicker.tsx:130",
+    "components/bookings/BookingDatePicker.tsx:160",
+    "pages/Booking.tsx:1890"
+  ],
+  "請選擇入住日期": [
+    "components/bookings/BookingDatePicker.tsx:130",
+    "components/bookings/BookingDatePicker.tsx:191"
+  ],
+  "上一月": [
+    "components/bookings/BookingDatePicker.tsx:132",
+    "components/bookings/BookingDatePicker.tsx:132"
+  ],
+  "NT$／首晚": [
+    "components/bookings/BookingDatePicker.tsx:133"
+  ],
+  "下一月": [
+    "components/bookings/BookingDatePicker.tsx:134",
+    "components/bookings/BookingDatePicker.tsx:134"
+  ],
+  "日": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "一": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "二": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "三": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "四": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "五": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "六": [
+    "components/bookings/BookingDatePicker.tsx:142",
+    "pages/Booking.tsx:167"
+  ],
+  "{0} 起": [
+    "components/bookings/BookingDatePicker.tsx:157"
+  ],
+  "待確認": [
+    "components/bookings/BookingDatePicker.tsx:157",
+    "components/bookings/BookingDatePicker.tsx:175",
+    "components/bookings/BookingDatePicker.tsx:176",
+    "lib/shop/labels.ts:7",
+    "pages/OrderLookup.tsx:16",
+    "pages/OrderLookup.tsx:25"
+  ],
+  "退房": [
+    "components/bookings/BookingDatePicker.tsx:160",
+    "components/bookings/BookingDatePicker.tsx:176",
+    "pages/Booking.tsx:1906"
+  ],
+  "，首晚 {0}": [
+    "components/bookings/BookingDatePicker.tsx:160"
+  ],
+  "，可退房": [
+    "components/bookings/BookingDatePicker.tsx:160"
+  ],
+  "，不可入住": [
+    "components/bookings/BookingDatePicker.tsx:160"
+  ],
+  "價格明細": [
+    "components/bookings/BookingDatePicker.tsx:185"
+  ],
+  "{0} 晚 · {1} 位入住": [
+    "components/bookings/BookingDatePicker.tsx:191"
+  ],
+  "請選擇退房日期": [
+    "components/bookings/BookingDatePicker.tsx:191"
+  ],
+  "請選擇住宿方式": [
+    "components/bookings/BookingDatePicker.tsx:192"
+  ],
+  "房價待確認": [
+    "components/bookings/BookingDatePicker.tsx:192"
+  ],
+  "房價讀取中…": [
+    "components/bookings/BookingDatePicker.tsx:192",
+    "pages/Booking.tsx:2158"
+  ],
+  "取消": [
+    "components/bookings/BookingDatePicker.tsx:194",
+    "pages/Booking.tsx:2884",
+    "pages/BookingManage.tsx:321",
+    "pages/CustomerAccount.tsx:1048",
+    "pages/CustomerAccount.tsx:1133"
+  ],
+  "完成": [
+    "components/bookings/BookingDatePicker.tsx:194"
+  ],
+  "暫時無法讀取單間房況，請重試。": [
+    "components/bookings/RoomPriceOptions.tsx:16"
+  ],
+  "此期間暫無可訂單間。": [
+    "components/bookings/RoomPriceOptions.tsx:35"
+  ],
+  "單間房價": [
+    "components/bookings/RoomPriceOptions.tsx:37",
+    "components/bookings/RoomPriceOptions.tsx:38"
+  ],
+  "單間訂房尚未開放": [
+    "components/bookings/RoomPriceOptions.tsx:39"
+  ],
+  "容量待確認": [
+    "components/bookings/RoomPriceOptions.tsx:46"
+  ],
+  "最多 {0} 位": [
+    "components/bookings/RoomPriceOptions.tsx:46",
+    "lib/bookings/bookingRoomDisplay.ts:29"
+  ],
+  "晚 · NT$": [
+    "components/bookings/RoomPriceOptions.tsx:47"
+  ],
+  "查看每晚價格": [
+    "components/bookings/RoomPriceOptions.tsx:49"
+  ],
+  "日曆優惠": [
+    "components/bookings/RoomPriceOptions.tsx:53"
+  ],
+  "續住優惠": [
+    "components/bookings/RoomPriceOptions.tsx:54"
+  ],
+  "選擇 {0}": [
+    "components/bookings/RoomPriceOptions.tsx:57"
+  ],
+  "不符合入住人數": [
+    "components/bookings/RoomPriceOptions.tsx:60"
+  ],
+  "已選擇": [
+    "components/bookings/RoomPriceOptions.tsx:60"
+  ],
+  "選擇": [
+    "components/bookings/RoomPriceOptions.tsx:60"
+  ],
+  "入住須知": [
+    "components/layout/Footer.tsx:6",
+    "components/layout/Header.tsx:79",
+    "components/layout/Header.tsx:89",
+    "pages/Booking.tsx:2653"
+  ],
+  "聯絡我們": [
+    "components/layout/Footer.tsx:7",
+    "components/layout/Header.tsx:80",
+    "components/layout/Header.tsx:89",
+    "pages/Contact.tsx:12"
+  ],
+  "訂單查詢": [
+    "components/layout/Footer.tsx:8",
+    "components/layout/Header.tsx:285",
+    "components/layout/Header.tsx:362",
+    "pages/BookingLookup.tsx:59",
+    "pages/OrderLookup.tsx:130"
+  ],
+  "隱私權政策": [
+    "components/layout/Footer.tsx:9",
+    "pages/Privacy.tsx:16"
+  ],
+  "服務條款": [
+    "components/layout/Footer.tsx:10",
+    "pages/Terms.tsx:16"
+  ],
+  "資料刪除說明": [
+    "components/layout/Footer.tsx:11"
+  ],
+  "宜蘭縣民宿3148號": [
+    "components/layout/Footer.tsx:25"
+  ],
+  "{0}（暫未設定連結）": [
+    "components/layout/Footer.tsx:70",
+    "components/layout/Footer.tsx:72"
+  ],
+  "© 2026 慢慢蒔光 STime Villa. All Rights Reserved.": [
+    "components/layout/Footer.tsx:84"
+  ],
+  "認識慢寶": [
+    "components/layout/Footer.tsx:89",
+    "components/layout/Header.tsx:36",
+    "components/layout/Header.tsx:74",
+    "components/layout/Header.tsx:242",
+    "pages/Mumbao.tsx:287"
+  ],
+  "關於我們": [
+    "components/layout/Header.tsx:72",
+    "components/layout/Header.tsx:89",
+    "components/layout/Header.tsx:220"
+  ],
+  "最新消息": [
+    "components/layout/Header.tsx:73",
+    "components/layout/Header.tsx:90",
+    "components/sections/News.tsx:27",
+    "pages/News.tsx:127"
+  ],
+  "房型介紹": [
+    "components/layout/Header.tsx:75",
+    "components/layout/Header.tsx:89",
+    "components/sections/Rooms.tsx:98",
+    "lib/site/facilitiesNavigation.ts:11",
+    "pages/Rooms.tsx:115"
+  ],
+  "線上訂房": [
+    "components/layout/Header.tsx:76",
+    "components/layout/Header.tsx:89",
+    "components/shop/FrontendPreviewMenu.tsx:5",
+    "pages/Booking.tsx:1840"
+  ],
+  "宇宙碎品": [
+    "components/layout/Header.tsx:77",
+    "components/layout/Header.tsx:90",
+    "components/shop/FrontendPreviewMenu.tsx:6"
+  ],
+  "媒體報導": [
+    "components/layout/Header.tsx:78"
+  ],
+  "館內設施": [
+    "components/layout/Header.tsx:89",
+    "data/facilitiesGallery.ts:26",
+    "lib/site/facilitiesNavigation.ts:10",
+    "lib/site/facilitiesNavigation.ts:14",
+    "pages/Facilities.tsx:137"
+  ],
+  "開啟導覽選單": [
+    "components/layout/Header.tsx:178"
+  ],
+  "關閉導覽選單": [
+    "components/layout/Header.tsx:206"
+  ],
+  "展開認識慢寶": [
+    "components/layout/Header.tsx:231"
+  ],
+  "更多內容": [
+    "components/layout/Header.tsx:273"
+  ],
+  "會員狀態確認中...": [
+    "components/layout/Header.tsx:289"
+  ],
+  "會員中心": [
+    "components/layout/Header.tsx:298",
+    "components/layout/Header.tsx:370",
+    "components/layout/Header.tsx:373",
+    "pages/CustomerAccount.tsx:500"
+  ],
+  "登出": [
+    "components/layout/Header.tsx:308",
+    "components/layout/Header.tsx:380",
+    "lib/shop/adminAuditLogView.ts:58",
+    "pages/CustomerAccount.tsx:990"
+  ],
+  "登入": [
+    "components/layout/Header.tsx:320",
+    "components/layout/Header.tsx:392",
+    "pages/CustomerAccount.tsx:520",
+    "pages/CustomerLogin.tsx:193"
+  ],
+  "註冊": [
+    "components/layout/Header.tsx:329",
+    "components/layout/Header.tsx:395"
+  ],
+  "會員選單": [
+    "components/layout/Header.tsx:386"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙": [
+    "components/legal/LegalPage.tsx:20"
+  ],
+  "1. 前言": [
+    "components/legal/LegalPage.tsx:90"
+  ],
+  "最後更新日期：": [
+    "components/legal/LegalPage.tsx:96"
+  ],
+  "官網建置與營運說明": [
+    "components/legal/LegalPage.tsx:114"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙官網目前仍在建置中，預計於 2026 年 11 月試營運。最新服務內容與營運資訊以官網公告為準。": [
+    "components/legal/LegalPage.tsx:117"
+  ],
+  "{0} 照片": [
+    "components/rooms/RoomGallery.tsx:61"
+  ],
+  "放大照片：{0}": [
+    "components/rooms/RoomGallery.tsx:65"
+  ],
+  "上一張照片": [
+    "components/rooms/RoomGallery.tsx:72",
+    "components/rooms/RoomGallery.tsx:72",
+    "components/rooms/RoomGalleryLightbox.tsx:40",
+    "components/rooms/RoomGalleryLightbox.tsx:40"
+  ],
+  "下一張照片": [
+    "components/rooms/RoomGallery.tsx:75",
+    "components/rooms/RoomGallery.tsx:75",
+    "components/rooms/RoomGalleryLightbox.tsx:44",
+    "components/rooms/RoomGalleryLightbox.tsx:44"
+  ],
+  "向前捲動縮圖": [
+    "components/rooms/RoomGallery.tsx:82",
+    "components/rooms/RoomGallery.tsx:82"
+  ],
+  "第 {0} 張：{1}": [
+    "components/rooms/RoomGallery.tsx:89"
+  ],
+  "向後捲動縮圖": [
+    "components/rooms/RoomGallery.tsx:98",
+    "components/rooms/RoomGallery.tsx:98"
+  ],
+  "關閉照片": [
+    "components/rooms/RoomGalleryLightbox.tsx:34",
+    "components/rooms/RoomGalleryLightbox.tsx:34"
+  ],
+  "照片縮放": [
+    "components/rooms/RoomGalleryZoom.tsx:34"
+  ],
+  "縮小照片": [
+    "components/rooms/RoomGalleryZoom.tsx:35",
+    "components/rooms/RoomGalleryZoom.tsx:35"
+  ],
+  "圖片縮放倍率": [
+    "components/rooms/RoomGalleryZoom.tsx:37"
+  ],
+  "放大照片": [
+    "components/rooms/RoomGalleryZoom.tsx:38",
+    "components/rooms/RoomGalleryZoom.tsx:38"
+  ],
+  "還原完整照片": [
+    "components/rooms/RoomGalleryZoom.tsx:40",
+    "components/rooms/RoomGalleryZoom.tsx:40"
+  ],
+  "慢慢蒔光 STime Villa 宜蘭員山包棟民宿的白色建築與山景倒影": [
+    "components/sections/About.tsx:23",
+    "pages/About.tsx:110"
+  ],
+  "閱讀慢慢蒔光宜蘭員山包棟民宿的品牌故事": [
+    "components/sections/About.tsx:58"
+  ],
+  "OUR STORY / 關於慢慢蒔光": [
+    "components/sections/About.tsx:61"
+  ],
+  "預約 · 歸零": [
+    "components/sections/BookingCTA.tsx:32"
+  ],
+  "給自己一段空白，讓靈魂跟上身體。": [
+    "components/sections/BookingCTA.tsx:40"
+  ],
+  "走進慢寶宇宙繪本裡，體驗全台首創的原創繪本沉浸宇宙": [
+    "components/sections/Hero.tsx:38"
+  ],
+  "慢慢蒔光": [
+    "components/sections/Hero.tsx:39"
+  ],
+  "什麼都不做，也值得被愛。": [
+    "components/sections/Hero.tsx:41",
+    "pages/Mumbao.tsx:302",
+    "pages/Mumbao.tsx:484"
+  ],
+  "五間公開主題房，一間留給宇宙的隱藏星房。": [
+    "components/sections/Rooms.tsx:101",
+    "pages/Rooms.tsx:118"
+  ],
+  "巨蟹": [
+    "components/sections/Rooms.tsx:151"
+  ],
+  "守護星座｜": [
+    "components/sections/Rooms.tsx:163",
+    "pages/Rooms.tsx:173"
+  ],
+  "前往第 {0} 張投影片": [
+    "components/sections/Rooms.tsx:215"
+  ],
+  "移除商品": [
+    "components/shop/CartLineItem.tsx:36"
+  ],
+  "移除": [
+    "components/shop/CartLineItem.tsx:39"
+  ],
+  "已選規格": [
+    "components/shop/CartLineItem.tsx:50"
+  ],
+  "單價": [
+    "components/shop/CartLineItem.tsx:59",
+    "components/shop/OrderPrintView.tsx:245"
+  ],
+  "數量": [
+    "components/shop/CartLineItem.tsx:66",
+    "components/shop/OrderPrintView.tsx:246"
+  ],
+  "小計": [
+    "components/shop/CartLineItem.tsx:71",
+    "components/shop/OrderPrintView.tsx:247"
+  ],
+  "訂單摘要": [
+    "components/shop/CheckoutSummary.tsx:29"
+  ],
+  "{0} / {1} 件": [
+    "components/shop/CheckoutSummary.tsx:39"
+  ],
+  "商品小計": [
+    "components/shop/CheckoutSummary.tsx:52",
+    "components/shop/OrderPrintView.tsx:277",
+    "pages/CustomerAccount.tsx:969",
+    "pages/OrderLookup.tsx:257"
+  ],
+  "運費": [
+    "components/shop/CheckoutSummary.tsx:56",
+    "components/shop/OrderPrintView.tsx:281",
+    "pages/CustomerAccount.tsx:973",
+    "pages/OrderLookup.tsx:261"
+  ],
+  "人工確認": [
+    "components/shop/CheckoutSummary.tsx:57"
+  ],
+  "總金額": [
+    "components/shop/CheckoutSummary.tsx:61",
+    "components/shop/OrderPrintView.tsx:203",
+    "components/shop/OrderPrintView.tsx:286"
+  ],
+  "前往結帳": [
+    "components/shop/CheckoutSummary.tsx:82",
+    "pages/Cart.tsx:83"
+  ],
+  "付款採人工確認。送出訂單後，管家會再與你確認付款、庫存與出貨細節。": [
+    "components/shop/CheckoutSummary.tsx:86"
+  ],
+  "官網首頁": [
+    "components/shop/FrontendPreviewMenu.tsx:4"
+  ],
+  "前台預覽": [
+    "components/shop/FrontendPreviewMenu.tsx:13"
+  ],
+  "備貨單預覽": [
+    "components/shop/OrderPrintView.tsx:158"
+  ],
+  "確認內容後即可列印或截圖留存。": [
+    "components/shop/OrderPrintView.tsx:159"
+  ],
+  "關閉": [
+    "components/shop/OrderPrintView.tsx:169"
+  ],
+  "列印": [
+    "components/shop/OrderPrintView.tsx:176"
+  ],
+  "慢慢蒔光｜備貨單": [
+    "components/shop/OrderPrintView.tsx:186"
+  ],
+  "建立時間：": [
+    "components/shop/OrderPrintView.tsx:189",
+    "pages/OrderLookup.tsx:169"
+  ],
+  "訂單資訊": [
+    "components/shop/OrderPrintView.tsx:196"
+  ],
+  "訂單編號": [
+    "components/shop/OrderPrintView.tsx:198",
+    "pages/OrderComplete.tsx:66"
+  ],
+  "訂單來源": [
+    "components/shop/OrderPrintView.tsx:199"
+  ],
+  "訂單狀態": [
+    "components/shop/OrderPrintView.tsx:200"
+  ],
+  "付款狀態": [
+    "components/shop/OrderPrintView.tsx:201"
+  ],
+  "付款方式": [
+    "components/shop/OrderPrintView.tsx:202",
+    "pages/Booking.tsx:2784",
+    "pages/Checkout.tsx:500"
+  ],
+  "顧客資訊": [
+    "components/shop/OrderPrintView.tsx:208"
+  ],
+  "顧客姓名": [
+    "components/shop/OrderPrintView.tsx:210"
+  ],
+  "電話": [
+    "components/shop/OrderPrintView.tsx:211",
+    "pages/Booking.tsx:2617",
+    "pages/OrderLookup.tsx:222"
+  ],
+  "地址": [
+    "components/shop/OrderPrintView.tsx:214",
+    "pages/OrderLookup.tsx:230"
+  ],
+  "備註": [
+    "components/shop/OrderPrintView.tsx:217",
+    "pages/BookingManage.tsx:312",
+    "pages/Checkout.tsx:467"
+  ],
+  "出貨資訊": [
+    "components/shop/OrderPrintView.tsx:225"
+  ],
+  "物流方式": [
+    "components/shop/OrderPrintView.tsx:228"
+  ],
+  "物流單號": [
+    "components/shop/OrderPrintView.tsx:231",
+    "pages/OrderLookup.tsx:247"
+  ],
+  "商品明細": [
+    "components/shop/OrderPrintView.tsx:238"
+  ],
+  "商品名稱": [
+    "components/shop/OrderPrintView.tsx:243"
+  ],
+  "規格": [
+    "components/shop/OrderPrintView.tsx:244"
+  ],
+  "房內": [
+    "components/shop/ProductCard.tsx:12"
+  ],
+  "小物": [
+    "components/shop/ProductCard.tsx:12"
+  ],
+  "房內同款": [
+    "components/shop/ProductCard.tsx:12"
+  ],
+  "版畫": [
+    "components/shop/ProductCard.tsx:13",
+    "pages/Shop.tsx:14"
+  ],
+  "限量": [
+    "components/shop/ProductCard.tsx:13"
+  ],
+  "限量版": [
+    "components/shop/ProductCard.tsx:13"
+  ],
+  "慢寶": [
+    "components/shop/ProductCard.tsx:14",
+    "pages/Chat.tsx:11",
+    "pages/Shop.tsx:29"
+  ],
+  "慢寶原創": [
+    "components/shop/ProductCard.tsx:14"
+  ],
+  "文創選物": [
+    "components/shop/ProductCard.tsx:15"
+  ],
+  "售完補貨中": [
+    "components/shop/ProductCard.tsx:23",
+    "components/shop/ProductCard.tsx:61"
+  ],
+  "少量現貨": [
+    "components/shop/ProductCard.tsx:30"
+  ],
+  "庫存 {0}": [
+    "components/shop/ProductCard.tsx:36",
+    "pages/ProductDetail.tsx:209"
+  ],
+  "種規格": [
+    "components/shop/ProductCard.tsx:86"
+  ],
+  "等待補貨": [
+    "components/shop/ProductCard.tsx:100"
+  ],
+  "人工確認付款": [
+    "components/shop/ProductCard.tsx:100",
+    "lib/shop/labels.ts:26",
+    "pages/Checkout.tsx:501"
+  ],
+  "查看詳情": [
+    "components/shop/ProductCard.tsx:109",
+    "pages/CustomerAccount.tsx:876"
+  ],
+  "商品正在雲朵上整理中": [
+    "components/shop/ProductGrid.tsx:29"
+  ],
+  "慢寶正在把明信片、杯墊、版畫與房內小物排好隊。你也可以先看看購物車，稍後再回來逛逛。": [
+    "components/shop/ProductGrid.tsx:32"
+  ],
+  "查看購物車": [
+    "components/shop/ProductGrid.tsx:40",
+    "pages/ProductDetail.tsx:245"
+  ],
+  "減少數量": [
+    "components/shop/QuantityStepper.tsx:27"
+  ],
+  "增加數量": [
+    "components/shop/QuantityStepper.tsx:40"
+  ],
+  "測試模式｜慢寶商店目前尚未正式開放": [
+    "components/shop/ShopTestGate.tsx:20"
+  ],
+  "退出測試": [
+    "components/shop/ShopTestGate.tsx:26"
+  ],
+  "測試密碼錯誤": [
+    "components/shop/ShopTestGate.tsx:41",
+    "pages/Booking.tsx:1431"
+  ],
+  "商城準備中": [
+    "components/shop/ShopTestGate.tsx:68"
+  ],
+  "慢寶商店目前正在準備中，尚未正式開放。": [
+    "components/shop/ShopTestGate.tsx:71"
+  ],
+  "請輸入測試密碼": [
+    "components/shop/ShopTestGate.tsx:75"
+  ],
+  "商品 QR code": [
+    "components/shop/VariantQrCode.tsx:21"
+  ],
+  "QR code 產生失敗": [
+    "components/shop/VariantQrCode.tsx:52"
+  ],
+  "請先填商品編號": [
+    "components/shop/VariantQrCode.tsx:77"
+  ],
+  "產生中...": [
+    "components/shop/VariantQrCode.tsx:114"
+  ],
+  "下載 QR code": [
+    "components/shop/VariantQrCode.tsx:128"
+  ],
+  "會員資料暫時無法讀取，請稍後再試。": [
+    "contexts/CustomerAuthContext.tsx:59"
+  ],
+  "會員登入狀態暫時無法讀取。": [
+    "contexts/CustomerAuthContext.tsx:82",
+    "contexts/CustomerAuthContext.tsx:89"
+  ],
+  "會員 Auth 設定暫時無法使用。": [
+    "contexts/CustomerAuthContext.tsx:110"
+  ],
+  "請先登入會員。": [
+    "contexts/CustomerAuthContext.tsx:234",
+    "lib/shop/customerOrdersApi.ts:81",
+    "lib/shop/customerProfileApi.ts:118"
+  ],
+  "降落在員山的白雲基地": [
+    "data/aboutContent.ts:3"
+  ],
+  "宜蘭員山，是水的故鄉，也是雲霧繚繞的起點。": [
+    "data/aboutContent.ts:5"
+  ],
+  "很久以前，來自第七維度的慢靈魂——慢寶（Mumbao），在宇宙中尋找一個能讓時間慢下來的座標。他看見了員山的純淨與溫柔，於是決定降落。": [
+    "data/aboutContent.ts:6"
+  ],
+  "慢慢蒔光（STime Villa），就是慢寶在地球親手打造的「白雲基地」。這座純白的建築，並非為了「居住」而建，而是為了「承接」而生。它模仿了慢寶腳下那朵「蒔光雲」的姿態——柔軟、潔白、且包容。": [
+    "data/aboutContent.ts:7"
+  ],
+  "我們在這裡撐開了一道防護罩，過濾掉世界的焦慮與雜訊。在這裡，雲是停下來的，時間也是。": [
+    "data/aboutContent.ts:8"
+  ],
+  "在浩瀚的宇宙中，每顆星辰都蘊含著古老的行星能量。我們以神秘而浪漫的希臘神話為靈感，一手點亮了『慢寶宇宙』。我們把諸神的祝福與星軌的溫柔凝聚在此，邀請你住進這場穿越千年的浪漫神話，漫遊在時間之外。": [
+    "data/aboutContent.ts:13"
+  ],
+  "在這裡，時間不是向外流逝，而是向內共振。這座星軌矩陣映射著你深邃的高維靈魂，我們透過純粹的藝術氛圍，將靈性的療癒能量實體化。": [
+    "data/aboutContent.ts:14"
+  ],
+  "慢寶將化身為最溫柔的引路人，輕輕喚醒那個在喧囂塵世中、被遺忘許久的內在小孩。": [
+    "data/aboutContent.ts:15"
+  ],
+  "允許自己褪去社會的武裝，什麼都不做，在這裡與最初的自己深深相擁，感受靈魂本自具足的愛。": [
+    "data/aboutContent.ts:16"
+  ],
+  "宜蘭縣員山鄉深洲二路158號": [
+    "data/contact.ts:6"
+  ],
+  "誰說包棟度假，只能在「頂級品味」與「極致娛樂」之間二選一？🥂✨": [
+    "data/facilitiesContent.ts:10",
+    "data/facilitiesContent.ts:19"
+  ],
+  "「我在當代，畫當代。」 🖌️🌌": [
+    "data/facilitiesContent.ts:11",
+    "data/facilitiesContent.ts:20"
+  ],
+  "走進「慢慢蒔光」，不只是住進一間 Villa，而是直接住進了獨創藝術品的靈魂裡，享受獨一無二的沉浸式體驗。": [
+    "data/facilitiesContent.ts:12",
+    "data/facilitiesContent.ts:21"
+  ],
+  "【品牌引言】": [
+    "data/facilitiesContent.ts:17"
+  ],
+  "台灣原創 IP 主題空間": [
+    "data/facilitiesContent.ts:26"
+  ],
+  "全館以「慢寶宇宙」為策展核心，所見的系列角色、來自宇宙的慢靈魂療癒家族、星宿故事以及全棟專屬軟裝設計，皆為館方獨立原創。我們將原創藝術、空間設計與住宿體驗融為一體，打造一座真正可以住進去的當代藝術館。": [
+    "data/facilitiesContent.ts:28"
+  ],
+  "在這裡，奶色白牆與稻田交織出頂級的自然採光，每一個角落，都是攝影棚等級的當代美學。但最浪漫的是，當夜幕低垂，你可以一邊享受極致的視覺饗宴，一邊徹底解放台灣人熱愛聚會的「包棟靈魂」！": [
+    "data/facilitiesContent.ts:29"
+  ],
+  "【核心空間與全齡體驗】": [
+    "data/facilitiesContent.ts:37"
+  ],
+  "這次度假，讓最可愛的 #慢寶宇宙 全程溫柔陪伴：": [
+    "data/facilitiesContent.ts:39"
+  ],
+  "✨ 沉浸式十二星座空間 ｜": [
+    "data/facilitiesContent.ts:44"
+  ],
+  "全館採用仿生雲朵式懸浮吊頂與內嵌雲層燈光。全棟以奶白畫布為底，將線條留給天花板的雲朵弧度，讓宜蘭員山最純淨的自然光，像水彩一樣在牆面自由暈染。搭配專屬原創藝術策展與獨家畫作，在星宿故事的療癒祝福中沉沉入睡。（館內規劃 5 間獨立客房，貼心配置 7 套專屬衛浴，房內均配有 55-65 吋大螢幕電視與獨家原創軟裝）。": [
+    "data/facilitiesContent.ts:46"
+  ],
+  "☕ 慢靈魂迎賓下午茶 ｜": [
+    "data/facilitiesContent.ts:52"
+  ],
+  "午後陽光灑落奶白大廳與稻田窗景，在專屬慢寶宇宙餐具與在地美味的陪伴下，與親友共享靜謐優雅的下午茶時光，讓味蕾也跟著慢下來。": [
+    "data/facilitiesContent.ts:54"
+  ],
+  "🎤 極致歡唱 KTV ｜": [
+    "data/facilitiesContent.ts:60"
+  ],
+  "在奶白色大客廳的 85 吋大螢幕電視與頂級音響圍繞下，和最重要的人一起唱出你們的故事。": [
+    "data/facilitiesContent.ts:62"
+  ],
+  "🀄 沉浸式麻將房 ｜": [
+    "data/facilitiesContent.ts:68"
+  ],
+  "圍繞在特製獨家慢寶宇宙軟裝與變裝慢寶的可愛氛圍中，搭配過山車電動麻將桌，讓摸牌也變得無比優雅。": [
+    "data/facilitiesContent.ts:70"
+  ],
+  "🥩 星空微醺烤肉 ｜": [
+    "data/facilitiesContent.ts:76"
+  ],
+  "在員山鄉清涼的夜風中生起炭火，大口吃肉、小酌微醺，享受最純粹的相聚時光。": [
+    "data/facilitiesContent.ts:78"
+  ],
+  "🍳 美拉德中古奶油餐廚 ｜": [
+    "data/facilitiesContent.ts:83"
+  ],
+  "專屬獨立自然光空間，備有慢寶宇宙質感餐具。包棟獨享專屬料理舞台，無論輕食、深夜火鍋，甚至是提早預約星級到府私廚料理，都能優雅落座。": [
+    "data/facilitiesContent.ts:85"
+  ],
+  "👶 親子與長輩的溫柔降落 ｜": [
+    "data/facilitiesContent.ts:91"
+  ],
+  "一樓設有免爬樓梯的暖心孝親房。館內更備妥頂級保姆級備品：摺疊式嬰兒床、奶瓶消毒鍋、嬰兒澡盆、兒童繪本與玩具推車。不論是帶上阿公阿嬤，還是家裡的小寶貝，都能輕鬆享受頂級度假。": [
+    "data/facilitiesContent.ts:93"
+  ],
+  "🛸 登陸限定！星際旅客火箭筒 Mini 吧 ｜": [
+    "data/facilitiesContent.ts:99"
+  ],
+  "降落慢慢蒔光的第一站，先到火箭筒報到！慢慢蒔光特製的能量補給站，裡面不只有嘴饞必備的小零食，還貼心準備了宜蘭在地超濃醇香豆奶！一口喝下，直接開啟極致療癒的一天 🥛✨": [
+    "data/facilitiesContent.ts:101"
+  ],
+  "🎁 宇宙的雙向奔赴｜專屬藏家禮 ｜": [
+    "data/facilitiesContent.ts:107"
+  ],
+  "退房時，別忘了走進館內的 #慢寶宇宙 專櫃，帶走來自宇宙的祝福。這份獨家限定的文創禮，讓這份獨一無二的療癒，在退房後繼續溫暖你的日常生活。": [
+    "data/facilitiesContent.ts:109"
+  ],
+  "【季節限定體驗】": [
+    "data/facilitiesContent.ts:117"
+  ],
+  "💦 慢寶夏日水上藝術雙池 ｜ 5–10 月限定": [
+    "data/facilitiesContent.ts:122"
+  ],
+  "• 人寵分池・每組住客換水：戶外設置 2 座折疊式戲水池，分為旅客戲水池與毛孩專屬戲水池，讓大人、小朋友與毛孩都能擁有各自自在、安心的戲水空間。每組住客入住前皆重新換水，在陽光與自然景致之間，享受乾淨舒適的夏日時光。": [
+    "data/facilitiesContent.ts:124"
+  ],
+  "• 慢寶宇宙專屬水上藝術備品：提供慢寶宇宙原創星座藝術浮板與慢寶專屬泳圈，將藝術體驗從館內延伸至水面，打造只有在慢慢蒔光才能體驗與拍攝的夏日場景。": [
+    "data/facilitiesContent.ts:125"
+  ],
+  "【毛孩友善禮遇】": [
+    "data/facilitiesContent.ts:133"
+  ],
+  "🐾 頂級寵物友善 ｜": [
+    "data/facilitiesContent.ts:138"
+  ],
+  "誰說住進當代藝術館，只能把最愛的毛孩留在家？館內特別備妥 Cirius Pet 近紅外線寵物熱敷墊、專屬餐碗與活動圍籬，讓毛孩也能化身雜誌名模，跟著你一起優雅度假。（🐶 貼心提醒：毛孩不上床與沙發，入住需酌收清潔費與押金唷！）": [
+    "data/facilitiesContent.ts:142"
+  ],
+  "【星空、庭院與味蕾饗宴】": [
+    "data/facilitiesContent.ts:149"
+  ],
+  "01 ｜ AFTER DARK ‧ 無垠星空露台": [
+    "data/facilitiesContent.ts:154"
+  ],
+  "專屬的觀星與放鬆平台，在遼闊夜色之下，感受宜蘭緩慢而寧靜的生活節奏。": [
+    "data/facilitiesContent.ts:156"
+  ],
+  "02 ｜ GARDEN ‧ 庭院美學烤肉專區": [
+    "data/facilitiesContent.ts:161"
+  ],
+  "提供戶外烤肉場地與設備，讓親友相聚不只是一次聚餐，更是一場發生在庭院裡的美好生活體驗。": [
+    "data/facilitiesContent.ts:163"
+  ],
+  "03 ｜ PRIVATE TABLE ‧ 口袋名單私廚服務（預約加購）": [
+    "data/facilitiesContent.ts:168"
+  ],
+  "精選優質私廚團隊到府料理，在慢寶宇宙的藝術空間裡，享用一場為旅人量身準備的專屬餐桌饗宴。": [
+    "data/facilitiesContent.ts:170"
+  ],
+  "慢慢蒔光，讓住宿不只是停留一晚，而是住進藝術裡，成為慢寶宇宙故事的一部分。": [
+    "data/facilitiesContent.ts:176"
+  ],
+  "從宜蘭出發，讓慢寶宇宙一步步走向世界": [
+    "data/news.ts:38"
+  ],
+  "這幾天，慢慢蒔光又收到一份值得紀念的文件——來自日本文化廳的著作權登記。": [
+    "data/news.ts:40",
+    "data/news.ts:42",
+    "data/news.ts:57"
+  ],
+  "從美國、中國的著作權登記，到台灣公證，再到這次的日本，每一步，都是我們認真守護原創的足跡。": [
+    "data/news.ts:43"
+  ],
+  "對我們來說，這些文件背後，是無數次的畫稿修改、角色調整，以及把想像一點一點變成現實的日子。": [
+    "data/news.ts:44"
+  ],
+  "從慢寶頭上的小愛心，到陪你坐下的雲朵沙發；從畫裡的星座故事，到可以真正走進去的房間，我們一直努力把「慢寶宇宙」帶進現實。": [
+    "data/news.ts:45"
+  ],
+  "慢慢蒔光顛覆傳統旅宿的想像，讓住宿也能成為一場走進原創藝術的美學體驗療癒旅程。": [
+    "data/news.ts:46"
+  ],
+  "讓你在雲朵、色彩與故事之間，放下緊繃的肩膀，找回那個還會做夢、還會被小事感動的自己。": [
+    "data/news.ts:47"
+  ],
+  "謝謝每一位喜歡慢寶、支持慢慢蒔光的人。": [
+    "data/news.ts:48"
+  ],
+  "這個從宜蘭長出來的小小宇宙，正帶著你們的喜歡，慢慢走向更遠的地方。": [
+    "data/news.ts:49"
+  ],
+  "慢寶乘著飛機，帶著原創著作權登記足跡從宜蘭走向世界": [
+    "data/news.ts:52"
+  ],
+  "從宜蘭出發，讓慢寶宇宙一步步走向世界｜慢慢蒔光 STime Villa": [
+    "data/news.ts:55"
+  ],
+  "慢慢蒔光，不只是一間民宿": [
+    "data/news.ts:65"
+  ],
+  "一座可以過夜的當代藝術館，也能成為求婚、抓周、婚禮儀式、品牌攝影、商務會議與影像創作等重要時刻的專屬場景。": [
+    "data/news.ts:67"
+  ],
+  "一座可以過夜的當代藝術館，也可以成為每個重要時刻的專屬場景。✨": [
+    "data/news.ts:68"
+  ],
+  "慢慢蒔光每日僅接待一組旅客，館內融合原創慢寶宇宙、十二星座主題空間與奶油中古美學。從私人旅行、人生紀念，到品牌創作與商務交流，都能在這裡擁有完整而不受打擾的獨立空間。": [
+    "data/news.ts:70"
+  ],
+  "慢慢蒔光當代藝術旅宿與多元包棟包場場景": [
+    "data/news.ts:73"
+  ],
+  "慢慢蒔光，不只是一間民宿｜宜蘭包棟・包場・攝影場地｜STime Villa": [
+    "data/news.ts:75"
+  ],
+  "慢慢蒔光是一座可以過夜的當代藝術館，提供宜蘭包棟、求婚、抓周、迎娶、商務會議、品牌攝影、MV 與微電影拍攝等多元包場需求，每日僅接待一組旅客。": [
+    "data/news.ts:77"
+  ],
+  "適合多種包棟與包場需求：": [
+    "data/news.ts:79"
+  ],
+  "💍 浪漫求婚": [
+    "data/news.ts:82"
+  ],
+  "👭 閨蜜同遊": [
+    "data/news.ts:83"
+  ],
+  "🥂 婚前單身派對": [
+    "data/news.ts:84"
+  ],
+  "👶 寶寶抓周": [
+    "data/news.ts:85"
+  ],
+  "🩵🩷 寶寶性別揭曉派對": [
+    "data/news.ts:86"
+  ],
+  "🎎 迎娶與婚禮儀式": [
+    "data/news.ts:87"
+  ],
+  "👨‍👩‍👧‍👦 家族聚會": [
+    "data/news.ts:88"
+  ],
+  "🎉 公司尾牙與團隊活動": [
+    "data/news.ts:89"
+  ],
+  "💼 包棟商務會議": [
+    "data/news.ts:90"
+  ],
+  "📷 人像、商品及品牌形象攝影": [
+    "data/news.ts:91"
+  ],
+  "🎬 MV、廣告與微電影拍攝": [
+    "data/news.ts:92"
+  ],
+  "不論是與重要的人留下回憶，還是為作品尋找一個與眾不同的場景，都能包下整座慢寶宇宙，讓這裡只屬於你們。": [
+    "data/news.ts:96"
+  ],
+  "📍慢慢蒔光 STime Villa": [
+    "data/news.ts:99"
+  ],
+  "宜蘭員山｜沉浸式星座藝術包棟": [
+    "data/news.ts:100"
+  ],
+  "每日僅接待一組旅客": [
+    "data/news.ts:101"
+  ],
+  "2026.11.01 試營運": [
+    "data/news.ts:102"
+  ],
+  "活動包場及商業拍攝採預約制，請事先提供活動內容、人數、時間與佈置需求，由館方確認後另行報價。禁止破壞性佈置、膠帶黏貼牆面、危險物品及違法行為，並請遵守館內音量與使用規範。": [
+    "data/news.ts:105"
+  ],
+  "歡迎加入官方 LINE 洽詢：": [
+    "data/news.ts:107"
+  ],
+  "慢寶宇宙的奇幻旅程：我們拿到身分證啦！": [
+    "data/news.ts:117"
+  ],
+  "原創 IP「慢寶 MUMBAO」正式取得多國智慧財產權與著作權保護，慢寶宇宙的奇幻旅程，也正式迎來新的里程碑。": [
+    "data/news.ts:119"
+  ],
+  "很高興向喜愛慢慢蒔光的旅人分享這個好消息！": [
+    "data/news.ts:120"
+  ],
+  "為了守護這隻從第七維度降落的慢靈魂，我們的原創 IP「慢寶 MUMBAO」已經正式取得多國智慧財產權與著作權保護囉！": [
+    "data/news.ts:122"
+  ],
+  "這意味著，無論在台灣還是海外，慢寶與他的白雲基地，都是全宇宙獨一無二的合法存在。": [
+    "data/news.ts:123"
+  ],
+  "未來不論是民宿內的十二星座主題房，或是即將上架的文創周邊，我們都會持續用最高的規格，為大家保護這塊純淨的療癒空間。": [
+    "data/news.ts:124"
+  ],
+  "謝謝大家陪著慢寶一起長大。": [
+    "data/news.ts:125"
+  ],
+  "接下來，也請期待我們的全新周邊登場吧！": [
+    "data/news.ts:126"
+  ],
+  "慢寶 MUMBAO 手持護照，慶祝原創 IP 取得多國智慧財產權與著作權保護": [
+    "data/news.ts:129"
+  ],
+  "慢寶宇宙的奇幻旅程：我們拿到身分證啦！｜慢慢蒔光 STime Villa": [
+    "data/news.ts:131"
+  ],
+  "原創 IP「慢寶 MUMBAO」正式取得多國智慧財產權與著作權保護，從十二星座主題房到文創周邊，慢寶宇宙持續守護屬於旅人的療癒空間。": [
+    "data/news.ts:133"
+  ],
+  "【慢寶宇宙・首部曲】2026 宜蘭最治癒的「星晴時尚展」，這次我們住進去！": [
+    "data/news.ts:140"
+  ],
+  "2026 年 11 月，我們以「慢寶宇宙・星晴時尚」為題，將美學展覽搬進了員山鄉的獨棟villa中。": [
+    "data/news.ts:142",
+    "data/news.ts:146"
+  ],
+  "奢華，是懂得把時間浪費在美好的事物上。": [
+    "data/news.ts:143"
+  ],
+  "慢慢蒔光【星晴時尚】首部曲開展正文：當原創藝術IP 遇上極致空間美學 —— 慢慢蒔光 STime Villa 顛覆您對宜蘭包棟的想像。": [
+    "data/news.ts:145"
+  ],
+  "精心設計的十二星座主題房型，將時尚軟裝與光影美學完美融合，為您的家族聚會、好友慶生或品牌活動，打造前所未有的「策展級住宿體驗」。": [
+    "data/news.ts:147"
+  ],
+  "慢寶宇宙・首部曲：2026 星晴時尚展": [
+    "data/news.ts:150"
+  ],
+  "【展出亮點】": [
+    "data/news.ts:153"
+  ],
+  "空間即展品： 沉浸式體驗慢寶原創 IP 的療癒美學。": [
+    "data/news.ts:155"
+  ],
+  "高規格包棟： 專屬奢華空間，兼顧寵物友善的精緻細節。": [
+    "data/news.ts:156"
+  ],
+  "專屬您的度假儀式感。": [
+    "data/news.ts:157"
+  ],
+  "慢寶 LINE 貼圖即將上架": [
+    "data/news.ts:166",
+    "data/news.ts:176"
+  ],
+  "慢寶 MUMBAO 將以日常貼圖的形式，陪你把溫柔、慢下來與「什麼都不做，也值得被愛」帶進每一天的對話裡。": [
+    "data/news.ts:168"
+  ],
+  "讓慢寶，把溫柔帶進日常對話": [
+    "data/news.ts:169"
+  ],
+  "慢寶 MUMBAO 的 LINE 貼圖正在準備上架中。這次會以日常陪伴、溫柔回應與慢下來的心情為核心，讓慢寶在每一次對話裡接住你的情緒。": [
+    "data/news.ts:171"
+  ],
+  "貼圖內容將延伸慢寶的核心精神：「什麼都不做，也值得被愛。」不論是想說早安、想給朋友一點鼓勵，或只是想用可愛的方式表達今天想慢一點，慢寶都會陪你一起出現。": [
+    "data/news.ts:172"
+  ],
+  "實際上架時間與下載資訊，將以慢慢蒔光官網與官方社群公告為準。": [
+    "data/news.ts:173"
+  ],
+  "慢慢蒔光 2026 年 11 月試營運籌備中": [
+    "data/news.ts:183",
+    "data/news.ts:193"
+  ],
+  "慢慢蒔光 STime Villa 正在為 2026 年 11 月試營運做最後準備，包含空間整理、房型體驗、入住動線與服務細節，期待與旅人慢慢相見。": [
+    "data/news.ts:185"
+  ],
+  "在正式迎接旅人之前，先把每一個細節慢慢準備好": [
+    "data/news.ts:186"
+  ],
+  "慢慢蒔光 STime Villa 正在為 2026 年 11 月試營運進行最後籌備。從公共空間、房型體驗、入住動線到服務細節，我們希望每一段停留都能保有安靜、自在與被好好接住的感覺。": [
+    "data/news.ts:188"
+  ],
+  "這裡不是急著完成的地方，而是一座慢慢整理、慢慢靠近旅人的白雲基地。未來將提供適合家庭、朋友與毛孩同行的包棟住宿體驗，讓旅人在山與田之間，留下一段真正能放慢的時間。": [
+    "data/news.ts:189"
+  ],
+  "試營運相關日期、訂房方式與入住資訊，將以官網最新公告為準。": [
+    "data/news.ts:190"
+  ],
+  "慢寶文創商品準備上架": [
+    "data/news.ts:200",
+    "data/news.ts:210"
+  ],
+  "以慢寶 MUMBAO 原創 IP 為核心的文創商品正在準備中，未來將陸續推出貼近住宿體驗與日常陪伴的小物。": [
+    "data/news.ts:202"
+  ],
+  "把慢寶的柔軟、溫暖與陪伴，帶回日常": [
+    "data/news.ts:203"
+  ],
+  "慢寶 MUMBAO 原創 IP 文創商品正在準備中。未來商品將延伸慢寶的療癒精神，讓柔軟、溫暖與陪伴不只停留在住宿空間，也能成為日常生活裡的小小提醒。": [
+    "data/news.ts:205"
+  ],
+  "我們希望每一件文創商品，都不只是紀念品，而是能承載慢寶想傳遞的那句話：「什麼都不做，也值得被愛。」": [
+    "data/news.ts:206"
+  ],
+  "商品品項、上架時間與購買方式，將於慢慢蒔光官網與官方社群陸續公開。": [
+    "data/news.ts:207"
+  ],
+  "慢慢蒔光官網資訊陸續更新": [
+    "data/news.ts:217",
+    "data/news.ts:227"
+  ],
+  "慢慢蒔光官網正在持續整理中，未來將陸續更新房型、入住資訊、慢寶介紹與相關公告。": [
+    "data/news.ts:219"
+  ],
+  "關於住宿、房型與慢寶宇宙的內容，會在這裡慢慢整理": [
+    "data/news.ts:220"
+  ],
+  "慢慢蒔光 STime Villa 官方網站正在持續更新中。未來將陸續整理房型介紹、入住資訊、寵物友善說明、交通方式、慢寶 MUMBAO 原創 IP 介紹與相關最新公告。": [
+    "data/news.ts:222"
+  ],
+  "我們希望官網不只是提供資訊的地方，也是一個能慢慢認識慢慢蒔光與慢寶宇宙的入口。關於試營運、文創商品、LINE 貼圖與住宿體驗的最新消息，都會在這裡逐步公開。": [
+    "data/news.ts:223"
+  ],
+  "正式資訊仍以慢慢蒔光官網公告為準。": [
+    "data/news.ts:224"
+  ],
+  "雲心 S521": [
+    "data/rooms.ts:30"
+  ],
+  "雙子 × 水瓶": [
+    "data/rooms.ts:32",
+    "data/rooms.ts:47"
+  ],
+  "雙子": [
+    "data/rooms.ts:36"
+  ],
+  "水瓶": [
+    "data/rooms.ts:40"
+  ],
+  "雲心 S521 雙子 × 水瓶主題房空間": [
+    "data/rooms.ts:45"
+  ],
+  "也許你的靈感，就藏在今晚的雲裡。": [
+    "data/rooms.ts:46"
+  ],
+  "雲心艙是慢寶宇宙最有想像力的地方。": [
+    "data/rooms.ts:49"
+  ],
+  "雙子的靈動\n遇見水瓶的創意。": [
+    "data/rooms.ts:50"
+  ],
+  "這朵雲常常飄向未知的地方，\n帶著笑聲與奇妙的想法。": [
+    "data/rooms.ts:51"
+  ],
+  "慢寶喜歡在這裡發呆，\n因為每一次抬頭看天空，": [
+    "data/rooms.ts:52"
+  ],
+  "都可能看到新的星星。": [
+    "data/rooms.ts:53"
+  ],
+  "也許你的靈感，\n就藏在今晚的雲裡。": [
+    "data/rooms.ts:54"
+  ],
+  "畫雲 S360": [
+    "data/rooms.ts:65"
+  ],
+  "天蠍 × 雙魚": [
+    "data/rooms.ts:67",
+    "data/rooms.ts:81"
+  ],
+  "天蠍": [
+    "data/rooms.ts:71"
+  ],
+  "雙魚": [
+    "data/rooms.ts:75"
+  ],
+  "畫雲 S360 天蠍 × 雙魚主題房空間": [
+    "data/rooms.ts:79"
+  ],
+  "有些夢，不用急著醒。": [
+    "data/rooms.ts:80"
+  ],
+  "畫雲艙是慢寶最有靈感的地方。": [
+    "data/rooms.ts:83"
+  ],
+  "天蠍的深邃\n遇見雙魚的夢境。": [
+    "data/rooms.ts:84"
+  ],
+  "這裡的雲朵像畫布，\n每個來到的人\n都會在心裡畫出自己的宇宙。": [
+    "data/rooms.ts:85"
+  ],
+  "慢寶悄悄說：": [
+    "data/rooms.ts:86"
+  ],
+  "「有些夢，不用急著醒。」": [
+    "data/rooms.ts:87"
+  ],
+  "今晚，就在雲裡慢慢做夢。": [
+    "data/rooms.ts:88"
+  ],
+  "雲間 S530": [
+    "data/rooms.ts:99"
+  ],
+  "處女 × 射手": [
+    "data/rooms.ts:101",
+    "data/rooms.ts:116"
+  ],
+  "處女": [
+    "data/rooms.ts:105"
+  ],
+  "射手": [
+    "data/rooms.ts:109"
+  ],
+  "雲間 S530 處女 × 射手主題房空間": [
+    "data/rooms.ts:114"
+  ],
+  "也許你的下一段故事，就在雲與雲之間。": [
+    "data/rooms.ts:115"
+  ],
+  "雲間艙是一朵自由的雲。": [
+    "data/rooms.ts:118"
+  ],
+  "處女的細緻\n遇見射手的遠方。": [
+    "data/rooms.ts:119"
+  ],
+  "一邊是秩序與安定，\n一邊是探索與冒險。": [
+    "data/rooms.ts:120"
+  ],
+  "慢寶喜歡坐在這裡看天空，\n因為每一片雲\n都在慢慢旅行。": [
+    "data/rooms.ts:121"
+  ],
+  "也許你的下一段故事，\n就在雲與雲之間。": [
+    "data/rooms.ts:122"
+  ],
+  "牧雲 S666": [
+    "data/rooms.ts:133"
+  ],
+  "牡羊 × 獅子": [
+    "data/rooms.ts:135",
+    "data/rooms.ts:149"
+  ],
+  "牡羊": [
+    "data/rooms.ts:139"
+  ],
+  "獅子": [
+    "data/rooms.ts:143"
+  ],
+  "牧雲 S666 牡羊 × 獅子主題房空間": [
+    "data/rooms.ts:147",
+    "data/s666Gallery.ts:3",
+    "data/s666Gallery.ts:4",
+    "data/s666Gallery.ts:5",
+    "data/s666Gallery.ts:6",
+    "data/s666Gallery.ts:7",
+    "data/s666Gallery.ts:8",
+    "data/s666Gallery.ts:9",
+    "data/s666Gallery.ts:10",
+    "data/s666Gallery.ts:11"
+  ],
+  "如果你想發光，那就勇敢地站在雲上。": [
+    "data/rooms.ts:148"
+  ],
+  "牧雲艙是慢寶宇宙最有活力的地方。": [
+    "data/rooms.ts:151"
+  ],
+  "牡羊的勇氣\n遇見獅子的光芒。": [
+    "data/rooms.ts:152"
+  ],
+  "這裡的雲朵像草原，\n自由又熱情。": [
+    "data/rooms.ts:153"
+  ],
+  "慢寶常說：": [
+    "data/rooms.ts:154"
+  ],
+  "「如果你想發光，\n那就勇敢地站在雲上。」": [
+    "data/rooms.ts:155"
+  ],
+  "今晚，讓星星為你喝采。": [
+    "data/rooms.ts:156"
+  ],
+  "雲容 S888": [
+    "data/rooms.ts:167"
+  ],
+  "天秤 × 金牛": [
+    "data/rooms.ts:169",
+    "data/rooms.ts:183"
+  ],
+  "天秤": [
+    "data/rooms.ts:173"
+  ],
+  "金牛": [
+    "data/rooms.ts:177"
+  ],
+  "雲容 S888 天秤 × 金牛主題房空間": [
+    "data/rooms.ts:181"
+  ],
+  "美好的事物，都值得慢慢感受。": [
+    "data/rooms.ts:182"
+  ],
+  "雲容艙是一朵最優雅的雲。": [
+    "data/rooms.ts:185"
+  ],
+  "天秤的平衡\n遇見金牛的溫柔。": [
+    "data/rooms.ts:186"
+  ],
+  "這裡的一切都慢慢的：": [
+    "data/rooms.ts:187"
+  ],
+  "慢慢喝茶\n慢慢聊天\n慢慢看窗外的田野": [
+    "data/rooms.ts:188"
+  ],
+  "慢寶說：": [
+    "data/rooms.ts:189"
+  ],
+  "「美好的事物，\n都值得慢慢感受。」": [
+    "data/rooms.ts:190"
+  ],
+  "在這朵雲裡，\n時間會變得很柔軟。": [
+    "data/rooms.ts:191"
+  ],
+  "慢慢蒔光 畫雲 S360 雙床房全景": [
+    "data/s360Gallery.ts:3"
+  ],
+  "慢慢蒔光 畫雲 S360 雙床與完整房內空間": [
+    "data/s360Gallery.ts:4"
+  ],
+  "慢慢蒔光 畫雲 S360 床鋪窗景與慢寶地毯": [
+    "data/s360Gallery.ts:5"
+  ],
+  "慢慢蒔光 畫雲 S360 床鋪休憩椅與窗邊空間": [
+    "data/s360Gallery.ts:6"
+  ],
+  "慢慢蒔光 畫雲 S360 梳妝台與圓鏡": [
+    "data/s360Gallery.ts:7"
+  ],
+  "慢慢蒔光 畫雲 S360 天蠍座與雙魚座房型主題牌": [
+    "data/s360Gallery.ts:8"
+  ],
+  "慢慢蒔光 畫雲 S360 天蠍與雙魚慢寶木作藝術": [
+    "data/s360Gallery.ts:9"
+  ],
+  "慢慢蒔光 畫雲 S360 慢寶藝術畫作": [
+    "data/s360Gallery.ts:10"
+  ],
+  "慢慢蒔光 S360 房號牌": [
+    "data/s360Gallery.ts:11"
+  ],
+  "慢慢蒔光 雲心 S521 房間全景": [
+    "data/s521Gallery.ts:3"
+  ],
+  "慢慢蒔光 雲心 S521 夕陽光影房景": [
+    "data/s521Gallery.ts:4"
+  ],
+  "慢慢蒔光 雲心 S521 床鋪與慢寶寢具": [
+    "data/s521Gallery.ts:5"
+  ],
+  "慢慢蒔光 雲心 S521 窗邊休憩座椅": [
+    "data/s521Gallery.ts:6"
+  ],
+  "慢慢蒔光 雲心 S521 雙子座與水瓶座主題藝術": [
+    "data/s521Gallery.ts:7"
+  ],
+  "慢慢蒔光 雲心 S521 雙子主題慢寶木作": [
+    "data/s521Gallery.ts:8"
+  ],
+  "慢慢蒔光 雲心 S521 雙子與水瓶星座燈": [
+    "data/s521Gallery.ts:9"
+  ],
+  "慢慢蒔光 雲心 S521 今晚守值慢寶房牌": [
+    "data/s521Gallery.ts:10"
+  ],
+  "慢慢蒔光 雲心 S521 慢寶藝術畫作與展示櫃": [
+    "data/s521Gallery.ts:11"
+  ],
+  "慢慢蒔光 雲心 S521 蠟燭與慢寶藝術細節": [
+    "data/s521Gallery.ts:12"
+  ],
+  "慢慢蒔光 S521 房號牌": [
+    "data/s521Gallery.ts:13"
+  ],
+  "慢慢蒔光 雲心 S521 遊戲與繪本推車": [
+    "data/s521Gallery.ts:14"
+  ],
+  "慢慢蒔光 雲間 S530 房間全景與床鋪": [
+    "data/s530Gallery.ts:3"
+  ],
+  "慢慢蒔光 雲間 S530 床鋪與房內空間": [
+    "data/s530Gallery.ts:4"
+  ],
+  "慢慢蒔光 雲間 S530 沙發休憩區與藝術畫作": [
+    "data/s530Gallery.ts:5"
+  ],
+  "慢慢蒔光 雲間 S530 花藝與木質閱讀推車": [
+    "data/s530Gallery.ts:6"
+  ],
+  "慢慢蒔光 雲間 S530 處女座與射手座房型主題牌": [
+    "data/s530Gallery.ts:7"
+  ],
+  "慢慢蒔光 雲間 S530 處女與射手慢寶木作藝術": [
+    "data/s530Gallery.ts:8"
+  ],
+  "慢慢蒔光 雲間 S530 處女與射手星座燈": [
+    "data/s530Gallery.ts:9"
+  ],
+  "慢慢蒔光 雲間 S530 熱水壺與杯具設備": [
+    "data/s530Gallery.ts:10"
+  ],
+  "慢慢蒔光 S530 房號牌": [
+    "data/s530Gallery.ts:11"
+  ],
+  "慢慢蒔光 雲容 S888 雙床房全景": [
+    "data/s888Gallery.ts:3"
+  ],
+  "慢慢蒔光 雲容 S888 床鋪與窗邊入住情境": [
+    "data/s888Gallery.ts:4"
+  ],
+  "慢慢蒔光 雲容 S888 梳妝區與房內空間": [
+    "data/s888Gallery.ts:5"
+  ],
+  "慢慢蒔光 雲容 S888 床頭與慢寶寢具": [
+    "data/s888Gallery.ts:6"
+  ],
+  "慢慢蒔光 雲容 S888 天秤座與金牛座主題藝術": [
+    "data/s888Gallery.ts:7"
+  ],
+  "慢慢蒔光 雲容 S888 天秤與金牛星座燈": [
+    "data/s888Gallery.ts:8"
+  ],
+  "慢慢蒔光 雲容 S888 金牛座慢寶木作藝術": [
+    "data/s888Gallery.ts:9"
+  ],
+  "慢慢蒔光 雲容 S888 梳妝鏡與化妝桌": [
+    "data/s888Gallery.ts:10"
+  ],
+  "慢慢蒔光 雲容 S888 花藝與迎賓房內細節": [
+    "data/s888Gallery.ts:11"
+  ],
+  "慢慢蒔光 雲容 S888 收納櫃與房內設備": [
+    "data/s888Gallery.ts:12"
+  ],
+  "慢慢蒔光 S888 房號牌": [
+    "data/s888Gallery.ts:13"
+  ],
+  "預訂單間或包棟都歡迎攜犬入住。每隻狗狗每晚依體重收費：10 公斤以下（含）NT$500；超過 10 公斤至 20 公斤（含）NT$800；超過 20 公斤 NT$1,200。請於入住前告知狗狗隻數與每隻的體重。": [
+    "data/stayGuide.ts:2"
+  ],
+  "0～3 歲兒童不佔床，前 2 位免費，第 3 位起每位每晚 NT$300。4～12 歲兒童不佔床，每位每晚 NT$500。": [
+    "data/stayGuide.ts:3"
+  ],
+  "包棟的 20 人上限按佔床人數計算。不佔床兒童請一併登記，以便我們確認實際入住人數及費用。": [
+    "data/stayGuide.ts:4"
+  ],
+  "單間入住人數上限依各房型規定，不佔床兒童也請一併登記。": [
+    "data/stayGuide.ts:5"
+  ],
+  "慢慢蒔光 STime Villa ｜ 入住須知": [
+    "data/stayGuide.ts:7"
+  ],
+  "為了讓每一位來到慢慢蒔光的旅人都能享有安全、安心與舒適的藝術慢活體驗，請您於入住前詳細閱讀以下規範。您的理解與配合，是我們一同守護這份美好蒔光的關鍵。": [
+    "data/stayGuide.ts:9"
+  ],
+  "🕒 入住與退房時間": [
+    "data/stayGuide.ts:11"
+  ],
+  "• 入住時間： 下午 15:00 ～ 18:00。": [
+    "data/stayGuide.ts:13"
+  ],
+  "• 若無法於 18:00 前抵達，請務必提前告知，以便管家調整接待時間。": [
+    "data/stayGuide.ts:14"
+  ],
+  "• 若有外燴、代烤、廠商進場等特殊活動布置，僅限 15:00 後開始。": [
+    "data/stayGuide.ts:15"
+  ],
+  "• 退房時間： 中午 11:00 前。": [
+    "data/stayGuide.ts:16"
+  ],
+  "• 退房時間恕無法延後。若逾時，每小時將酌收 NT$1,000 逾時費，以此類推。": [
+    "data/stayGuide.ts:17"
+  ],
+  "💳 押金規範與設施維護": [
+    "data/stayGuide.ts:19"
+  ],
+  "• 一般住宿押金： 入住時另收 NT$6,000，退房時經管家檢查無誤後全額退還。": [
+    "data/stayGuide.ts:21"
+  ],
+  "• 愛惜公物： 請共同愛護民宿內的所有設備與物品（擺設、家電、書籍、餐具、寢具等），僅限住宿期間館內使用，請勿攜出。": [
+    "data/stayGuide.ts:22"
+  ],
+  "• 損壞賠償： 任何設施或物品如有損壞、污損或外觀損傷，須依市價賠償，並包含修繕期間的營業損失。": [
+    "data/stayGuide.ts:23"
+  ],
+  "• 環境清潔： 廚房、烤肉區或布置區等公共設施，使用後請恢復整潔。": [
+    "data/stayGuide.ts:24"
+  ],
+  "• 烤肉將酌收清潔費 NT$1,000。": [
+    "data/stayGuide.ts:25"
+  ],
+  "• 若廚房及公共設施使用後未清理，將酌收 NT$2,000 清潔費（由押金中扣除）。": [
+    "data/stayGuide.ts:26"
+  ],
+  "👥 加人 / 加床與訪客規範": [
+    "data/stayGuide.ts:28"
+  ],
+  "• 人數限制： 包棟標準床位可供 18 位旅客入住。": [
+    "data/stayGuide.ts:30"
+  ],
+  "• 加床費用： 最多可再加 2 張床墊（至多 20 位佔床），每張床墊 NT$800。": [
+    "data/stayGuide.ts:31"
+  ],
+  "• 加人費用： 包棟超過 18 位且不需加床的加人，每人酌收清潔費 NT$500（恕不提供盥洗用具與寢具）。不佔床兒童依下列兒童費用計收。": [
+    "data/stayGuide.ts:32"
+  ],
+  "• 訪客規範： 若有訪客進入，每人將酌收清潔費 NT$500。": [
+    "data/stayGuide.ts:35"
+  ],
+  "• 請於入住前透過官方 LINE 確認訪客人數與費用。": [
+    "data/stayGuide.ts:36"
+  ],
+  "• 訪客請於 22:00 前離場，並須同樣配合民宿規範。": [
+    "data/stayGuide.ts:37"
+  ],
+  "• 違約處理： 若入住後發現超過登記人數或有未登記之訪客，民宿有權立即終止住宿，並沒收當日房費作為違約金。": [
+    "data/stayGuide.ts:39"
+  ],
+  "🛌 續住服務與優惠": [
+    "data/stayGuide.ts:41"
+  ],
+  "• 續住優惠： 續住第二晚起房價享 95 折，不佔床兒童費及狗狗住宿費按每晚原價計收。": [
+    "data/stayGuide.ts:43"
+  ],
+  "• 隱私維護： 為保障入住旅客的隱私與安寧，續住期間我們不進行隔日房務清潔，亦不另行補充毛巾、浴巾、備品與食材，敬請見諒。若有額外緊急需求，請主動告知管家協助。": [
+    "data/stayGuide.ts:44"
+  ],
+  "🚫 館內安全與法規管制": [
+    "data/stayGuide.ts:46"
+  ],
+  "• 全面禁菸： 室內空間全面禁菸（含電子菸），違者將收取清潔費 NT$10,000。": [
+    "data/stayGuide.ts:48"
+  ],
+  "• 嚴禁違法： 嚴禁吸毒、攜帶危險物品（如槍械）、賭博、酗酒鬧事、轟趴等違法行為，若違反將立即報警處理。": [
+    "data/stayGuide.ts:49"
+  ],
+  "• 戶外禁火： 戶外嚴禁施放天燈、煙火及使用自備之瓦斯器具，以免發生危險。": [
+    "data/stayGuide.ts:50"
+  ],
+  "🛡️ 安全與環境貼心提醒": [
+    "data/stayGuide.ts:52"
+  ],
+  "• 用電與兒童安全： 請勿使用非民宿提供之電器或瓦斯器具。使用廚房與電器時，請務必留意自身安全，並照顧好隨行的幼童與長者。": [
+    "data/stayGuide.ts:54"
+  ],
+  "• 防竊須知： 外出時請隨手鎖好門窗，並妥善保管個人貴重物品；如有遺失，民宿恕不負責。": [
+    "data/stayGuide.ts:55"
+  ],
+  "• 自然生態： 民宿鄰近農田，戶外自然蚊蟲較多，建議攜帶防蚊用品。": [
+    "data/stayGuide.ts:56"
+  ],
+  "• 隱翅蟲防護： 夏秋季為隱翅蟲好發季節，若遇見請用口輕輕吹走，切勿在皮膚上拍打或壓碎，以避免皮膚過敏或嚴重灼傷。": [
+    "data/stayGuide.ts:57"
+  ],
+  "• 監視器設置： 為維護公共安全，以下區域設有監視攝影機（僅供安全管理及必要時調閱使用）：民宿大門庭院及停車場、一樓公共區域角落、烤肉區及露台。": [
+    "data/stayGuide.ts:58"
+  ],
+  "📜 取消與退訂政策": [
+    "data/stayGuide.ts:60"
+  ],
+  "慢慢蒔光秉持「一次只接待一組客人」的包棟原則，讓您能安心享受專屬的藝術空間。當您的訂房確認後，我們將婉拒其他客人的申請，並於當日全心準備好空間迎接您。": [
+    "data/stayGuide.ts:62"
+  ],
+  "訂房確認後即視為同意以下規定。一般訂房恕不接受改期或延期；因不可抗力致契約無法履行時，適用下列特別條款。": [
+    "data/stayGuide.ts:63"
+  ],
+  "💡 颱風與地震等天災特別條款：": [
+    "data/stayGuide.ts:65"
+  ],
+  "因颱風、地震等不可抗力事由致住宿契約無法履行時，我們會立即無息退還已支付的全部訂金及其他費用。若您希望改期，也可與我們協議新的入住日期。": [
+    "data/stayGuide.ts:67"
+  ],
+  "💡 一般取消退還訂金標準（依據交通部觀光局規定）：": [
+    "data/stayGuide.ts:69"
+  ],
+  "• 距入住日 14 天（含）以上取消，全額退還已付的訂房訂金；訂金為住宿總額的 30%。": [
+    "data/stayGuide.ts:71"
+  ],
+  "• 入住日前 10 日至 13 日取消：退回 70% 訂金。": [
+    "data/stayGuide.ts:72"
+  ],
+  "• 入住日前 7 日至 9 日取消：退回 50% 訂金。": [
+    "data/stayGuide.ts:73"
+  ],
+  "• 入住日前 4 日至 6 日取消：退回 40% 訂金。": [
+    "data/stayGuide.ts:74"
+  ],
+  "• 入住日前 2 日至 3 日取消：退回 30% 訂金。": [
+    "data/stayGuide.ts:75"
+  ],
+  "• 入住日前 1 日取消：退回 20% 訂金。": [
+    "data/stayGuide.ts:76"
+  ],
+  "• 入住日當天取消或未辦理入住（No-Show）：視同取消訂房，不退回訂金。": [
+    "data/stayGuide.ts:77"
+  ],
+  "目前無法讀取訂房資料，請稍後再試。": [
+    "lib/bookings/bookingApi.ts:442"
+  ],
+  "6 個月": [
+    "lib/bookings/bookingConstants.ts:5"
+  ],
+  "{0} 個月": [
+    "lib/bookings/bookingConstants.ts:27"
+  ],
+  "{0}萬": [
+    "lib/bookings/bookingDatePicker.ts:48"
+  ],
+  "10 公斤以下": [
+    "lib/bookings/bookingGuestRules.js:13",
+    "pages/Booking.tsx:2118"
+  ],
+  "超過 10 公斤至 20 公斤": [
+    "lib/bookings/bookingGuestRules.js:14",
+    "pages/Booking.tsx:2124"
+  ],
+  "超過 20 公斤": [
+    "lib/bookings/bookingGuestRules.js:15",
+    "pages/Booking.tsx:2130"
+  ],
+  "{0} 間四人房": [
+    "lib/bookings/bookingGuestRules.js:285"
+  ],
+  "{0} 間雙人房": [
+    "lib/bookings/bookingGuestRules.js:286"
+  ],
+  "{0}｜共 {1} 間房": [
+    "lib/bookings/bookingGuestRules.js:292"
+  ],
+  "房間資料未提供": [
+    "lib/bookings/bookingRoomDisplay.ts:17",
+    "lib/bookings/bookingRoomDisplay.ts:27"
+  ],
+  "包棟 villa": [
+    "lib/bookings/bookingRoomDisplay.ts:39"
+  ],
+  "單間｜{0}": [
+    "lib/bookings/bookingRoomDisplay.ts:41"
+  ],
+  "聯絡我們｜慢慢蒔光 STime Villa": [
+    "lib/publicPageSeo.ts:15"
+  ],
+  "慢慢蒔光 STime Villa｜官方 LINE {0}｜{1}｜{2}｜{3}": [
+    "lib/publicPageSeo.ts:16"
+  ],
+  "認識慢寶｜MUMBAO": [
+    "lib/publicPageSeo.ts:21"
+  ],
+  "認識慢寶 MUMBAO，來自宇宙的療癒之光，用慢的哲學陪伴旅人放慢腳步，回到自己。": [
+    "lib/publicPageSeo.ts:23"
+  ],
+  "房型介紹｜十二星座主題房・宜蘭員山｜慢慢蒔光 STime Villa": [
+    "lib/publicPageSeo.ts:28"
+  ],
+  "慢慢蒔光 STime Villa 位於宜蘭員山，五間公開主題房以慢寶宇宙與十二星座為靈感，透過雙星守護、房號與藝術空間，延伸包棟住宿的療癒體驗。": [
+    "lib/publicPageSeo.ts:30"
+  ],
+  "雲心 S521 是慢慢蒔光 STime Villa 的雙子 × 水瓶主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受屬於雙子與水瓶的自由靈感。": [
+    "lib/publicPageSeo.ts:36"
+  ],
+  "畫雲 S360 是慢慢蒔光 STime Villa 的天蠍 × 雙魚主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山展開帶有夢境與想像的住宿體驗。": [
+    "lib/publicPageSeo.ts:38"
+  ],
+  "雲間 S530 是慢慢蒔光 STime Villa 的處女 × 射手主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受細膩與自由交會的住宿空間。": [
+    "lib/publicPageSeo.ts:40"
+  ],
+  "牧雲 S666 是慢慢蒔光 STime Villa 的牡羊 × 獅子主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受熱情、自信與勇氣交織的住宿氛圍。": [
+    "lib/publicPageSeo.ts:42"
+  ],
+  "雲容 S888 是慢慢蒔光 STime Villa 的天秤 × 金牛主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受美感、平衡與慢生活交織的住宿空間。": [
+    "lib/publicPageSeo.ts:44"
+  ],
+  "{0}｜ROOM {1}｜慢慢蒔光 STime Villa": [
+    "lib/publicPageSeo.ts:51"
+  ],
+  "一般操作": [
+    "lib/shop/adminAuditLogView.ts:11"
+  ],
+  "登入安全": [
+    "lib/shop/adminAuditLogView.ts:12",
+    "lib/shop/adminAuditLogView.ts:30"
+  ],
+  "全部": [
+    "lib/shop/adminAuditLogView.ts:16",
+    "lib/shop/adminAuditLogView.ts:29",
+    "lib/shop/adminAuditLogView.ts:34",
+    "lib/shop/adminAuditLogView.ts:55",
+    "pages/Shop.tsx:14",
+    "pages/Shop.tsx:25",
+    "pages/Shop.tsx:80",
+    "pages/Shop.tsx:193"
+  ],
+  "房況與訂房": [
+    "lib/shop/adminAuditLogView.ts:17"
+  ],
+  "商城訂單": [
+    "lib/shop/adminAuditLogView.ts:18"
+  ],
+  "商品": [
+    "lib/shop/adminAuditLogView.ts:19",
+    "lib/shop/customerAccountView.ts:114",
+    "pages/CustomerAccount.tsx:953"
+  ],
+  "庫存": [
+    "lib/shop/adminAuditLogView.ts:20"
+  ],
+  "倉儲與資產": [
+    "lib/shop/adminAuditLogView.ts:21"
+  ],
+  "現場銷售": [
+    "lib/shop/adminAuditLogView.ts:22",
+    "lib/shop/adminPosApi.ts:98",
+    "lib/shop/labels.ts:3",
+    "lib/shop/labels.ts:33"
+  ],
+  "後台使用者": [
+    "lib/shop/adminAuditLogView.ts:23",
+    "lib/shop/adminAuth.ts:134"
+  ],
+  "會員": [
+    "lib/shop/adminAuditLogView.ts:24"
+  ],
+  "操作紀錄": [
+    "lib/shop/adminAuditLogView.ts:25"
+  ],
+  "新增": [
+    "lib/shop/adminAuditLogView.ts:35"
+  ],
+  "編輯": [
+    "lib/shop/adminAuditLogView.ts:36"
+  ],
+  "刪除": [
+    "lib/shop/adminAuditLogView.ts:37"
+  ],
+  "刪除操作紀錄": [
+    "lib/shop/adminAuditLogView.ts:38"
+  ],
+  "批次刪除操作紀錄": [
+    "lib/shop/adminAuditLogView.ts:39"
+  ],
+  "數量調整": [
+    "lib/shop/adminAuditLogView.ts:40"
+  ],
+  "確認完成住宿": [
+    "lib/shop/adminAuditLogView.ts:41"
+  ],
+  "修改會員等級": [
+    "lib/shop/adminAuditLogView.ts:42"
+  ],
+  "修改會員備註": [
+    "lib/shop/adminAuditLogView.ts:43"
+  ],
+  "修改鑽石會員資料": [
+    "lib/shop/adminAuditLogView.ts:44"
+  ],
+  "調整會員積分": [
+    "lib/shop/adminAuditLogView.ts:45"
+  ],
+  "完成積分兌換": [
+    "lib/shop/adminAuditLogView.ts:46"
+  ],
+  "退回積分兌換": [
+    "lib/shop/adminAuditLogView.ts:47"
+  ],
+  "建立外部訂房": [
+    "lib/shop/adminAuditLogView.ts:48"
+  ],
+  "同步訂房日曆": [
+    "lib/shop/adminAuditLogView.ts:49"
+  ],
+  "修改日曆同步設定": [
+    "lib/shop/adminAuditLogView.ts:50"
+  ],
+  "建立出貨紀錄": [
+    "lib/shop/adminAuditLogView.ts:51"
+  ],
+  "登入成功": [
+    "lib/shop/adminAuditLogView.ts:56"
+  ],
+  "登入失敗": [
+    "lib/shop/adminAuditLogView.ts:57"
+  ],
+  "工作階段失效": [
+    "lib/shop/adminAuditLogView.ts:59"
+  ],
+  "管理員登入成功": [
+    "lib/shop/adminAuditLogView.ts:72"
+  ],
+  "管理員登入失敗": [
+    "lib/shop/adminAuditLogView.ts:74"
+  ],
+  "管理員登出": [
+    "lib/shop/adminAuditLogView.ts:76"
+  ],
+  "管理員工作階段失效": [
+    "lib/shop/adminAuditLogView.ts:78"
+  ],
+  "登入狀態已失效，請重新登入。": [
+    "lib/shop/adminAuth.ts:11"
+  ],
+  "您沒有此操作權限": [
+    "lib/shop/adminAuth.ts:12"
+  ],
+  "登入已過期": [
+    "lib/shop/adminAuth.ts:231"
+  ],
+  "登入狀態已失效": [
+    "lib/shop/adminAuth.ts:232"
+  ],
+  "請重新登入": [
+    "lib/shop/adminAuth.ts:233"
+  ],
+  "登入失敗，請確認 Email 與密碼。": [
+    "lib/shop/adminIdentityApi.ts:303",
+    "lib/shop/customerAuthClient.ts:315"
+  ],
+  "訂單不存在。": [
+    "lib/shop/adminOrdersApi.ts:252"
+  ],
+  "出貨紀錄建立失敗。": [
+    "lib/shop/adminOrdersApi.ts:294"
+  ],
+  "訂單更新失敗。": [
+    "lib/shop/adminOrdersApi.ts:328",
+    "lib/shop/adminOrdersApi.ts:362"
+  ],
+  "現場銷售建立失敗": [
+    "lib/shop/adminPosApi.ts:105"
+  ],
+  "找不到商品資料": [
+    "lib/shop/adminProductsApi.ts:148"
+  ],
+  "商品更新失敗": [
+    "lib/shop/adminProductsApi.ts:187"
+  ],
+  "??撱箇?憭望?": [
+    "lib/shop/adminProductsApi.ts:214"
+  ],
+  "數量調整必須是非零整數。": [
+    "lib/shop/adminWarehouseApi.ts:150"
+  ],
+  "R2 上傳失敗：{0}": [
+    "lib/shop/adminWarehouseApi.ts:267"
+  ],
+  "訂單建立失敗，請稍後再試。": [
+    "lib/shop/api.ts:63",
+    "pages/Checkout.tsx:293"
+  ],
+  "訂單查詢連結建立失敗，請稍後再試。": [
+    "lib/shop/api.ts:67"
+  ],
+  "查詢連結無效或已失效。": [
+    "lib/shop/api.ts:83",
+    "pages/OrderLookup.tsx:13"
+  ],
+  "普通會員": [
+    "lib/shop/customerAccountView.ts:11"
+  ],
+  "VIP會員": [
+    "lib/shop/customerAccountView.ts:12"
+  ],
+  "鑽石會員": [
+    "lib/shop/customerAccountView.ts:13"
+  ],
+  "已驗證": [
+    "lib/shop/customerAccountView.ts:35"
+  ],
+  "尚未驗證": [
+    "lib/shop/customerAccountView.ts:35"
+  ],
+  "住宿": [
+    "lib/shop/customerAccountView.ts:114"
+  ],
+  "商品等 {0} 項": [
+    "lib/shop/customerAccountView.ts:120"
+  ],
+  "商品訂單": [
+    "lib/shop/customerAccountView.ts:120"
+  ],
+  "Email 驗證成功，歡迎加入慢慢蒔光。": [
+    "lib/shop/customerAuthClient.ts:9"
+  ],
+  "此 Email 已建立會員帳號，請直接前往登入；若忘記密碼，可使用忘記密碼功能。": [
+    "lib/shop/customerAuthClient.ts:46"
+  ],
+  "此 Email 已註冊，但尚未完成 Email 驗證。請重新寄送驗證信後完成驗證。": [
+    "lib/shop/customerAuthClient.ts:48"
+  ],
+  "尚未設定商城會員 Auth，請設定 VITE_SUPABASE_URL 與 VITE_SUPABASE_ANON_KEY。": [
+    "lib/shop/customerAuthClient.ts:66"
+  ],
+  "會員 Auth 暫時無法使用，請稍後再試。": [
+    "lib/shop/customerAuthClient.ts:269"
+  ],
+  "密碼至少需要": [
+    "lib/shop/customerAuthClient.ts:307"
+  ],
+  "密碼需要包含至少": [
+    "lib/shop/customerAuthClient.ts:307"
+  ],
+  "Email 尚未驗證，請先至信箱完成驗證後再登入。": [
+    "lib/shop/customerAuthClient.ts:310"
+  ],
+  "此 Email 可能已註冊，請直接登入或使用忘記密碼。": [
+    "lib/shop/customerAuthClient.ts:318"
+  ],
+  "密碼格式不符合要求，請確認至少 8 碼，並包含英文大寫、英文小寫及數字。": [
+    "lib/shop/customerAuthClient.ts:321"
+  ],
+  "操作太頻繁，請稍後再試。": [
+    "lib/shop/customerAuthClient.ts:324"
+  ],
+  "此會員帳號目前已停用，請聯絡客服。": [
+    "lib/shop/customerOrdersApi.ts:82",
+    "lib/shop/customerProfileApi.ts:122"
+  ],
+  "找不到這筆訂單。": [
+    "lib/shop/customerOrdersApi.ts:83",
+    "lib/shop/customerOrdersApi.ts:142"
+  ],
+  "會員訂單暫時無法讀取，請稍後再試。": [
+    "lib/shop/customerOrdersApi.ts:84"
+  ],
+  "會員資料格式不正確。": [
+    "lib/shop/customerProfileApi.ts:126"
+  ],
+  "會員資料暫時無法處理，請稍後再試。": [
+    "lib/shop/customerProfileApi.ts:129",
+    "lib/shop/customerProfileApi.ts:150"
+  ],
+  "官網訂單": [
+    "lib/shop/labels.ts:2",
+    "lib/shop/labels.ts:34"
+  ],
+  "待付款": [
+    "lib/shop/labels.ts:8",
+    "lib/shop/labels.ts:16",
+    "pages/OrderLookup.tsx:17"
+  ],
+  "已付款": [
+    "lib/shop/labels.ts:9",
+    "pages/OrderLookup.tsx:18"
+  ],
+  "出貨中": [
+    "lib/shop/labels.ts:10",
+    "pages/OrderLookup.tsx:19"
+  ],
+  "已完成": [
+    "lib/shop/labels.ts:11",
+    "pages/OrderLookup.tsx:20"
+  ],
+  "已取消": [
+    "lib/shop/labels.ts:12",
+    "pages/OrderLookup.tsx:21"
+  ],
+  "已確認付款": [
+    "lib/shop/labels.ts:17"
+  ],
+  "付款失敗": [
+    "lib/shop/labels.ts:18",
+    "pages/OrderLookup.tsx:27"
+  ],
+  "已退款": [
+    "lib/shop/labels.ts:19",
+    "pages/OrderLookup.tsx:28"
+  ],
+  "現金": [
+    "lib/shop/labels.ts:23"
+  ],
+  "轉帳": [
+    "lib/shop/labels.ts:24"
+  ],
+  "其他": [
+    "lib/shop/labels.ts:25",
+    "pages/BookingManage.tsx:32"
+  ],
+  "入庫": [
+    "lib/shop/labels.ts:30"
+  ],
+  "扣庫存": [
+    "lib/shop/labels.ts:31"
+  ],
+  "盤點調整": [
+    "lib/shop/labels.ts:32"
+  ],
+  "退貨入庫": [
+    "lib/shop/labels.ts:35"
+  ],
+  "草稿": [
+    "lib/shop/labels.ts:39"
+  ],
+  "上架": [
+    "lib/shop/labels.ts:40"
+  ],
+  "已封存": [
+    "lib/shop/labels.ts:41"
+  ],
+  "販售中": [
+    "lib/shop/labels.ts:45"
+  ],
+  "暫停販售": [
+    "lib/shop/labels.ts:46"
+  ],
+  "訂單取消回補": [
+    "lib/shop/labels.ts:74"
+  ],
+  "登出暫時無法完成，請重試。": [
+    "lib/shop/logout.ts:30"
+  ],
+  "關於慢慢蒔光｜宜蘭員山包棟民宿・寵物友善住宿・慢寶 MUMBAO 原創 IP": [
+    "pages/About.tsx:10"
+  ],
+  "慢慢蒔光 STime Villa 是位於宜蘭員山的包棟民宿，以療癒空間、寵物友善與慢寶 MUMBAO 原創 IP 為核心，提供家庭、朋友與毛孩同行的宜蘭住宿體驗。": [
+    "pages/About.tsx:12"
+  ],
+  "慢慢蒔光室內柔和光線與留白空間": [
+    "pages/About.tsx:166"
+  ],
+  "被時間遺忘的暖星袋": [
+    "pages/About.tsx:185"
+  ],
+  "走進這座基地，你會發現空間裡充滿了流動的弧線與留白。這是慢寶的堅持：「人很柔軟，不該被尖銳的直角劃傷。」": [
+    "pages/About.tsx:191"
+  ],
+  "每一扇窗，都是為了引入星源的守護之光；每一個角落，都像是一個巨大的「暖星袋」，用來收納你無處安放的願望與嘆息。": [
+    "pages/About.tsx:194"
+  ],
+  "在這裡，建築不說話，它只是安靜地擁抱你。就像慢寶總是靜靜地陪伴，不急著要你變好，只希望你「存在」。當你躺在床上，感受窗外員山的風輕輕吹過，請閉上眼。此刻的你，正被宇宙溫柔地接住。": [
+    "pages/About.tsx:197"
+  ],
+  "慢，是一種靈魂的特權": [
+    "pages/About.tsx:220"
+  ],
+  "“什麼都不做，": [
+    "pages/About.tsx:226"
+  ],
+  "也值得被愛.": [
+    "pages/About.tsx:226"
+  ],
+  "現代世界告訴我們要快、要優秀、要成為某種樣子。但慢寶來自的宇宙，有著另一套法則：「愛是一種能量，不是交換條件。」": [
+    "pages/About.tsx:232"
+  ],
+  "來到慢慢蒔光，我們不提供行程表，只提供「空白」。我們邀請你練習浪費時間，練習對著稻田發呆，練習聽見自己心跳的頻率。": [
+    "pages/About.tsx:235"
+  ],
+  "請記住慢寶送給地球最珍貴的禮物：「什麼都不做，也值得被愛。」找回你的頻率，成為自己就很好了。": [
+    "pages/About.tsx:238"
+  ],
+  "慢慢蒔光宜蘭員山包棟民宿裡慢下來的空間氛圍": [
+    "pages/About.tsx:253"
+  ],
+  "返回關於慢慢蒔光": [
+    "pages/About.tsx:268"
+  ],
+  "回到白雲基地": [
+    "pages/AiChat.tsx:13"
+  ],
+  "線上預約": [
+    "pages/Booking.tsx:99"
+  ],
+  "選擇入住與退房日期，送出後由我們確認房況。": [
+    "pages/Booking.tsx:100"
+  ],
+  "已收到您的預約申請。我們會先確認房況，再與您聯繫付款與訂房細節。此申請尚未代表訂房成立。": [
+    "pages/Booking.tsx:103"
+  ],
+  "慢慢蒔光住宿空間外觀": [
+    "pages/Booking.tsx:142"
+  ],
+  "慢慢蒔光室內公共空間": [
+    "pages/Booking.tsx:143"
+  ],
+  "慢慢蒔光主題住宿空間": [
+    "pages/Booking.tsx:144"
+  ],
+  "慢慢蒔光主題客房空間": [
+    "pages/Booking.tsx:145"
+  ],
+  "慢慢蒔光療癒住宿空間": [
+    "pages/Booking.tsx:146"
+  ],
+  "慢慢蒔光藝術住宿空間": [
+    "pages/Booking.tsx:147"
+  ],
+  "客廳": [
+    "pages/Booking.tsx:150"
+  ],
+  "餐廳": [
+    "pages/Booking.tsx:150"
+  ],
+  "歡唱設備": [
+    "pages/Booking.tsx:150"
+  ],
+  "麻將房": [
+    "pages/Booking.tsx:150"
+  ],
+  "星空露臺": [
+    "pages/Booking.tsx:150"
+  ],
+  "戶外烤肉區": [
+    "pages/Booking.tsx:150"
+  ],
+  "住宿選擇": [
+    "pages/Booking.tsx:152"
+  ],
+  "加購商品": [
+    "pages/Booking.tsx:153",
+    "pages/Booking.tsx:1677",
+    "pages/Booking.tsx:2488"
+  ],
+  "訂房資料": [
+    "pages/Booking.tsx:154"
+  ],
+  "完成送出": [
+    "pages/Booking.tsx:155"
+  ],
+  "成人早餐": [
+    "pages/Booking.tsx:158"
+  ],
+  "於早餐日 08:30 送達。": [
+    "pages/Booking.tsx:161"
+  ],
+  "入住時另收，不計入住宿總價、訂金 30% 或尾款 70%；退房檢查無損壞、污損或違規後全額退還。": [
+    "pages/Booking.tsx:165"
+  ],
+  "此日期目前正由其他旅客暫時保留中。對方約有 {0} 分鐘完成付款。若未在期限內完成，系統將自動重新開放此日期。請稍後再確認房況。": [
+    "pages/Booking.tsx:252"
+  ],
+  "嬰幼兒：{0} 位": [
+    "pages/Booking.tsx:257"
+  ],
+  "選擇日期": [
+    "pages/Booking.tsx:306"
+  ],
+  "一般住宿押金（入住時另收）": [
+    "pages/Booking.tsx:328"
+  ],
+  "共 {0} 間房": [
+    "pages/Booking.tsx:360"
+  ],
+  "平日（日～四）": [
+    "pages/Booking.tsx:364"
+  ],
+  "週五": [
+    "pages/Booking.tsx:365"
+  ],
+  "週六／假日": [
+    "pages/Booking.tsx:366"
+  ],
+  "{0} 年 {1} 月 {2} 日": [
+    "pages/Booking.tsx:382"
+  ],
+  "{0} 月 {1} 日": [
+    "pages/Booking.tsx:382"
+  ],
+  "包棟": [
+    "pages/Booking.tsx:469",
+    "pages/Booking.tsx:2224"
+  ],
+  "單間": [
+    "pages/Booking.tsx:470"
+  ],
+  "未開放": [
+    "pages/Booking.tsx:471"
+  ],
+  "已選擇包棟住宿": [
+    "pages/Booking.tsx:475"
+  ],
+  "已選擇單間住宿": [
+    "pages/Booking.tsx:475"
+  ],
+  "成人最多 20 位。": [
+    "pages/Booking.tsx:480",
+    "pages/Booking.tsx:518"
+  ],
+  "孩童最多 9 位。": [
+    "pages/Booking.tsx:483",
+    "pages/Booking.tsx:521"
+  ],
+  "{0} 張雙人床": [
+    "pages/Booking.tsx:503"
+  ],
+  "{0} 張單人加床": [
+    "pages/Booking.tsx:504"
+  ],
+  "{0}｜可睡 {1} 人": [
+    "pages/Booking.tsx:507"
+  ],
+  "18 位以上入住請選擇 18 人包棟方案。": [
+    "pages/Booking.tsx:512"
+  ],
+  "18 人包棟適用於 18 位成人入住。": [
+    "pages/Booking.tsx:515"
+  ],
+  "目前無法支援此入住人數。": [
+    "pages/Booking.tsx:524",
+    "pages/Booking.tsx:1009",
+    "pages/Booking.tsx:1256",
+    "pages/Booking.tsx:1305"
+  ],
+  "目前房型組合已不適用，請重新選擇房型組合。": [
+    "pages/Booking.tsx:527"
+  ],
+  "目前無法取得此住宿期間的房價，請重新選擇日期或聯絡我們。": [
+    "pages/Booking.tsx:529",
+    "pages/Booking.tsx:1046",
+    "pages/Booking.tsx:1264",
+    "pages/Booking.tsx:1313"
+  ],
+  "所選住宿期間包含非包棟開放日期，請重新選擇。": [
+    "pages/Booking.tsx:545"
+  ],
+  "所選住宿期間包含未開放單間或已滿房日期，請重新選擇。": [
+    "pages/Booking.tsx:546"
+  ],
+  "這段日期中有不可預約的日期，請重新選擇。": [
+    "pages/Booking.tsx:548"
+  ],
+  "台灣": [
+    "pages/Booking.tsx:557",
+    "pages/Booking.tsx:2612",
+    "pages/Booking.tsx:2612"
+  ],
+  "實際入住 {0} 位": [
+    "pages/Booking.tsx:679",
+    "pages/Booking.tsx:713"
+  ],
+  "實際入住 {0} 位・佔床 {1} 位": [
+    "pages/Booking.tsx:680"
+  ],
+  "{0} 位成人": [
+    "pages/Booking.tsx:681",
+    "pages/Booking.tsx:784"
+  ],
+  "{0} 位孩童": [
+    "pages/Booking.tsx:682",
+    "pages/Booking.tsx:785"
+  ],
+  "{0} 位嬰幼兒": [
+    "pages/Booking.tsx:683",
+    "pages/Booking.tsx:786"
+  ],
+  "狗狗 {0} 隻": [
+    "pages/Booking.tsx:684",
+    "pages/Booking.tsx:787"
+  ],
+  "請選擇符合入住人數的可訂房間。": [
+    "pages/Booking.tsx:716"
+  ],
+  "0～3 歲：{0} 位 × {1} × {2} 晚": [
+    "pages/Booking.tsx:737"
+  ],
+  "4～12 歲：{0} 位 × {1} × {2} 晚": [
+    "pages/Booking.tsx:740"
+  ],
+  "{0}：{1} 隻 × {2} × {3} 晚": [
+    "pages/Booking.tsx:746"
+  ],
+  "{0}｜最多 {1} 位": [
+    "pages/Booking.tsx:759",
+    "pages/Booking.tsx:790"
+  ],
+  "單間住宿": [
+    "pages/Booking.tsx:790",
+    "pages/Booking.tsx:1745",
+    "pages/Booking.tsx:2155",
+    "pages/Booking.tsx:2224",
+    "pages/Booking.tsx:2931",
+    "pages/BookingManage.tsx:247"
+  ],
+  "房況暫時無法載入，請稍後再試。": [
+    "pages/Booking.tsx:908"
+  ],
+  "請先選擇入住與退房日期。": [
+    "pages/Booking.tsx:1163"
+  ],
+  "這段日期目前無法預約，請重新選擇日期。": [
+    "pages/Booking.tsx:1179",
+    "pages/Booking.tsx:1248"
+  ],
+  "房況檢查失敗，請稍後再試。": [
+    "pages/Booking.tsx:1184"
+  ],
+  "單間住宿暫不提供早餐加購，請先移除早餐後再選擇。": [
+    "pages/Booking.tsx:1203",
+    "pages/Booking.tsx:1956"
+  ],
+  "請先確認入住與退房日期。": [
+    "pages/Booking.tsx:1240"
+  ],
+  "成人至少需 1 位。": [
+    "pages/Booking.tsx:1252"
+  ],
+  "請重新確認單間房況與入住人數；單間暫不提供早餐加購。": [
+    "pages/Booking.tsx:1280"
+  ],
+  "請填寫訂房人姓氏與名字。": [
+    "pages/Booking.tsx:1285"
+  ],
+  "請填寫有效的 Email。": [
+    "pages/Booking.tsx:1289"
+  ],
+  "請填寫有效的電話。": [
+    "pages/Booking.tsx:1293"
+  ],
+  "請先閱讀並同意入住須知與訂房規範。": [
+    "pages/Booking.tsx:1297"
+  ],
+  "預約申請送出失敗，請稍後再試。": [
+    "pages/Booking.tsx:1376"
+  ],
+  "已複製": [
+    "pages/Booking.tsx:1388"
+  ],
+  "無法複製，請手動選取": [
+    "pages/Booking.tsx:1391"
+  ],
+  "本次付款保留時間已結束，請重新確認房況。": [
+    "pages/Booking.tsx:1399"
+  ],
+  "請填寫匯款帳號末五碼。": [
+    "pages/Booking.tsx:1403"
+  ],
+  "匯款資料送出失敗，請稍後再試。": [
+    "pages/Booking.tsx:1421"
+  ],
+  "每隻每晚 {0}": [
+    "pages/Booking.tsx:1458"
+  ],
+  "{0}狗狗減少": [
+    "pages/Booking.tsx:1466"
+  ],
+  "{0}狗狗增加": [
+    "pages/Booking.tsx:1475"
+  ],
+  "續住 95 折": [
+    "pages/Booking.tsx:1504",
+    "pages/Booking.tsx:2361"
+  ],
+  "10 人包棟基本價": [
+    "pages/Booking.tsx:1519"
+  ],
+  "成人加人 {0} 位 × {1}": [
+    "pages/Booking.tsx:1527"
+  ],
+  "單人加床成人 {0} 位 × {1}": [
+    "pages/Booking.tsx:1537"
+  ],
+  "{0} 人包棟正式價格": [
+    "pages/Booking.tsx:1547"
+  ],
+  "當晚住宿費": [
+    "pages/Booking.tsx:1555",
+    "pages/Booking.tsx:1579"
+  ],
+  "日曆優惠（{0}%）": [
+    "pages/Booking.tsx:1563"
+  ],
+  "續住優惠 -5%": [
+    "pages/Booking.tsx:1569"
+  ],
+  "折後當晚住宿費": [
+    "pages/Booking.tsx:1579"
+  ],
+  "住宿確認": [
+    "pages/Booking.tsx:1623",
+    "pages/Booking.tsx:2488"
+  ],
+  "訂房摘要": [
+    "pages/Booking.tsx:1646"
+  ],
+  "入住日期": [
+    "pages/Booking.tsx:1651",
+    "pages/Booking.tsx:2905"
+  ],
+  "共 {0} 晚": [
+    "pages/Booking.tsx:1655",
+    "pages/Booking.tsx:1733",
+    "pages/Booking.tsx:2238",
+    "pages/Booking.tsx:2909"
+  ],
+  "入住人數": [
+    "pages/Booking.tsx:1659",
+    "pages/Booking.tsx:1920",
+    "pages/Booking.tsx:2244",
+    "pages/Booking.tsx:2912"
+  ],
+  "住宿配置": [
+    "pages/Booking.tsx:1665",
+    "pages/Booking.tsx:1739",
+    "pages/Booking.tsx:2260",
+    "pages/Booking.tsx:2917"
+  ],
+  "住宿費": [
+    "pages/Booking.tsx:1672"
+  ],
+  "不佔床兒童費": [
+    "pages/Booking.tsx:1673",
+    "pages/Booking.tsx:1746",
+    "pages/Booking.tsx:2162",
+    "pages/Booking.tsx:2407"
+  ],
+  "寵物住宿費": [
+    "pages/Booking.tsx:1674",
+    "pages/Booking.tsx:1747",
+    "pages/Booking.tsx:2163",
+    "pages/Booking.tsx:2422",
+    "pages/Booking.tsx:2933"
+  ],
+  "{0}｜{1}份": [
+    "pages/Booking.tsx:1682"
+  ],
+  "合計 {0}份": [
+    "pages/Booking.tsx:1687"
+  ],
+  "官網限定｜本次入住贈慢寶精美文創禮 {0} 份": [
+    "pages/Booking.tsx:1692",
+    "pages/Booking.tsx:1754"
+  ],
+  "總價": [
+    "pages/Booking.tsx:1698",
+    "pages/Booking.tsx:1749",
+    "pages/Booking.tsx:1767",
+    "pages/Booking.tsx:2164",
+    "pages/Booking.tsx:2444",
+    "pages/Booking.tsx:2934"
+  ],
+  "訂金 {0}%": [
+    "pages/Booking.tsx:1699",
+    "pages/Booking.tsx:1768",
+    "pages/Booking.tsx:2165",
+    "pages/Booking.tsx:2448",
+    "pages/Booking.tsx:2771"
+  ],
+  "尾款 {0}%": [
+    "pages/Booking.tsx:1700",
+    "pages/Booking.tsx:1769",
+    "pages/Booking.tsx:2166",
+    "pages/Booking.tsx:2452",
+    "pages/Booking.tsx:2772",
+    "pages/Booking.tsx:2936"
+  ],
+  "寵物押金（入住時另收）": [
+    "pages/Booking.tsx:1701",
+    "pages/Booking.tsx:2167",
+    "pages/Booking.tsx:2774",
+    "pages/Booking.tsx:2938"
+  ],
+  "訂單細項": [
+    "pages/Booking.tsx:1726"
+  ],
+  "包棟住宿": [
+    "pages/Booking.tsx:1745",
+    "pages/Booking.tsx:2931"
+  ],
+  "{0} 份": [
+    "pages/Booking.tsx:1748",
+    "pages/Booking.tsx:2925",
+    "pages/BookingManage.tsx:84"
+  ],
+  "付款明細": [
+    "pages/Booking.tsx:1765"
+  ],
+  "寵物押金": [
+    "pages/Booking.tsx:1779"
+  ],
+  "入住時另收，退房確認環境、寢具、家具及設備無污損後全額退還。": [
+    "pages/Booking.tsx:1781"
+  ],
+  "線上訂房系統建置中": [
+    "pages/Booking.tsx:1797"
+  ],
+  "選擇入住日期與人數，我們將依房況與方案顯示可預約內容。": [
+    "pages/Booking.tsx:1843"
+  ],
+  "官網限定": [
+    "pages/Booking.tsx:1848"
+  ],
+  "｜每入住 1 晚，贈慢寶精美文創禮 1 份": [
+    "pages/Booking.tsx:1848"
+  ],
+  "目前暫未開放線上預約，歡迎透過官方聯絡方式與我們確認房況。": [
+    "pages/Booking.tsx:1855"
+  ],
+  "房況載入中...": [
+    "pages/Booking.tsx:1924"
+  ],
+  "{0} 晚": [
+    "pages/Booking.tsx:1927",
+    "pages/Booking.tsx:2157",
+    "pages/BookingManage.tsx:232",
+    "pages/BookingManage.tsx:245"
+  ],
+  "· 房價讀取中…": [
+    "pages/Booking.tsx:1927"
+  ],
+  "住宿方式": [
+    "pages/Booking.tsx:1980",
+    "pages/Booking.tsx:1981",
+    "pages/BookingManage.tsx:247"
+  ],
+  "單間入住": [
+    "pages/Booking.tsx:1986"
+  ],
+  "整棟包棟": [
+    "pages/Booking.tsx:1986"
+  ],
+  "單間房況讀取中…": [
+    "pages/Booking.tsx:1991"
+  ],
+  "重試": [
+    "pages/Booking.tsx:1993"
+  ],
+  "成人": [
+    "pages/Booking.tsx:2007"
+  ],
+  "13 歲以上": [
+    "pages/Booking.tsx:2008"
+  ],
+  "成人減少": [
+    "pages/Booking.tsx:2016"
+  ],
+  "成人增加": [
+    "pages/Booking.tsx:2026"
+  ],
+  "孩童": [
+    "pages/Booking.tsx:2035"
+  ],
+  "4～12 歲・不佔床，每位每晚 NT$500": [
+    "pages/Booking.tsx:2036"
+  ],
+  "孩童減少": [
+    "pages/Booking.tsx:2044"
+  ],
+  "孩童增加": [
+    "pages/Booking.tsx:2054"
+  ],
+  "嬰幼兒": [
+    "pages/Booking.tsx:2063",
+    "pages/WholeHouse.tsx:78"
+  ],
+  "0～3 歲・不佔床，前 2 位免費，第 3 位起每位每晚 NT$300": [
+    "pages/Booking.tsx:2064"
+  ],
+  "嬰幼兒減少": [
+    "pages/Booking.tsx:2072"
+  ],
+  "嬰幼兒增加": [
+    "pages/Booking.tsx:2082"
+  ],
+  "攜帶狗狗（選填）": [
+    "pages/Booking.tsx:2097"
+  ],
+  "已填寫": [
+    "pages/Booking.tsx:2099"
+  ],
+  "攜帶狗狗": [
+    "pages/Booking.tsx:2112"
+  ],
+  "目前僅開放狗狗入住。": [
+    "pages/Booking.tsx:2113"
+  ],
+  "入住時另收 {0} 寵物押金，退房確認環境、寢具、家具及設備無污損後全額退還。": [
+    "pages/Booking.tsx:2137"
+  ],
+  "兒童如需獨立床位，請先聯絡管家確認床位及費用。": [
+    "pages/Booking.tsx:2148"
+  ],
+  "請選擇房間": [
+    "pages/Booking.tsx:2156"
+  ],
+  "房價": [
+    "pages/Booking.tsx:2161"
+  ],
+  "下一步": [
+    "pages/Booking.tsx:2169",
+    "pages/Booking.tsx:2472",
+    "pages/Booking.tsx:2560"
+  ],
+  "切換住宿空間照片": [
+    "pages/Booking.tsx:2195"
+  ],
+  "設施": [
+    "pages/Booking.tsx:2204"
+  ],
+  "依目前選擇的日期與人數，顯示可預約方案與住宿費用。": [
+    "pages/Booking.tsx:2227"
+  ],
+  "住宿日期": [
+    "pages/Booking.tsx:2234"
+  ],
+  "請確認入住日期與入住人數。": [
+    "pages/Booking.tsx:2254"
+  ],
+  "房間將依入住人數與同行組成安排。": [
+    "pages/Booking.tsx:2264"
+  ],
+  "可安排房型組合": [
+    "pages/Booking.tsx:2272"
+  ],
+  "建議": [
+    "pages/Booking.tsx:2306"
+  ],
+  "我們會依您選擇的房型組合安排，實際房間將依當日房況確認。": [
+    "pages/Booking.tsx:2317"
+  ],
+  "住宿費用": [
+    "pages/Booking.tsx:2324"
+  ],
+  "房價計算中…": [
+    "pages/Booking.tsx:2325"
+  ],
+  "日曆優惠 {0}%": [
+    "pages/Booking.tsx:2365"
+  ],
+  "查看每日計算方式": [
+    "pages/Booking.tsx:2382"
+  ],
+  "孩童費合計": [
+    "pages/Booking.tsx:2412"
+  ],
+  "寵物住宿費合計": [
+    "pages/Booking.tsx:2428"
+  ],
+  "寵物押金 {0}": [
+    "pages/Booking.tsx:2432"
+  ],
+  "入住時另收，退房確認無污損後全額退還。": [
+    "pages/Booking.tsx:2433"
+  ],
+  "此頁不需付款。送出後，我們將依此房價明細與您確認房況及訂房細節。": [
+    "pages/Booking.tsx:2457"
+  ],
+  "可依本次入住需求加入代訂服務。": [
+    "pages/Booking.tsx:2489"
+  ],
+  "{0} / 份": [
+    "pages/Booking.tsx:2505"
+  ],
+  "選擇早餐日期與份數": [
+    "pages/Booking.tsx:2509"
+  ],
+  "{0}成人早餐減少": [
+    "pages/Booking.tsx:2525"
+  ],
+  "{0}成人早餐增加": [
+    "pages/Booking.tsx:2534"
+  ],
+  "上一步": [
+    "pages/Booking.tsx:2553",
+    "pages/Booking.tsx:2687"
+  ],
+  "訂房人資料": [
+    "pages/Booking.tsx:2574"
+  ],
+  "請填寫主要聯絡人的資料，我們將依此與您確認訂房資訊。": [
+    "pages/Booking.tsx:2576"
+  ],
+  "姓氏": [
+    "pages/Booking.tsx:2584"
+  ],
+  "名字": [
+    "pages/Booking.tsx:2595"
+  ],
+  "國籍": [
+    "pages/Booking.tsx:2609"
+  ],
+  "特殊需求": [
+    "pages/Booking.tsx:2637"
+  ],
+  "如有抵達時間、同行需求或其他希望提前告知的事項，可在此備註。": [
+    "pages/Booking.tsx:2642"
+  ],
+  "特殊需求將依現場實際狀況協助安排，如有重要需求，建議提前與我們確認。": [
+    "pages/Booking.tsx:2647"
+  ],
+  "入住時間：15:00～18:00，若會較晚抵達請提前告知。": [
+    "pages/Booking.tsx:2655"
+  ],
+  "退房時間：11:00 前。": [
+    "pages/Booking.tsx:2656"
+  ],
+  "22:00 後請降低音量。": [
+    "pages/Booking.tsx:2657"
+  ],
+  "室內全面禁菸。": [
+    "pages/Booking.tsx:2658"
+  ],
+  "如有其他入住需求，可提前與我們聯繫。": [
+    "pages/Booking.tsx:2659"
+  ],
+  "我已閱讀並同意入住須知與訂房規範": [
+    "pages/Booking.tsx:2677"
+  ],
+  "送出中...": [
+    "pages/Booking.tsx:2691",
+    "pages/Booking.tsx:2881",
+    "pages/BookingManage.tsx:318",
+    "pages/BookingManage.tsx:391",
+    "pages/CustomerAccount.tsx:1140"
+  ],
+  "送出訂房": [
+    "pages/Booking.tsx:2691"
+  ],
+  "訂房申請已送出": [
+    "pages/Booking.tsx:2705"
+  ],
+  "本次付款保留時間已結束，請重新確認最新房況。": [
+    "pages/Booking.tsx:2709"
+  ],
+  "我們已收到您的匯款資料，館主確認收到訂金後，訂房才正式成立。": [
+    "pages/Booking.tsx:2711"
+  ],
+  "館主已確認收到訂金，您的訂房已正式成立。": [
+    "pages/Booking.tsx:2713"
+  ],
+  "這筆訂房目前已取消，如有疑問請透過官方 LINE 與我們確認。": [
+    "pages/Booking.tsx:2715"
+  ],
+  "此日期目前已為您暫時保留，請於付款期限內完成訂金。訂房於確認收到訂金後正式成立。": [
+    "pages/Booking.tsx:2716"
+  ],
+  "訂房編號：": [
+    "pages/Booking.tsx:2720"
+  ],
+  "付款剩餘時間": [
+    "pages/Booking.tsx:2730"
+  ],
+  "保留至": [
+    "pages/Booking.tsx:2737"
+  ],
+  "匯款資料已送出，等待館主確認入帳": [
+    "pages/Booking.tsx:2745"
+  ],
+  "付款確認保留至 {0}": [
+    "pages/Booking.tsx:2746"
+  ],
+  "付款保留時間已結束": [
+    "pages/Booking.tsx:2752"
+  ],
+  "此日期目前已重新開放，若仍希望入住，請重新確認最新房況。": [
+    "pages/Booking.tsx:2753"
+  ],
+  "重新確認房況": [
+    "pages/Booking.tsx:2759"
+  ],
+  "本次應付訂金": [
+    "pages/Booking.tsx:2767",
+    "pages/BookingManage.tsx:274"
+  ],
+  "訂房總額": [
+    "pages/Booking.tsx:2770",
+    "pages/BookingManage.tsx:251"
+  ],
+  "ATM／銀行轉帳": [
+    "pages/Booking.tsx:2785"
+  ],
+  "銀行": [
+    "pages/Booking.tsx:2792",
+    "pages/BookingManage.tsx:275"
+  ],
+  "戶名": [
+    "pages/Booking.tsx:2797",
+    "pages/BookingManage.tsx:277",
+    "pages/CustomerAccount.tsx:1100"
+  ],
+  "帳號": [
+    "pages/Booking.tsx:2801"
+  ],
+  "複製帳號": [
+    "pages/Booking.tsx:2810",
+    "pages/BookingManage.tsx:285"
+  ],
+  "本次應付": [
+    "pages/Booking.tsx:2814"
+  ],
+  "複製付款金額": [
+    "pages/Booking.tsx:2823"
+  ],
+  "付款期限": [
+    "pages/Booking.tsx:2827",
+    "pages/BookingManage.tsx:266"
+  ],
+  "我已完成匯款": [
+    "pages/Booking.tsx:2841",
+    "pages/BookingManage.tsx:289"
+  ],
+  "匯款確認": [
+    "pages/Booking.tsx:2847"
+  ],
+  "匯款帳號末五碼": [
+    "pages/Booking.tsx:2849",
+    "pages/BookingManage.tsx:298"
+  ],
+  "匯款人姓名（選填）": [
+    "pages/Booking.tsx:2860"
+  ],
+  "備註（選填）": [
+    "pages/Booking.tsx:2869"
+  ],
+  "付款金額以本次訂房訂金為準，送出後由館主確認入帳。": [
+    "pages/Booking.tsx:2877"
+  ],
+  "送出匯款資料": [
+    "pages/Booking.tsx:2881",
+    "pages/BookingManage.tsx:318"
+  ],
+  "匯款資料已送出": [
+    "pages/Booking.tsx:2892"
+  ],
+  "帳號末五碼：{0}": [
+    "pages/Booking.tsx:2893"
+  ],
+  "匯款人：": [
+    "pages/Booking.tsx:2894"
+  ],
+  "回報時間：{0}": [
+    "pages/Booking.tsx:2895"
+  ],
+  "訂房資訊": [
+    "pages/Booking.tsx:2902"
+  ],
+  "孩童費": [
+    "pages/Booking.tsx:2932"
+  ],
+  "應付訂金 {0}%": [
+    "pages/Booking.tsx:2935"
+  ],
+  "聯絡資訊": [
+    "pages/Booking.tsx:2945",
+    "pages/BookingManage.tsx:331"
+  ],
+  "訂房通知將寄至": [
+    "pages/Booking.tsx:2948"
+  ],
+  "聯絡電話": [
+    "pages/Booking.tsx:2954",
+    "pages/Checkout.tsx:376",
+    "pages/Contact.tsx:25"
+  ],
+  "取消與退款規定": [
+    "pages/Booking.tsx:2964"
+  ],
+  "正式取消與退款規定將於上線前更新。": [
+    "pages/Booking.tsx:2966"
+  ],
+  "查看我的訂單": [
+    "pages/Booking.tsx:2974"
+  ],
+  "返回首頁": [
+    "pages/Booking.tsx:2980"
+  ],
+  "查無符合的訂單資料，請確認輸入內容。": [
+    "pages/BookingLookup.tsx:10"
+  ],
+  "返回訂房": [
+    "pages/BookingLookup.tsx:52"
+  ],
+  "輸入訂房編號與訂房時留下的 Email 或手機號碼，即可查看訂單。": [
+    "pages/BookingLookup.tsx:62"
+  ],
+  "訂房編號": [
+    "pages/BookingLookup.tsx:67"
+  ],
+  "10 位訂房編號": [
+    "pages/BookingLookup.tsx:74"
+  ],
+  "Email 或手機號碼": [
+    "pages/BookingLookup.tsx:79"
+  ],
+  "訂房時留下的聯絡方式": [
+    "pages/BookingLookup.tsx:85"
+  ],
+  "查詢中...": [
+    "pages/BookingLookup.tsx:101"
+  ],
+  "查詢訂單": [
+    "pages/BookingLookup.tsx:101"
+  ],
+  "行程變更": [
+    "pages/BookingManage.tsx:29"
+  ],
+  "同行人數變動": [
+    "pages/BookingManage.tsx:30"
+  ],
+  "天候因素": [
+    "pages/BookingManage.tsx:31"
+  ],
+  "{0} 間房｜雙人床 {1} 張｜可睡 {2} 人": [
+    "pages/BookingManage.tsx:77"
+  ],
+  "{0} 間房": [
+    "pages/BookingManage.tsx:79"
+  ],
+  "依訂房安排": [
+    "pages/BookingManage.tsx:79"
+  ],
+  "未加購": [
+    "pages/BookingManage.tsx:84"
+  ],
+  "查無有效的訂單管理連線，請重新查詢訂單。": [
+    "pages/BookingManage.tsx:114"
+  ],
+  "目前無法送出匯款資料，請稍後再試。": [
+    "pages/BookingManage.tsx:157"
+  ],
+  "請簡短填寫取消原因。": [
+    "pages/BookingManage.tsx:166"
+  ],
+  "目前無法送出取消處理，請稍後再試。": [
+    "pages/BookingManage.tsx:176"
+  ],
+  "我的訂單": [
+    "pages/BookingManage.tsx:193"
+  ],
+  "正在讀取訂單...": [
+    "pages/BookingManage.tsx:199"
+  ],
+  "無法查看訂單": [
+    "pages/BookingManage.tsx:208"
+  ],
+  "重新查詢": [
+    "pages/BookingManage.tsx:211"
+  ],
+  "付款狀態確認中": [
+    "pages/BookingManage.tsx:236"
+  ],
+  "訂房內容": [
+    "pages/BookingManage.tsx:242"
+  ],
+  "入住 / 退房": [
+    "pages/BookingManage.tsx:244"
+  ],
+  "晚數": [
+    "pages/BookingManage.tsx:245"
+  ],
+  "人數": [
+    "pages/BookingManage.tsx:246"
+  ],
+  "成人 {0}｜孩童 {1}｜嬰幼兒 {2}": [
+    "pages/BookingManage.tsx:246"
+  ],
+  "房間": [
+    "pages/BookingManage.tsx:248"
+  ],
+  "房間配置": [
+    "pages/BookingManage.tsx:248"
+  ],
+  "早餐": [
+    "pages/BookingManage.tsx:249"
+  ],
+  "寵物": [
+    "pages/BookingManage.tsx:250"
+  ],
+  "{0} 隻": [
+    "pages/BookingManage.tsx:250"
+  ],
+  "無": [
+    "pages/BookingManage.tsx:250"
+  ],
+  "訂金": [
+    "pages/BookingManage.tsx:252"
+  ],
+  "尾款": [
+    "pages/BookingManage.tsx:253"
+  ],
+  "付款資訊": [
+    "pages/BookingManage.tsx:258"
+  ],
+  "分行": [
+    "pages/BookingManage.tsx:276"
+  ],
+  "匯款人姓名": [
+    "pages/BookingManage.tsx:308"
+  ],
+  "手機": [
+    "pages/BookingManage.tsx:334",
+    "pages/CustomerAccount.tsx:164",
+    "pages/CustomerAccount.tsx:628",
+    "pages/CustomerAccount.tsx:658",
+    "pages/CustomerRegister.tsx:236"
+  ],
+  "取消狀態": [
+    "pages/BookingManage.tsx:341"
+  ],
+  "退款狀態：尚未處理。取消訂房不代表已完成退款。": [
+    "pages/BookingManage.tsx:350"
+  ],
+  "取消訂房": [
+    "pages/BookingManage.tsx:360"
+  ],
+  "申請取消訂房": [
+    "pages/BookingManage.tsx:360"
+  ],
+  "取消原因": [
+    "pages/BookingManage.tsx:367"
+  ],
+  "補充說明": [
+    "pages/BookingManage.tsx:375"
+  ],
+  "送出後將由館主確認取消與後續退款事宜；送出申請不代表訂房已立即取消。": [
+    "pages/BookingManage.tsx:380"
+  ],
+  "送出後將取消訂房並重新開放日期；不會自動建立退款。": [
+    "pages/BookingManage.tsx:385"
+  ],
+  "確認送出": [
+    "pages/BookingManage.tsx:391"
+  ],
+  "返回": [
+    "pages/BookingManage.tsx:394"
+  ],
+  "購物車": [
+    "pages/Cart.tsx:34",
+    "pages/Shop.tsx:159"
+  ],
+  "確認商品、規格與數量後，就可以前往結帳。": [
+    "pages/Cart.tsx:37"
+  ],
+  "返回宇宙碎品商店": [
+    "pages/Cart.tsx:47",
+    "pages/Cart.tsx:62",
+    "pages/ProductDetail.tsx:109"
+  ],
+  "購物車還是空的": [
+    "pages/Cart.tsx:57"
+  ],
+  "慢寶宇宙裡的小小陪伴還在架上等你。可以先回商店看看明信片、杯墊、版畫與文創小物。": [
+    "pages/Cart.tsx:59"
+  ],
+  "問慢寶客服載入中": [
+    "pages/Chat.tsx:16"
+  ],
+  "問慢寶 AI客服": [
+    "pages/Chat.tsx:21"
+  ],
+  "白雲基地小幫手正在右下角開啟。你可以詢問住宿、包棟、寵物、停車、入住時間，或慢寶的故事。": [
+    "pages/Chat.tsx:24"
+  ],
+  "回到首頁": [
+    "pages/Chat.tsx:30",
+    "pages/NotFound.tsx:114",
+    "pages/OrderComplete.tsx:117"
+  ],
+  "瀏覽器無法建立安全結帳憑證，請更新瀏覽器後再試。": [
+    "pages/Checkout.tsx:60"
+  ],
+  "返回購物車": [
+    "pages/Checkout.tsx:310"
+  ],
+  "結帳": [
+    "pages/Checkout.tsx:316"
+  ],
+  "登入會員後，本次訂單會自動保存到會員中心；不登入也可以繼續訪客結帳。": [
+    "pages/Checkout.tsx:319"
+  ],
+  "購物車內沒有商品": [
+    "pages/Checkout.tsx:325"
+  ],
+  "前往商城": [
+    "pages/Checkout.tsx:327"
+  ],
+  "收件資料": [
+    "pages/Checkout.tsx:339",
+    "pages/OrderLookup.tsx:215"
+  ],
+  "請填寫方便我們聯繫與出貨的資料。": [
+    "pages/Checkout.tsx:340"
+  ],
+  "已登入會員，本次訂單會保存到會員中心。": [
+    "pages/Checkout.tsx:346"
+  ],
+  "正在讀取會員預設資料...": [
+    "pages/Checkout.tsx:349"
+  ],
+  "無法載入會員預設資料，仍可手動填寫完成結帳。": [
+    "pages/Checkout.tsx:352"
+  ],
+  "已為你帶入會員資料，可依本次收件需求修改。": [
+    "pages/Checkout.tsx:356"
+  ],
+  "你可以填寫本次收件資料，並選擇是否儲存為下次預設資料。": [
+    "pages/Checkout.tsx:360"
+  ],
+  "收件人姓名": [
+    "pages/Checkout.tsx:367"
+  ],
+  "配送地址": [
+    "pages/Checkout.tsx:402"
+  ],
+  "請填寫完整地址，方便後續安排出貨。": [
+    "pages/Checkout.tsx:403"
+  ],
+  "郵遞區號": [
+    "pages/Checkout.tsx:408"
+  ],
+  "縣市": [
+    "pages/Checkout.tsx:416"
+  ],
+  "區域": [
+    "pages/Checkout.tsx:424"
+  ],
+  "詳細地址": [
+    "pages/Checkout.tsx:432"
+  ],
+  "將本次收件資料儲存為我的預設收件資料": [
+    "pages/Checkout.tsx:451"
+  ],
+  "只會在訂單成立後更新會員資料；不勾選也可以正常結帳。": [
+    "pages/Checkout.tsx:454"
+  ],
+  "有希望我們留意的事項，可以在這裡補充。": [
+    "pages/Checkout.tsx:468"
+  ],
+  "訂單商品": [
+    "pages/Checkout.tsx:479"
+  ],
+  "送出訂單後，我們會與您確認付款與出貨資訊。訂單完成頁會提供安全查詢連結，請妥善保存。": [
+    "pages/Checkout.tsx:503"
+  ],
+  "正在建立訂單...": [
+    "pages/Checkout.tsx:516"
+  ],
+  "送出訂單": [
+    "pages/Checkout.tsx:516"
+  ],
+  "慢慢蒔光 STime Villa": [
+    "pages/Contact.tsx:13",
+    "pages/NewsDetail.tsx:121",
+    "pages/NewsDetail.tsx:126"
+  ],
+  "官方社群": [
+    "pages/Contact.tsx:15"
+  ],
+  "官方 LINE ID": [
+    "pages/Contact.tsx:24"
+  ],
+  "聯絡 Email": [
+    "pages/Contact.tsx:26"
+  ],
+  "民宿地址": [
+    "pages/Contact.tsx:27"
+  ],
+  "Google 地圖導航": [
+    "pages/Contact.tsx:27"
+  ],
+  "{0} 點": [
+    "pages/CustomerAccount.tsx:95"
+  ],
+  "兌換": [
+    "pages/CustomerAccount.tsx:99"
+  ],
+  "得到": [
+    "pages/CustomerAccount.tsx:99"
+  ],
+  "尚未設定": [
+    "pages/CustomerAccount.tsx:128",
+    "pages/CustomerAccount.tsx:149",
+    "pages/CustomerAccount.tsx:164",
+    "pages/CustomerAccount.tsx:629",
+    "pages/CustomerAccount.tsx:744",
+    "pages/CustomerAccount.tsx:942"
+  ],
+  "姓名": [
+    "pages/CustomerAccount.tsx:164",
+    "pages/CustomerAccount.tsx:627",
+    "pages/CustomerAccount.tsx:649",
+    "pages/CustomerRegister.tsx:226",
+    "pages/OrderLookup.tsx:218"
+  ],
+  "預設地址": [
+    "pages/CustomerAccount.tsx:164",
+    "pages/CustomerAccount.tsx:633",
+    "pages/CustomerAccount.tsx:667"
+  ],
+  "專屬優惠碼": [
+    "pages/CustomerAccount.tsx:164",
+    "pages/CustomerAccount.tsx:744"
+  ],
+  "密碼不正確，請重新輸入。": [
+    "pages/CustomerAccount.tsx:327",
+    "pages/CustomerAccount.tsx:349"
+  ],
+  "資料修改已解鎖": [
+    "pages/CustomerAccount.tsx:345",
+    "pages/CustomerAccount.tsx:620"
+  ],
+  "請先完成密碼確認。": [
+    "pages/CustomerAccount.tsx:359"
+  ],
+  "會員資料已更新。": [
+    "pages/CustomerAccount.tsx:373"
+  ],
+  "會員資料更新失敗，請稍後再試。": [
+    "pages/CustomerAccount.tsx:375"
+  ],
+  "只有鑽石會員可以申請積分兌換。": [
+    "pages/CustomerAccount.tsx:385"
+  ],
+  "兌換積分必須為正整數。": [
+    "pages/CustomerAccount.tsx:392"
+  ],
+  "兌換積分不可超過可兌換積分。": [
+    "pages/CustomerAccount.tsx:396"
+  ],
+  "銀行、戶名與帳號皆為必填。": [
+    "pages/CustomerAccount.tsx:400"
+  ],
+  "兌換申請已送出，慢慢蒔光將於確認匯款後更新處理狀態。": [
+    "pages/CustomerAccount.tsx:419"
+  ],
+  "兌換申請送出失敗，請稍後再試。": [
+    "pages/CustomerAccount.tsx:421"
+  ],
+  "歷史訂單載入失敗，請稍後再試。": [
+    "pages/CustomerAccount.tsx:445"
+  ],
+  "訂單詳情載入失敗，請稍後再試。": [
+    "pages/CustomerAccount.tsx:465"
+  ],
+  "正在確認會員登入狀態...": [
+    "pages/CustomerAccount.tsx:505"
+  ],
+  "請先登入會員": [
+    "pages/CustomerAccount.tsx:514"
+  ],
+  "登入後即可查看會員資料與歷史訂單。": [
+    "pages/CustomerAccount.tsx:516"
+  ],
+  "註冊會員": [
+    "pages/CustomerAccount.tsx:523"
+  ],
+  "正在載入會員資料...": [
+    "pages/CustomerAccount.tsx:533"
+  ],
+  "會員資料載入失敗": [
+    "pages/CustomerAccount.tsx:541"
+  ],
+  "重新載入": [
+    "pages/CustomerAccount.tsx:550",
+    "pages/CustomerAccount.tsx:832"
+  ],
+  "會員身分": [
+    "pages/CustomerAccount.tsx:565"
+  ],
+  "進入管理後台": [
+    "pages/CustomerAccount.tsx:590"
+  ],
+  "我的會員資料": [
+    "pages/CustomerAccount.tsx:603"
+  ],
+  "修改會員資料": [
+    "pages/CustomerAccount.tsx:616"
+  ],
+  "會員等級": [
+    "pages/CustomerAccount.tsx:630"
+  ],
+  "Email 驗證狀態": [
+    "pages/CustomerAccount.tsx:631"
+  ],
+  "加入日期": [
+    "pages/CustomerAccount.tsx:632"
+  ],
+  "會員等級：": [
+    "pages/CustomerAccount.tsx:678"
+  ],
+  "Email 驗證狀態：": [
+    "pages/CustomerAccount.tsx:679"
+  ],
+  "儲存中...": [
+    "pages/CustomerAccount.tsx:692"
+  ],
+  "儲存資料": [
+    "pages/CustomerAccount.tsx:692"
+  ],
+  "取消修改": [
+    "pages/CustomerAccount.tsx:705"
+  ],
+  "解鎖最多維持 10 分鐘；Email、會員等級與驗證狀態維持唯讀。": [
+    "pages/CustomerAccount.tsx:708"
+  ],
+  "鑽石會員合作資料": [
+    "pages/CustomerAccount.tsx:727"
+  ],
+  "申請兌換": [
+    "pages/CustomerAccount.tsx:740"
+  ],
+  "可兌換積分": [
+    "pages/CustomerAccount.tsx:745"
+  ],
+  "待處理積分": [
+    "pages/CustomerAccount.tsx:746"
+  ],
+  "積分紀錄": [
+    "pages/CustomerAccount.tsx:753"
+  ],
+  "原因：": [
+    "pages/CustomerAccount.tsx:767"
+  ],
+  "目前沒有積分紀錄。": [
+    "pages/CustomerAccount.tsx:778"
+  ],
+  "第 {0}／{1} 頁": [
+    "pages/CustomerAccount.tsx:783",
+    "pages/CustomerAccount.tsx:887"
+  ],
+  "上一頁": [
+    "pages/CustomerAccount.tsx:793",
+    "pages/CustomerAccount.tsx:897"
+  ],
+  "下一頁": [
+    "pages/CustomerAccount.tsx:802",
+    "pages/CustomerAccount.tsx:906"
+  ],
+  "歷史訂單": [
+    "pages/CustomerAccount.tsx:818"
+  ],
+  "目前顯示會員帳號綁定的商城訂單；住宿紀錄待正式會員訂房關聯完成後再納入。": [
+    "pages/CustomerAccount.tsx:820"
+  ],
+  "正在載入歷史訂單...": [
+    "pages/CustomerAccount.tsx:836"
+  ],
+  "目前還沒有歷史訂單。": [
+    "pages/CustomerAccount.tsx:841"
+  ],
+  "訂單類型": [
+    "pages/CustomerAccount.tsx:851"
+  ],
+  "金額": [
+    "pages/CustomerAccount.tsx:862",
+    "pages/OrderLookup.tsx:254"
+  ],
+  "狀態": [
+    "pages/CustomerAccount.tsx:866"
+  ],
+  "正在載入 {0} 詳情...": [
+    "pages/CustomerAccount.tsx:916"
+  ],
+  "訂單": [
+    "pages/CustomerAccount.tsx:916"
+  ],
+  "訂單狀態：": [
+    "pages/CustomerAccount.tsx:932",
+    "pages/OrderLookup.tsx:174"
+  ],
+  "付款狀態：": [
+    "pages/CustomerAccount.tsx:933",
+    "pages/OrderLookup.tsx:177"
+  ],
+  "收件人：": [
+    "pages/CustomerAccount.tsx:938"
+  ],
+  "電話：": [
+    "pages/CustomerAccount.tsx:939"
+  ],
+  "地址：": [
+    "pages/CustomerAccount.tsx:941"
+  ],
+  "配送方式：": [
+    "pages/CustomerAccount.tsx:942"
+  ],
+  "追蹤編號：": [
+    "pages/CustomerAccount.tsx:943"
+  ],
+  "單一規格": [
+    "pages/CustomerAccount.tsx:955"
+  ],
+  "總計": [
+    "pages/CustomerAccount.tsx:977"
+  ],
+  "登出並回首頁": [
+    "pages/CustomerAccount.tsx:998"
+  ],
+  "確認目前密碼": [
+    "pages/CustomerAccount.tsx:1017"
+  ],
+  "為保護您的會員資料，請輸入目前帳號密碼。": [
+    "pages/CustomerAccount.tsx:1019"
+  ],
+  "目前密碼": [
+    "pages/CustomerAccount.tsx:1024"
+  ],
+  "確認中...": [
+    "pages/CustomerAccount.tsx:1055"
+  ],
+  "確認並解鎖": [
+    "pages/CustomerAccount.tsx:1055"
+  ],
+  "申請積分兌換": [
+    "pages/CustomerAccount.tsx:1073"
+  ],
+  "可兌換積分為 {0}。送出後會列入待處理積分，慢慢蒔光確認匯款後會更新狀態。": [
+    "pages/CustomerAccount.tsx:1075"
+  ],
+  "兌換積分": [
+    "pages/CustomerAccount.tsx:1082"
+  ],
+  "銀行名稱或銀行代碼": [
+    "pages/CustomerAccount.tsx:1091"
+  ],
+  "銀行帳號": [
+    "pages/CustomerAccount.tsx:1109"
+  ],
+  "送出申請": [
+    "pages/CustomerAccount.tsx:1140"
+  ],
+  "登入失敗，請稍後再試。": [
+    "pages/CustomerLogin.tsx:54"
+  ],
+  "若此 Email 尚未驗證，我們已寄出驗證信，請至信箱查看。": [
+    "pages/CustomerLogin.tsx:69",
+    "pages/CustomerRegister.tsx:130"
+  ],
+  "驗證信暫時無法寄出，請稍後再試。": [
+    "pages/CustomerLogin.tsx:72",
+    "pages/CustomerRegister.tsx:133"
+  ],
+  "會員登入": [
+    "pages/CustomerLogin.tsx:112"
+  ],
+  "登入後未來可更方便查看訂單與快速結帳。": [
+    "pages/CustomerLogin.tsx:114"
+  ],
+  "Email 驗證成功，正在返回首頁。": [
+    "pages/CustomerLogin.tsx:120"
+  ],
+  "重新寄送驗證信（{0}s）": [
+    "pages/CustomerLogin.tsx:140",
+    "pages/CustomerRegister.tsx:170",
+    "pages/CustomerRegister.tsx:209"
+  ],
+  "寄送中...": [
+    "pages/CustomerLogin.tsx:142",
+    "pages/CustomerRegister.tsx:172",
+    "pages/CustomerRegister.tsx:211",
+    "pages/ForgotPassword.tsx:81"
+  ],
+  "重新寄送驗證信": [
+    "pages/CustomerLogin.tsx:143",
+    "pages/CustomerRegister.tsx:173",
+    "pages/CustomerRegister.tsx:212"
+  ],
+  "密碼": [
+    "pages/CustomerLogin.tsx:167",
+    "pages/CustomerRegister.tsx:260"
+  ],
+  "隱藏密碼": [
+    "pages/CustomerLogin.tsx:178",
+    "pages/CustomerRegister.tsx:271"
+  ],
+  "顯示密碼": [
+    "pages/CustomerLogin.tsx:178",
+    "pages/CustomerRegister.tsx:271"
+  ],
+  "登入中...": [
+    "pages/CustomerLogin.tsx:193"
+  ],
+  "忘記密碼": [
+    "pages/CustomerLogin.tsx:199",
+    "pages/CustomerRegister.tsx:191",
+    "pages/ForgotPassword.tsx:44"
+  ],
+  "建立會員帳號": [
+    "pages/CustomerLogin.tsx:202",
+    "pages/CustomerRegister.tsx:149",
+    "pages/CustomerRegister.tsx:309"
+  ],
+  "請輸入姓名。": [
+    "pages/CustomerRegister.tsx:61"
+  ],
+  "請輸入手機。": [
+    "pages/CustomerRegister.tsx:62"
+  ],
+  "請輸入 Email。": [
+    "pages/CustomerRegister.tsx:63"
+  ],
+  "密碼與確認密碼不一致。": [
+    "pages/CustomerRegister.tsx:66"
+  ],
+  "註冊成功，請至信箱完成 Email 驗證。": [
+    "pages/CustomerRegister.tsx:105"
+  ],
+  "註冊暫時無法完成，請稍後再試。": [
+    "pages/CustomerRegister.tsx:115"
+  ],
+  "加入慢寶會員後，可以管理會員資料、查看歷史訂單，未來也會陸續加入更多慢寶會員專屬功能。": [
+    "pages/CustomerRegister.tsx:151"
+  ],
+  "前往登入": [
+    "pages/CustomerRegister.tsx:176",
+    "pages/CustomerRegister.tsx:188",
+    "pages/CustomerRegister.tsx:215",
+    "pages/CustomerRegister.tsx:316",
+    "pages/ResetPassword.tsx:90"
+  ],
+  "確認密碼": [
+    "pages/CustomerRegister.tsx:283"
+  ],
+  "隱藏確認密碼": [
+    "pages/CustomerRegister.tsx:294",
+    "pages/ResetPassword.tsx:142"
+  ],
+  "顯示確認密碼": [
+    "pages/CustomerRegister.tsx:294",
+    "pages/ResetPassword.tsx:142"
+  ],
+  "建立中...": [
+    "pages/CustomerRegister.tsx:309"
+  ],
+  "已有帳號？": [
+    "pages/CustomerRegister.tsx:314"
+  ],
+  "使用者資料刪除說明": [
+    "pages/DataDeletion.tsx:16"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙使用者資料刪除申請方式，適用於 Meta、Facebook、Instagram、LINE、AI 客服、訂房與購物服務。": [
+    "pages/DataDeletion.tsx:17"
+  ],
+  "2026 年 6 月 10 日": [
+    "pages/DataDeletion.tsx:19",
+    "pages/Privacy.tsx:19",
+    "pages/Terms.tsx:19"
+  ],
+  "若您曾透過慢慢蒔光 villa｜慢寶宇宙網站、Meta、Facebook、Instagram 授權、LINE 登入、AI 客服、訂房表單或購物服務提供個人資料，可依本頁方式申請刪除資料。": [
+    "pages/DataDeletion.tsx:22"
+  ],
+  "如何申請刪除資料": [
+    "pages/DataDeletion.tsx:28"
+  ],
+  "請寄信至": [
+    "pages/DataDeletion.tsx:32"
+  ],
+  "，信件主旨建議填寫「資料刪除申請」。": [
+    "pages/DataDeletion.tsx:32"
+  ],
+  "信件內容請提供：": [
+    "pages/DataDeletion.tsx:34"
+  ],
+  "您的姓名或稱呼。": [
+    "pages/DataDeletion.tsx:36"
+  ],
+  "可供聯絡的 Email。": [
+    "pages/DataDeletion.tsx:37"
+  ],
+  "使用過的服務，例如 Facebook 授權、LINE 登入、AI 客服、訂房詢問或購物訂單。": [
+    "pages/DataDeletion.tsx:39"
+  ],
+  "希望刪除的資料範圍。": [
+    "pages/DataDeletion.tsx:42"
+  ],
+  "可協助識別資料的資訊，例如訂單編號、對話時間或社群帳號名稱。": [
+    "pages/DataDeletion.tsx:44"
+  ],
+  "請勿在信件中提供 Facebook、LINE 或任何第三方平台密碼。": [
+    "pages/DataDeletion.tsx:48"
+  ],
+  "處理方式": [
+    "pages/DataDeletion.tsx:54"
+  ],
+  "收到申請後，我們會在合理時間內聯絡您，以確認申請人身分及資料範圍，並協助刪除或匿名化可刪除的個人資料。為避免他人冒名申請，我們可能要求提供合理且必要的識別資訊。": [
+    "pages/DataDeletion.tsx:57"
+  ],
+  "可能無法立即刪除的資料": [
+    "pages/DataDeletion.tsx:62"
+  ],
+  "基於法律、稅務、交易紀錄、帳務、資訊安全、防詐、備份週期或爭議處理需要，部分資料可能無法立即刪除，或需依法及基於合理目的保留必要期間。保留期間屆滿後，我們將依適用規範處理。": [
+    "pages/DataDeletion.tsx:65"
+  ],
+  "第三方平台資料": [
+    "pages/DataDeletion.tsx:70"
+  ],
+  "若資料儲存在 Meta、Facebook、Instagram、LINE、Google 或其他第三方平台，您亦可至該平台的帳號設定中移除應用程式授權，或依該平台的隱私政策與資料刪除程序提出申請。": [
+    "pages/DataDeletion.tsx:73"
+  ],
+  "聯絡方式": [
+    "pages/DataDeletion.tsx:79",
+    "pages/Privacy.tsx:132",
+    "pages/Terms.tsx:94"
+  ],
+  "資料刪除申請與相關問題請聯絡：": [
+    "pages/DataDeletion.tsx:80"
+  ],
+  "查看全部": [
+    "pages/Facilities.tsx:30",
+    "pages/Facilities.tsx:37"
+  ],
+  "張照片": [
+    "pages/Facilities.tsx:30",
+    "pages/Facilities.tsx:37"
+  ],
+  "點擊放大": [
+    "pages/Facilities.tsx:30"
+  ],
+  "放大照片：": [
+    "pages/Facilities.tsx:32"
+  ],
+  "館內設施｜慢慢蒔光 STime Villa": [
+    "pages/Facilities.tsx:60"
+  ],
+  "慢慢蒔光｜館內藝術體驗與專屬禮遇": [
+    "pages/Facilities.tsx:138"
+  ],
+  "住進一座": [
+    "pages/Facilities.tsx:139"
+  ],
+  "可以過夜的當代藝術館": [
+    "pages/Facilities.tsx:139"
+  ],
+  "查看公共空間照片 ·": [
+    "pages/Facilities.tsx:141"
+  ],
+  "張": [
+    "pages/Facilities.tsx:141"
+  ],
+  "若此 Email 已註冊，我們已寄出密碼重設信。": [
+    "pages/ForgotPassword.tsx:26"
+  ],
+  "暫時無法寄出重設信，請稍後再試。": [
+    "pages/ForgotPassword.tsx:28"
+  ],
+  "輸入註冊 Email，我們會寄送密碼重設連結。": [
+    "pages/ForgotPassword.tsx:46"
+  ],
+  "寄送重設信": [
+    "pages/ForgotPassword.tsx:81"
+  ],
+  "想起密碼了？": [
+    "pages/ForgotPassword.tsx:86"
+  ],
+  "返回登入": [
+    "pages/ForgotPassword.tsx:88"
+  ],
+  "慢慢蒔光 STime Villa｜宜蘭包棟民宿・慢寶宇宙主題住宿": [
+    "pages/Home.tsx:17"
+  ],
+  "慢慢蒔光 STime Villa 位於宜蘭員山，是以慢寶宇宙 MUMBAO Universe 原創 IP 與十二星座房型打造的主題包棟民宿，提供寵物友善住宿，適合家庭旅行、好友聚會與多人包棟。": [
+    "pages/Home.tsx:19",
+    "pages/Home.tsx:21"
+  ],
+  "被雲與光擁抱的空間": [
+    "pages/Home.tsx:101"
+  ],
+  "慢慢蒔光的每一個角落，都以「慢」為出發點設計。": [
+    "pages/Home.tsx:105"
+  ],
+  "柔和的光線、留白的空間、藝術與自然交織的氛圍，不是為了炫耀設計，而是希望身體與心，都能慢慢安靜下來。": [
+    "pages/Home.tsx:108"
+  ],
+  "十二星座房型、慢寶藝術作品與收藏，散落在住宿的每個角落。你不是走進一間民宿，而是一步步探索慢寶宇宙，感受那些藏在細節裡的驚喜與陪伴。": [
+    "pages/Home.tsx:111"
+  ],
+  "彩色慢寶站在蒔光雲上": [
+    "pages/Mumbao.tsx:38"
+  ],
+  "慢寶正面素描設定圖": [
+    "pages/Mumbao.tsx:42"
+  ],
+  "慢寶背面的星情光輪素描圖": [
+    "pages/Mumbao.tsx:46"
+  ],
+  "慢寶是一隻來自宇宙的高維靈魂，擁有天生的療癒能力與宇宙心電感應。": [
+    "pages/Mumbao.tsx:51"
+  ],
+  "他柔軟、溫暖，像是一份來自星際的祝福，守護著每一個人的願望與心情。": [
+    "pages/Mumbao.tsx:52"
+  ],
+  "慢寶不追求成功，也不急著變快。他的存在，是想提醒來到這裡的你：慢慢來，也沒有關係。成為自己，就已經很好了。": [
+    "pages/Mumbao.tsx:53"
+  ],
+  "在這個總是催促人們要快、要努力、要證明自己的世界裡，慢寶帶來的是另一種溫柔的力量。他陪你放慢腳步，安心休息，也陪你重新聽見自己心裡的聲音。": [
+    "pages/Mumbao.tsx:54"
+  ],
+  "心電心": [
+    "pages/Mumbao.tsx:59"
+  ],
+  "頭上的粉紅色愛心，叫做心電心，是慢寶與宇宙連線的地方。它能感應宇宙的能量，也能接收到人們心裡悄悄許下的願望。": [
+    "pages/Mumbao.tsx:60"
+  ],
+  "星頻腮紅": [
+    "pages/Mumbao.tsx:63"
+  ],
+  "臉上的星星，是星頻腮紅。當慢寶進入覺醒模式時，星星會像宇宙的祝福一樣閃爍。它提醒你：相信自己，也把願望交給宇宙，幸運就會慢慢靠近。": [
+    "pages/Mumbao.tsx:64"
+  ],
+  "抱抱雲": [
+    "pages/Mumbao.tsx:67"
+  ],
+  "脖子上的白色雲朵，叫做抱抱雲。它蓬鬆柔軟，象徵愛、包容與被擁抱的感覺。就像慢寶想告訴你的：人很柔軟，也值得被抱緊。": [
+    "pages/Mumbao.tsx:68"
+  ],
+  "暖星袋": [
+    "pages/Mumbao.tsx:71"
+  ],
+  "胸前的粉紅色愛心口袋，是暖星袋。它會收納旅人的願望，替那些還沒實現的心願保溫。也許現在還看不見結果，但慢寶會陪你一起守著它。": [
+    "pages/Mumbao.tsx:72"
+  ],
+  "蒔光雲": [
+    "pages/Mumbao.tsx:75"
+  ],
+  "腳下的雲朵，叫做蒔光雲。它是由願望之光聚成的雲，也是慢寶降落地球的起點。蒔光雲象徵幸福、希望，以及慢慢長出來的美好。": [
+    "pages/Mumbao.tsx:76"
+  ],
+  "慢寶來自第七次元的愛與願望之界。": [
+    "pages/Mumbao.tsx:81"
+  ],
+  "在宇宙深處，有兩道溫柔的能量——星穗與星源。": [
+    "pages/Mumbao.tsx:82"
+  ],
+  "星穗，是愛與療癒的使者。她能傾聽願望與眼淚，讓脆弱慢慢變成光。": [
+    "pages/Mumbao.tsx:83"
+  ],
+  "星源，是穩定與守護的存在。他用安靜而堅定的力量，為迷失的靈魂創造一個可以安心呼吸的空間。": [
+    "pages/Mumbao.tsx:84"
+  ],
+  "當他們感應到地球上的人們漸漸遺忘了溫柔與真心，便用愛與願望之光，召喚出一個奇蹟生命。": [
+    "pages/Mumbao.tsx:85"
+  ],
+  "那個圓圓胖胖、眼睛閃著光的高維靈魂，就是慢寶。": [
+    "pages/Mumbao.tsx:86"
+  ],
+  "慢寶降落地球的第一步，踩在蒔光雲上。從那一刻起，他便開始守護每一顆疲憊的心，陪伴每一個還在努力生活的人。": [
+    "pages/Mumbao.tsx:87"
+  ],
+  "慢寶背後的星星，不只是裝飾。它有一個可愛的小名，叫做「星星屁」；真正的名字，是星情光輪。": [
+    "pages/Mumbao.tsx:91"
+  ],
+  "當慢寶從第七次元降臨地球時，宇宙在他身上留下這枚光之印記。它是慢寶存在的證明，也是情緒能量的核心。": [
+    "pages/Mumbao.tsx:92"
+  ],
+  "星情光輪承載著愛與情緒的頻率。即使慢寶安靜不說話，它也會持續溫柔發光，提醒你：你不是偶然來到這個世界，你本來就帶著屬於自己的光。": [
+    "pages/Mumbao.tsx:93"
+  ],
+  "即使慢慢來，即使什麼都不做，你依然值得被愛與守護。": [
+    "pages/Mumbao.tsx:94"
+  ],
+  "你不需要證明什麼。": [
+    "pages/Mumbao.tsx:98"
+  ],
+  "你不需要改變才值得被愛。": [
+    "pages/Mumbao.tsx:99"
+  ],
+  "慢慢來，我一直都在。": [
+    "pages/Mumbao.tsx:100"
+  ],
+  "慢寶誕生於宇宙願望之雲，是為了療癒、守護與傳遞幸福而來。": [
+    "pages/Mumbao.tsx:104"
+  ],
+  "他不是單純的角色，而是一份關於愛、陪伴、慢下來與自我接納的信念。": [
+    "pages/Mumbao.tsx:105"
+  ],
+  "在這間民宿裡，慢寶會陪你一起把時間放慢。讓風、光、雲和安靜的片刻，慢慢把心裡的疲憊鬆開。": [
+    "pages/Mumbao.tsx:106"
+  ],
+  "願你來到這裡時，可以不用急著成為誰。只要好好休息，好好呼吸，好好成為自己。": [
+    "pages/Mumbao.tsx:107"
+  ],
+  "MUMBAO｜來自宇宙的療癒之光": [
+    "pages/Mumbao.tsx:290"
+  ],
+  "首次公開日：2026年6月26日": [
+    "pages/Mumbao.tsx:296"
+  ],
+  "著作者：X.Y.": [
+    "pages/Mumbao.tsx:297"
+  ],
+  "慢寶身上的小祕密": [
+    "pages/Mumbao.tsx:334"
+  ],
+  "慢寶身上的每一個元素，都有屬於自己的意義。這些小小的符號，是他與宇宙、願望、愛與療癒連結的方式。": [
+    "pages/Mumbao.tsx:337"
+  ],
+  "慢寶的故事": [
+    "pages/Mumbao.tsx:381"
+  ],
+  "星情光輪": [
+    "pages/Mumbao.tsx:411"
+  ],
+  "那不是一顆星，": [
+    "pages/Mumbao.tsx:423"
+  ],
+  "是宇宙替你保留下來的一段光。": [
+    "pages/Mumbao.tsx:425"
+  ],
+  "慢寶想對你說": [
+    "pages/Mumbao.tsx:443"
+  ],
+  "MUMBAO 慢寶｜The Light of Slowness from Taiwan": [
+    "pages/Mumbao.tsx:487"
+  ],
+  "來自台灣的療癒之光，用「慢」的哲學擁抱世界。": [
+    "pages/Mumbao.tsx:488"
+  ],
+  "未經授權，禁止重製、改作、散布、商業使用或用於人工智慧訓練。": [
+    "pages/Mumbao.tsx:501"
+  ],
+  "最新消息｜慢慢蒔光 STime Villa": [
+    "pages/News.tsx:9"
+  ],
+  "慢慢蒔光 STime Villa 最新消息，分享慢寶 MUMBAO 原創 IP、LINE 貼圖、文創商品、官網更新與品牌動態。": [
+    "pages/News.tsx:11"
+  ],
+  "Read More / 閱讀更多": [
+    "pages/News.tsx:160"
+  ],
+  "最新消息分頁": [
+    "pages/News.tsx:170"
+  ],
+  "← 上一頁": [
+    "pages/News.tsx:179",
+    "pages/News.tsx:182"
+  ],
+  "下一頁 →": [
+    "pages/News.tsx:196",
+    "pages/News.tsx:199"
+  ],
+  "← 返回首頁": [
+    "pages/News.tsx:209"
+  ],
+  "找不到這篇最新消息｜慢慢蒔光 STime Villa": [
+    "pages/NewsDetail.tsx:157"
+  ],
+  "找不到這篇最新消息。": [
+    "pages/NewsDetail.tsx:158"
+  ],
+  "{0}｜最新消息｜慢慢蒔光 STime Villa": [
+    "pages/NewsDetail.tsx:173"
+  ],
+  "找不到這篇最新消息": [
+    "pages/NewsDetail.tsx:206"
+  ],
+  "Back to News / 回最新消息": [
+    "pages/NewsDetail.tsx:213"
+  ],
+  "場地資訊": [
+    "pages/NewsDetail.tsx:294"
+  ],
+  "← 返回最新消息": [
+    "pages/NewsDetail.tsx:324"
+  ],
+  "找不到頁面｜慢慢蒔光 STime Villa": [
+    "pages/NotFound.tsx:8"
+  ],
+  "您造訪的頁面不存在或已移動，請返回慢慢蒔光 STime Villa 官方網站繼續瀏覽。": [
+    "pages/NotFound.tsx:10"
+  ],
+  "找不到頁面": [
+    "pages/NotFound.tsx:99"
+  ],
+  "您造訪的頁面不存在或已移動，": [
+    "pages/NotFound.tsx:103"
+  ],
+  "請返回慢慢蒔光 STime Villa 官方網站繼續瀏覽。": [
+    "pages/NotFound.tsx:105"
+  ],
+  "訂單已成立": [
+    "pages/OrderComplete.tsx:64"
+  ],
+  "感謝您的訂購。我們會盡快確認付款與出貨資訊，請保存訂單編號與查詢連結。": [
+    "pages/OrderComplete.tsx:73"
+  ],
+  "已登入會員完成的訂單會保存到會員中心；訪客也可以使用本頁的查詢連結追蹤訂單。": [
+    "pages/OrderComplete.tsx:76"
+  ],
+  "此訂單已保存到會員中心，可至會員中心查看歷史訂單。": [
+    "pages/OrderComplete.tsx:80"
+  ],
+  "本次收件資料已儲存為預設收件資料。": [
+    "pages/OrderComplete.tsx:85"
+  ],
+  "訂單已成立，但預設收件資料暫時無法更新。": [
+    "pages/OrderComplete.tsx:90"
+  ],
+  "此頁目前沒有可用的查詢憑證。若您已重新整理頁面，請保存訂單編號並透過 LINE 聯絡我們確認訂單。": [
+    "pages/OrderComplete.tsx:95"
+  ],
+  "查看訂單": [
+    "pages/OrderComplete.tsx:104"
+  ],
+  "繼續逛逛": [
+    "pages/OrderComplete.tsx:111"
+  ],
+  "聯絡 LINE": [
+    "pages/OrderComplete.tsx:123"
+  ],
+  "已確認": [
+    "pages/OrderLookup.tsx:26"
+  ],
+  "系統暫時無法查詢，請稍後再試。": [
+    "pages/OrderLookup.tsx:98"
+  ],
+  "回到商城": [
+    "pages/OrderLookup.tsx:123"
+  ],
+  "商城訂單查詢": [
+    "pages/OrderLookup.tsx:130"
+  ],
+  "此頁只會顯示查詢連結對應的訂單，收件資料已做遮罩保護。": [
+    "pages/OrderLookup.tsx:133"
+  ],
+  "正在查詢訂單...": [
+    "pages/OrderLookup.tsx:140"
+  ],
+  "無法查詢訂單": [
+    "pages/OrderLookup.tsx:149"
+  ],
+  "查詢成功": [
+    "pages/OrderLookup.tsx:163"
+  ],
+  "商品摘要": [
+    "pages/OrderLookup.tsx:185"
+  ],
+  "一般規格": [
+    "pages/OrderLookup.tsx:201"
+  ],
+  "物流資訊": [
+    "pages/OrderLookup.tsx:239"
+  ],
+  "物流公司": [
+    "pages/OrderLookup.tsx:243"
+  ],
+  "尚未出貨": [
+    "pages/OrderLookup.tsx:244"
+  ],
+  "尚未提供": [
+    "pages/OrderLookup.tsx:248"
+  ],
+  "總額": [
+    "pages/OrderLookup.tsx:265"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙隱私權政策，說明官網、AI 客服、訂房、購物與 Meta、LINE 等功能如何蒐集、使用及保護個人資料。": [
+    "pages/Privacy.tsx:17"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙重視每一位使用者的隱私與個人資料安全。本政策說明您使用本網站、AI 客服、訂房或聯絡表單、購物車、訂單、社群登入及 Meta 相關功能時，我們可能蒐集、使用、保存及保護資料的方式。": [
+    "pages/Privacy.tsx:22"
+  ],
+  "可能蒐集的資料": [
+    "pages/Privacy.tsx:29"
+  ],
+  "依您使用的服務不同，我們可能蒐集下列資料：": [
+    "pages/Privacy.tsx:32"
+  ],
+  "您主動提供的姓名、電話、Email，以及 LINE、Facebook 或 Instagram 顯示名稱。": [
+    "pages/Privacy.tsx:35"
+  ],
+  "訂房、詢問、購物車、訂單及客服對話內容。": [
+    "pages/Privacy.tsx:38"
+  ],
+  "IP 位址、裝置資訊、瀏覽器資訊、使用時間及網站操作紀錄。": [
+    "pages/Privacy.tsx:40"
+  ],
+  "經第三方平台授權取得的基本公開資料，例如 Meta、Facebook 粉絲專頁授權或 LINE 登入資料。": [
+    "pages/Privacy.tsx:43"
+  ],
+  "後台營運工具所需的公開平台識別資料與操作紀錄。": [
+    "pages/Privacy.tsx:47"
+  ],
+  "我們不會要求或保存您的 Facebook 密碼、LINE 密碼，或其他第三方平台的登入密碼。": [
+    "pages/Privacy.tsx:51"
+  ],
+  "資料使用目的": [
+    "pages/Privacy.tsx:58"
+  ],
+  "提供住宿、訂房、客服、購物及售後服務。": [
+    "pages/Privacy.tsx:61"
+  ],
+  "回覆詢問、處理訂單及發送必要通知。": [
+    "pages/Privacy.tsx:62"
+  ],
+  "維護網站、AI 客服與後台系統正常運作。": [
+    "pages/Privacy.tsx:63"
+  ],
+  "管理官方社群平台及發布品牌內容。": [
+    "pages/Privacy.tsx:64"
+  ],
+  "改善網站體驗、資訊安全與服務品質。": [
+    "pages/Privacy.tsx:65"
+  ],
+  "符合法律、平台政策或主管機關要求。": [
+    "pages/Privacy.tsx:66"
+  ],
+  "第三方服務": [
+    "pages/Privacy.tsx:71"
+  ],
+  "本網站可能使用或連結下列第三方服務：": [
+    "pages/Privacy.tsx:74"
+  ],
+  "Meta、Facebook、Instagram 及 Threads API": [
+    "pages/Privacy.tsx:76"
+  ],
+  "LINE Login 與 LINE 官方帳號": [
+    "pages/Privacy.tsx:77"
+  ],
+  "Google 相關服務": [
+    "pages/Privacy.tsx:81"
+  ],
+  "上述第三方可能依其服務條款與隱私政策獨立處理資料，建議您一併閱讀相關平台的政策。": [
+    "pages/Privacy.tsx:84"
+  ],
+  "Cookie 與類似技術": [
+    "pages/Privacy.tsx:90"
+  ],
+  "本網站可能使用 Cookie、localStorage、sessionStorage 或類似技術，保存登入狀態、購物車、偏好設定及必要的操作資訊，以維持功能與改善使用體驗。您可透過瀏覽器設定管理相關資料，但停用後部分功能可能無法正常使用。": [
+    "pages/Privacy.tsx:93"
+  ],
+  "資料保存與保護": [
+    "pages/Privacy.tsx:99"
+  ],
+  "我們會依資料性質及服務需求，在必要期間內保存資料，並採取合理的技術與管理措施防止未授權存取、洩漏、竄改或遺失。然而，任何網路傳輸或電子儲存方式均無法保證百分之百安全。": [
+    "pages/Privacy.tsx:102"
+  ],
+  "使用者權利": [
+    "pages/Privacy.tsx:107"
+  ],
+  "您可透過": [
+    "pages/Privacy.tsx:110"
+  ],
+  "要求查詢、閱覽、更正、停止使用或刪除您的個人資料。若法令、交易紀錄、帳務、資訊安全、防詐或爭議處理需要保留資料，我們可能依法或於合理必要範圍內保留相關紀錄。": [
+    "pages/Privacy.tsx:111"
+  ],
+  "未成年人": [
+    "pages/Privacy.tsx:116"
+  ],
+  "未成年人使用本網站或相關服務時，應由法定代理人陪同、同意或協助。若法定代理人認為未成年人未經同意提供個人資料，可與我們聯絡。": [
+    "pages/Privacy.tsx:119"
+  ],
+  "政策變更": [
+    "pages/Privacy.tsx:124"
+  ],
+  "本政策可能因網站功能、服務內容、第三方平台政策或法規調整而更新。更新後內容將公布於本頁，並以本頁所示的最後更新日期為準。": [
+    "pages/Privacy.tsx:127"
+  ],
+  "如對本政策或個人資料處理有任何疑問，請聯絡：": [
+    "pages/Privacy.tsx:135"
+  ],
+  "找不到這項商品。": [
+    "pages/ProductDetail.tsx:49",
+    "pages/ProductDetail.tsx:119"
+  ],
+  "商品載入失敗": [
+    "pages/ProductDetail.tsx:53",
+    "pages/Shop.tsx:98"
+  ],
+  "售價": [
+    "pages/ProductDetail.tsx:170"
+  ],
+  "選擇規格": [
+    "pages/ProductDetail.tsx:178"
+  ],
+  "售完": [
+    "pages/ProductDetail.tsx:209"
+  ],
+  "加上購物車內的數量已超過目前庫存。": [
+    "pages/ProductDetail.tsx:221"
+  ],
+  "已加入購物車": [
+    "pages/ProductDetail.tsx:235"
+  ],
+  "加入購物車": [
+    "pages/ProductDetail.tsx:235"
+  ],
+  "商品說明": [
+    "pages/ProductDetail.tsx:250"
+  ],
+  "密碼重設連結無效或已過期，請重新申請。": [
+    "pages/ResetPassword.tsx:31",
+    "pages/ResetPassword.tsx:40"
+  ],
+  "新密碼與確認密碼不一致。": [
+    "pages/ResetPassword.tsx:49"
+  ],
+  "密碼已更新，請使用新密碼重新登入。": [
+    "pages/ResetPassword.tsx:61"
+  ],
+  "密碼更新失敗，請稍後再試。": [
+    "pages/ResetPassword.tsx:63"
+  ],
+  "重設密碼": [
+    "pages/ResetPassword.tsx:79"
+  ],
+  "請設定新的會員登入密碼。": [
+    "pages/ResetPassword.tsx:81"
+  ],
+  "正在確認重設連結...": [
+    "pages/ResetPassword.tsx:102"
+  ],
+  "新密碼": [
+    "pages/ResetPassword.tsx:106"
+  ],
+  "隱藏新密碼": [
+    "pages/ResetPassword.tsx:118"
+  ],
+  "顯示新密碼": [
+    "pages/ResetPassword.tsx:118"
+  ],
+  "確認新密碼": [
+    "pages/ResetPassword.tsx:130"
+  ],
+  "更新中...": [
+    "pages/ResetPassword.tsx:157"
+  ],
+  "更新密碼": [
+    "pages/ResetPassword.tsx:157"
+  ],
+  "房型設備、入住人數、床型與實際配置，請以訂房頁與現場安排為準。": [
+    "pages/RoomDetail.tsx:18"
+  ],
+  "慢慢蒔光每一間房都有不同主題與氛圍，實際開放房型將依訂房狀況與包棟安排為準。": [
+    "pages/RoomDetail.tsx:19"
+  ],
+  "找不到這間房型｜慢慢蒔光 STime Villa": [
+    "pages/RoomDetail.tsx:118"
+  ],
+  "找不到這間房型。": [
+    "pages/RoomDetail.tsx:120"
+  ],
+  "找不到這間房型": [
+    "pages/RoomDetail.tsx:156"
+  ],
+  "Back / 回房型介紹": [
+    "pages/RoomDetail.tsx:163",
+    "pages/RoomDetail.tsx:287"
+  ],
+  "← Back Home / 回首頁": [
+    "pages/Rooms.tsx:106"
+  ],
+  "明信片": [
+    "pages/Shop.tsx:14"
+  ],
+  "杯墊": [
+    "pages/Shop.tsx:14"
+  ],
+  "房內小物": [
+    "pages/Shop.tsx:14"
+  ],
+  "慢寶周邊": [
+    "pages/Shop.tsx:14",
+    "pages/Shop.tsx:28"
+  ],
+  "推薦": [
+    "pages/Shop.tsx:16"
+  ],
+  "最新": [
+    "pages/Shop.tsx:17"
+  ],
+  "價格由低到高": [
+    "pages/Shop.tsx:18"
+  ],
+  "價格由高到低": [
+    "pages/Shop.tsx:19"
+  ],
+  "周邊": [
+    "pages/Shop.tsx:29"
+  ],
+  "宇宙碎品商店": [
+    "pages/Shop.tsx:132"
+  ],
+  "把慢寶宇宙裡的小小陪伴，帶回你的日常。": [
+    "pages/Shop.tsx:138"
+  ],
+  "搜尋明信片、杯墊、版畫、慢寶周邊": [
+    "pages/Shop.tsx:148"
+  ],
+  "共 {0} 件商品": [
+    "pages/Shop.tsx:190"
+  ],
+  "全部分類": [
+    "pages/Shop.tsx:193"
+  ],
+  "排序": [
+    "pages/Shop.tsx:199"
+  ],
+  "每一件宇宙碎品都由慢慢蒔光整理上架，付款採人工確認。若想確認現貨或大量訂購，可先聯繫我們。": [
+    "pages/Shop.tsx:226"
+  ],
+  "快速查看": [
+    "pages/StayGuide.tsx:13",
+    "pages/StayGuide.tsx:14"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙服務條款，說明住宿資訊、AI 客服、文創商品、訂房與網站內容的使用規範。": [
+    "pages/Terms.tsx:17"
+  ],
+  "歡迎使用慢慢蒔光 villa｜慢寶宇宙官方網站。當您瀏覽或使用本網站及相關服務，即表示您已閱讀、理解並同意遵守本服務條款。": [
+    "pages/Terms.tsx:22"
+  ],
+  "網站與服務內容": [
+    "pages/Terms.tsx:27"
+  ],
+  "本網站提供宜蘭員山包棟 villa、寵物友善住宿、房型與訂房導引、AI 客服、慢寶宇宙 IP 內容、文創商品展示、購物車與訂單、社群資訊及其他品牌相關內容。部分功能仍在建置或測試中，實際提供項目以網站公告為準。": [
+    "pages/Terms.tsx:30"
+  ],
+  "資訊正確性": [
+    "pages/Terms.tsx:36"
+  ],
+  "我們會盡力維持網站資訊正確與即時，但網站內容、價格、活動、房型、商品、庫存、開放時間及營運資訊可能隨時調整。正式資訊應以官網最新公告、客服回覆、訂房平台或雙方實際確認內容為準。": [
+    "pages/Terms.tsx:39"
+  ],
+  "使用者責任": [
+    "pages/Terms.tsx:44"
+  ],
+  "使用者不得惡意攻擊、干擾或破壞網站與系統，不得冒用他人身分、提供不實或侵權資料、濫用 AI 客服、未經授權存取後台，或利用本網站從事任何違法、詐欺、騷擾或損害他人權益的行為。": [
+    "pages/Terms.tsx:47"
+  ],
+  "訂房與商品": [
+    "pages/Terms.tsx:53"
+  ],
+  "訂房、取消、付款、退款、入住與寵物規範，以及商品價格、付款、出貨、退換貨與售後服務，均依相關頁面公告、客服說明、訂房平台規範或雙方實際確認內容為準。完成網站送單不代表訂房或交易必然成立，仍可能需要人工確認。": [
+    "pages/Terms.tsx:56"
+  ],
+  "智慧財產權": [
+    "pages/Terms.tsx:61"
+  ],
+  "慢慢蒔光、STime villa、慢寶、慢寶宇宙、MUMBAO、角色設定、插畫、文字、圖片、Logo、商品設計、網站版面及其他內容，除另有標示外，均屬慢慢蒔光或相關權利人所有。未經書面授權，不得重製、改作、散布、販售、公開傳輸、商業使用，或用於建立、訓練及改善 AI 模型。": [
+    "pages/Terms.tsx:64"
+  ],
+  "第三方連結": [
+    "pages/Terms.tsx:70"
+  ],
+  "本網站可能連結至 Meta、Facebook、Instagram、Threads、LINE、Google、訂房平台或其他第三方網站與服務。第三方服務由其各自的條款、政策與營運方式規範，我們不控制其內容或可用性。": [
+    "pages/Terms.tsx:73"
+  ],
+  "免責聲明": [
+    "pages/Terms.tsx:78"
+  ],
+  "因網路中斷、第三方服務異常、系統維護、不可抗力、使用者設備或操作問題造成的服務中斷、資訊延遲或資料顯示差異，我們將在合理範圍內協助處理，但不負擔超出依法應負或合理可控制範圍的責任。": [
+    "pages/Terms.tsx:81"
+  ],
+  "條款變更": [
+    "pages/Terms.tsx:86"
+  ],
+  "本條款可能因服務內容、網站功能、平台政策或法規調整而更新。更新後內容將公布於本頁，繼續使用本網站即表示您同意更新後的條款。": [
+    "pages/Terms.tsx:89"
+  ],
+  "如對本條款有任何疑問，請聯絡：": [
+    "pages/Terms.tsx:95"
+  ],
+  "宜蘭多人包棟民宿｜10～20人・KTV・烤肉・麻將｜慢慢蒔光 STime Villa": [
+    "pages/WholeHouse.tsx:16"
+  ],
+  "慢慢蒔光 STime Villa 位於宜蘭員山，提供10～20人多人包棟住宿，適合家庭、好友與團體旅行。了解住宿安排、KTV、麻將、烤肉、公共空間、停車與狗狗入住資訊。": [
+    "pages/WholeHouse.tsx:18"
+  ],
+  "10 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "12 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "14 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "16 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "18 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "20 人": [
+    "pages/WholeHouse.tsx:24"
+  ],
+  "慢慢蒔光宜蘭員山包棟住宿主題房空間": [
+    "pages/WholeHouse.tsx:29"
+  ],
+  "慢慢蒔光多人住宿房間空間": [
+    "pages/WholeHouse.tsx:34"
+  ],
+  "慢慢蒔光宜蘭員山主題住宿空間": [
+    "pages/WholeHouse.tsx:39"
+  ],
+  "慢慢蒔光多人包棟歡唱設備": [
+    "pages/WholeHouse.tsx:48"
+  ],
+  "吃完飯後不用急著散場，一起唱歌、聊天，把晚上的時間繼續留給彼此。": [
+    "pages/WholeHouse.tsx:50"
+  ],
+  "麻將": [
+    "pages/WholeHouse.tsx:53"
+  ],
+  "慢慢蒔光多人包棟麻將空間": [
+    "pages/WholeHouse.tsx:55"
+  ],
+  "想坐下來輕鬆玩幾圈，也有適合大家一起使用的麻將空間。": [
+    "pages/WholeHouse.tsx:56"
+  ],
+  "烤肉": [
+    "pages/WholeHouse.tsx:59"
+  ],
+  "慢慢蒔光包棟住宿戶外烤肉區": [
+    "pages/WholeHouse.tsx:61"
+  ],
+  "如有烤肉需求，請於入住前提前告知；實際使用方式依場地、設備與當日規範確認，也可事先詢問食材代訂。": [
+    "pages/WholeHouse.tsx:63"
+  ],
+  "公共空間": [
+    "pages/WholeHouse.tsx:66"
+  ],
+  "慢慢蒔光包棟住宿共享公共空間": [
+    "pages/WholeHouse.tsx:68"
+  ],
+  "不只是回房睡覺。客廳、餐廳與公共空間，才是一群人旅行真正一起待得最久的地方。": [
+    "pages/WholeHouse.tsx:70"
+  ],
+  "大型犬可入住": [
+    "pages/WholeHouse.tsx:74"
+  ],
+  "可提供基本狗狗備品": [
+    "pages/WholeHouse.tsx:74"
+  ],
+  "入住前需確認寵物規範": [
+    "pages/WholeHouse.tsx:74"
+  ],
+  "嬰兒床與澡盆可依現有數量安排，若有需要請於入住前先告知。": [
+    "pages/WholeHouse.tsx:79"
+  ],
+  "孩子": [
+    "pages/WholeHouse.tsx:82"
+  ],
+  "長輩": [
+    "pages/WholeHouse.tsx:86"
+  ],
+  "館內有一樓住宿空間，可依實際需求優先協助安排給長輩或行動較不方便的旅人。目前館內未設置完整無障礙設施，如有行動需求請於訂房前先告知。": [
+    "pages/WholeHouse.tsx:88"
+  ],
+  "慢慢蒔光適合幾人包棟？": [
+    "pages/WholeHouse.tsx:94"
+  ],
+  "目前以 10～20 人多人包棟為主要住宿方式。實際住宿安排會依入住人數與同行組成確認。": [
+    "pages/WholeHouse.tsx:96"
+  ],
+  "有 KTV 嗎？": [
+    "pages/WholeHouse.tsx:99"
+  ],
+  "有提供歡唱設備，包棟入住期間可依館內使用方式使用。": [
+    "pages/WholeHouse.tsx:100"
+  ],
+  "可以烤肉嗎？": [
+    "pages/WholeHouse.tsx:103"
+  ],
+  "如有烤肉需求，請於入住前提前告知。實際使用方式依場地、設備與當日規範確認，也可事先詢問食材代訂。": [
+    "pages/WholeHouse.tsx:105"
+  ],
+  "有麻將嗎？": [
+    "pages/WholeHouse.tsx:108"
+  ],
+  "有提供適合多人一起使用的麻將空間。": [
+    "pages/WholeHouse.tsx:109"
+  ],
+  "可以帶狗狗入住嗎？": [
+    "pages/WholeHouse.tsx:112"
+  ],
+  "可以停幾台車？": [
+    "pages/WholeHouse.tsx:116"
+  ],
+  "館內停車空間一般車輛約可停放 8 台，實際仍依車型與當日停放方式為準。": [
+    "pages/WholeHouse.tsx:117"
+  ],
+  "不佔床兒童如何計費？": [
+    "pages/WholeHouse.tsx:120"
+  ],
+  "帶小孩或長輩一起入住適合嗎？": [
+    "pages/WholeHouse.tsx:124"
+  ],
+  "可以。若有嬰幼兒或長輩同行，可於訂房前先告知實際需求，我們會依現有房間與備品狀況協助確認。": [
+    "pages/WholeHouse.tsx:126"
+  ],
+  "入住與退房時間？": [
+    "pages/WholeHouse.tsx:129"
+  ],
+  "入住時間為 15:00～18:00，退房時間為 11:00 前。若預計較晚抵達，請提前告知。": [
+    "pages/WholeHouse.tsx:131"
+  ],
+  "慢慢蒔光宜蘭員山多人包棟住宿": [
+    "pages/WholeHouse.tsx:292"
+  ],
+  "宜蘭多人包棟": [
+    "pages/WholeHouse.tsx:302"
+  ],
+  "一起住進慢慢蒔光": [
+    "pages/WholeHouse.tsx:303"
+  ],
+  "10～20 人的家庭旅行、好友聚會與多人住宿，\n從空間、設備到狗狗同行，把旅程留給真正重要的人。": [
+    "pages/WholeHouse.tsx:306"
+  ],
+  "你們幾個人？": [
+    "pages/WholeHouse.tsx:313"
+  ],
+  "每一趟包棟旅行的組成都不一樣。慢慢蒔光以 10～20 人多人包棟為主要住宿方式，不論奇數或偶數人數，都可以依實際入住人數與同行組成，確認適合的住宿安排。": [
+    "pages/WholeHouse.tsx:315"
+  ],
+  "人": [
+    "pages/WholeHouse.tsx:327"
+  ],
+  "大家怎麼住？": [
+    "pages/WholeHouse.tsx:337"
+  ],
+  "一群朋友、幾個家庭，或帶著孩子與長輩一起旅行，需要的住宿方式都不一樣。": [
+    "pages/WholeHouse.tsx:339"
+  ],
+  "慢慢蒔光會依實際入住人數與同行組成，協助確認適合的住宿空間與床位安排，讓大家住在一起，也保留各自休息的舒服距離。": [
+    "pages/WholeHouse.tsx:342"
+  ],
+  "查看主題房型": [
+    "pages/WholeHouse.tsx:348"
+  ],
+  "住在一起，晚上也不用急著散場": [
+    "pages/WholeHouse.tsx:367"
+  ],
+  "旅行最好玩的時候，常常是在行程結束以後。": [
+    "pages/WholeHouse.tsx:368"
+  ],
+  "回到慢慢蒔光，可以唱歌、聊天、打幾圈麻將，也可以一起準備一頓烤肉，不用再趕著去下一個地方。": [
+    "pages/WholeHouse.tsx:370"
+  ],
+  "慢慢蒔光狗狗友善包棟住宿": [
+    "pages/WholeHouse.tsx:397"
+  ],
+  "狗狗也可以一起來": [
+    "pages/WholeHouse.tsx:401"
+  ],
+  "請遵守館內寵物入住規範，讓人與狗狗都能舒服地享受這段旅程。": [
+    "pages/WholeHouse.tsx:404"
+  ],
+  "館內可提供寵物圍籬、食碗、水碗與睡墊，實際依現場數量為準；狗狗慣用用品建議自行攜帶。": [
+    "pages/WholeHouse.tsx:407"
+  ],
+  "一家人一起來，": [
+    "pages/WholeHouse.tsx:431"
+  ],
+  "也能慢慢住": [
+    "pages/WholeHouse.tsx:432"
+  ],
+  "多人旅行裡，常常不只有大人。": [
+    "pages/WholeHouse.tsx:437"
+  ],
+  "帶著孩子、嬰幼兒或長輩同行時，房間位置、空間動線與住宿備品，都會影響整趟旅行的舒服程度。": [
+    "pages/WholeHouse.tsx:439"
+  ],
+  "慢慢蒔光家庭多人包棟住宿空間": [
+    "pages/WholeHouse.tsx:457"
+  ],
+  "慢慢蒔光館內停車空間": [
+    "pages/WholeHouse.tsx:467"
+  ],
+  "大家一起開車來，": [
+    "pages/WholeHouse.tsx:474"
+  ],
+  "也不用分散停車": [
+    "pages/WholeHouse.tsx:475"
+  ],
+  "慢慢蒔光備有館內停車空間，一般車輛約可停放 8 台。": [
+    "pages/WholeHouse.tsx:480"
+  ],
+  "實際停車數量仍會依車型與當日停放方式略有不同，若同行車輛較多，可以在入住前先和我們確認。": [
+    "pages/WholeHouse.tsx:482"
+  ],
+  "包棟常見問題": [
+    "pages/WholeHouse.tsx:489"
+  ],
+  "先整理幾個多人同行最常確認的問題，方便出發前慢慢對齊。": [
+    "pages/WholeHouse.tsx:490"
+  ],
+  "慢慢蒔光多人包棟旅程": [
+    "pages/WholeHouse.tsx:518"
+  ],
+  "人都約好了，": [
+    "pages/WholeHouse.tsx:526"
+  ],
+  "剩下的交給慢慢蒔光。": [
+    "pages/WholeHouse.tsx:527"
+  ],
+  "想確認日期、入住人數或住宿安排，\n歡迎透過官方 LINE 與我們聯繫。": [
+    "pages/WholeHouse.tsx:530"
+  ],
+  "詢問包棟住宿": [
+    "pages/WholeHouse.tsx:539"
+  ]
+}

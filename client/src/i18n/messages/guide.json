@@ -1,0 +1,727 @@
+{
+  "慢慢蒔光 STime Villa ｜ 入住須知": [
+    "STime Villa | House Rules",
+    "慢慢蒔光（STime Villa）｜ご宿泊のご案内",
+    "STime Villa | 숙박 안내"
+  ],
+  "為了讓每一位來到慢慢蒔光的旅人都能享有安全、安心與舒適的藝術慢活體驗，請您於入住前詳細閱讀以下規範。您的理解與配合，是我們一同守護這份美好蒔光的關鍵。": [
+    "Please take a moment to read these rules carefully before you arrive. Thank you for helping us make STime Villa a safe, comfortable place for everyone to slow down and enjoy the art.",
+    "STime Villaを訪れる皆さまに、安心して快適に、アートに囲まれた穏やかなひとときをお楽しみいただけるよう、ご宿泊前に以下のご案内をよくお読みください。皆さまの安全と、このかけがえのない時間をともに守るため、ご理解とご協力をお願いいたします。",
+    "STime Villa를 찾는 모든 분이 안전하고 편안한 공간에서 마음 놓고 예술과 함께하는 여유를 누리실 수 있도록, 숙박 전 아래 안내를 꼼꼼히 읽어 주세요. 이 소중한 시간을 함께 지켜 나가는 데 여러분의 이해와 협조가 큰 힘이 됩니다."
+  ],
+  "🕒 入住與退房時間": [
+    "🕒 Check-in and Check-out",
+    "🕒 チェックイン・チェックアウト時間",
+    "🕒 체크인 및 체크아웃 시간"
+  ],
+  "• 入住時間： 下午 15:00 ～ 18:00。": [
+    "• Check-in: 15:00 to 18:00.",
+    "• チェックイン：15:00～18:00。",
+    "• 체크인: 15:00~18:00"
+  ],
+  "• 若無法於 18:00 前抵達，請務必提前告知，以便管家調整接待時間。": [
+    "• If you can’t arrive before 18:00, please let us know in advance so your host can arrange another time to welcome you.",
+    "• 18:00までにご到着いただけない場合は、スタッフがお出迎えの時間を調整いたしますので、必ず事前にご連絡ください。",
+    "• 18:00 전에 도착하기 어려우시면 담당자가 체크인 시간을 조율할 수 있도록 반드시 미리 알려 주세요."
+  ],
+  "• 若有外燴、代烤、廠商進場等特殊活動布置，僅限 15:00 後開始。": [
+    "• Setup for special events may begin only after 15:00. Caterers, on-site barbecue chefs and other vendors may enter only after that time.",
+    "• ケータリングや出張バーベキューサービスの準備、業者の入場など、特別なイベントの設営は15:00以降に限ります。",
+    "• 케이터링, 바비큐 조리 대행, 외부 업체 입장 등 특별 행사 준비는 15:00 이후에만 가능합니다."
+  ],
+  "• 退房時間： 中午 11:00 前。": [
+    "• Check-out: Before 11:00.",
+    "• チェックアウト：11:00までにお願いいたします。",
+    "• 체크아웃: 11:00 전에 퇴실해 주세요."
+  ],
+  "• 退房時間恕無法延後。若逾時，每小時將酌收 NT$1,000 逾時費，以此類推。": [
+    "• Late check-out is not available. If you check out late, a fee of NT$1,000 applies for each hour past check-out time.",
+    "• チェックアウト時間の延長は承っておりません。時間を過ぎた場合は、1時間ごとにNT$1,000の超過料金を申し受けます。",
+    "• 체크아웃 시간은 연장할 수 없습니다. 퇴실 시간이 지나면 1시간당 NT$1,000의 추가 요금이 부과됩니다."
+  ],
+  "💳 押金規範與設施維護": [
+    "💳 Security Deposit and Care of the Villa",
+    "💳 保証金と館内設備の取り扱い",
+    "💳 보증금 및 시설 관리"
+  ],
+  "• 一般住宿押金： 入住時另收 NT$6,000，退房時經管家檢查無誤後全額退還。": [
+    "• Security deposit: We collect NT$6,000 separately at check-in and refund it in full after a satisfactory check-out inspection by our staff.",
+    "• 宿泊保証金：チェックイン時に宿泊料金とは別にNT$6,000をお預かりします。チェックアウト時にスタッフが点検し、問題がなければ全額お返しします。",
+    "• 숙박 보증금: 체크인 시 숙박 요금과 별도로 NT$6,000을 받습니다. 체크아웃 시 직원이 점검한 후 이상이 없으면 전액 돌려드립니다."
+  ],
+  "• 愛惜公物： 請共同愛護民宿內的所有設備與物品（擺設、家電、書籍、餐具、寢具等），僅限住宿期間館內使用，請勿攜出。": [
+    "• Care of the villa: Please take good care of all furnishings and amenities, including decorative items, appliances, books, tableware and bedding. They are for use on the premises during your stay only. Please do not take them off the property.",
+    "• 備品の取り扱い：館内の設備や備品（装飾品、家電、書籍、食器、寝具など）は大切にお使いください。ご滞在中の館内でのご利用に限りますので、外へのお持ち出しはご遠慮ください。",
+    "• 시설 및 비품 관리: 장식품, 가전제품, 도서, 식기, 침구 등 숙소 내 모든 시설과 비품을 소중히 사용해 주세요. 숙박 기간 중 숙소 안에서만 이용하시고 외부로 가져가지 말아 주세요."
+  ],
+  "• 損壞賠償： 任何設施或物品如有損壞、污損或外觀損傷，須依市價賠償，並包含修繕期間的營業損失。": [
+    "• Damage: Any damage to facilities or items, including stains and cosmetic damage, must be paid for at current market rates. You must also cover any loss of business during repairs.",
+    "• 損害賠償：設備や備品の破損、汚損、外観上の傷などについては、市場価格に基づいて賠償していただきます。修繕期間中の営業損失もご負担いただきます。",
+    "• 손해 배상: 시설이나 비품이 파손되거나 오염된 경우, 또는 외관에 손상이 생긴 경우에는 시가에 따라 배상하셔야 하며 수리 기간 중 발생한 영업 손실도 부담하셔야 합니다."
+  ],
+  "• 環境清潔： 廚房、烤肉區或布置區等公共設施，使用後請恢復整潔。": [
+    "• Cleaning up: Please leave shared spaces such as the kitchen, barbecue area and event setup areas clean and tidy after use.",
+    "• 清掃のお願い：キッチン、バーベキューエリア、飾り付けをした場所など、共用スペースはご利用後に清掃し、元の状態にお戻しください。",
+    "• 청결 유지: 주방, 바비큐 공간, 행사 장식 공간 등 공용 시설은 사용 후 깨끗이 정리해 주세요."
+  ],
+  "• 烤肉將酌收清潔費 NT$1,000。": [
+    "• A cleaning fee of NT$1,000 applies if you have a barbecue.",
+    "• バーベキューをご利用の場合は、清掃料としてNT$1,000を申し受けます。",
+    "• 바비큐 이용 시 청소비 NT$1,000이 부과됩니다."
+  ],
+  "• 若廚房及公共設施使用後未清理，將酌收 NT$2,000 清潔費（由押金中扣除）。": [
+    "• If the kitchen and shared facilities are left uncleaned after use, we will deduct a cleaning fee of NT$2,000 from your security deposit.",
+    "• キッチンや共用設備をご利用後に清掃していただけなかった場合は、保証金から清掃料としてNT$2,000を差し引きます。",
+    "• 주방 및 공용 시설을 사용한 후 청소하지 않으시면 보증금에서 청소비 NT$2,000을 차감합니다."
+  ],
+  "👥 加人 / 加床與訪客規範": [
+    "👥 Extra Guests, Extra Beds and Visitors",
+    "👥 ご宿泊人数・寝具の追加とご訪問者について",
+    "👥 인원 추가, 침대 추가 및 방문객 안내"
+  ],
+  "• 訪客規範： 若有訪客進入，每人將酌收清潔費 NT$500。": [
+    "• Visitors: A cleaning fee of NT$500 applies to each visitor who enters the property.",
+    "• ご訪問者：ご宿泊者以外の方が入館される場合は、お一人につき清掃料NT$500を申し受けます。",
+    "• 방문객: 숙소에 입장하는 방문객에게는 1인당 청소비 NT$500이 부과됩니다."
+  ],
+  "• 請於入住前透過官方 LINE 確認訪客人數與費用。": [
+    "• Before check-in, please confirm the number of visitors and the fees with us via our official LINE account.",
+    "• チェックイン前に、当館のLINE公式アカウントでご訪問者の人数と料金をご確認ください。",
+    "• 체크인 전에 공식 LINE 계정으로 방문객 수와 요금을 확인해 주세요."
+  ],
+  "• 訪客請於 22:00 前離場，並須同樣配合民宿規範。": [
+    "• Visitors must leave before 22:00 and follow the same house rules as overnight guests.",
+    "• ご訪問者も同様に当館のご利用規則をお守りのうえ、22:00までにお帰りください。",
+    "• 방문객은 22:00 전에 숙소를 나가셔야 하며, 투숙객과 동일하게 숙소 이용 수칙을 지켜 주셔야 합니다."
+  ],
+  "• 違約處理： 若入住後發現超過登記人數或有未登記之訪客，民宿有權立即終止住宿，並沒收當日房費作為違約金。": [
+    "• Breach of house rules: If we discover after check-in that your group exceeds the registered guest count or that you have unregistered visitors, we reserve the right to end your stay immediately and retain that day’s accommodation fee as a penalty.",
+    "• 規則違反の場合：チェックイン後に、登録人数を超えるご宿泊や未登録の方の訪問が判明した場合、当館は直ちにご宿泊を打ち切り、当日分の宿泊料金を違約金に充当することがあります。",
+    "• 규정 위반 시 조치: 체크인 후 실제 투숙 인원이 등록 인원을 초과하거나 미등록 방문객이 출입한 사실이 확인되면 숙소 측은 숙박을 즉시 종료하고 당일 숙박 요금을 위약금으로 징수할 수 있습니다."
+  ],
+  "🛌 續住服務與優惠": [
+    "🛌 Services and Savings for Longer Stays",
+    "🛌 連泊時のサービスと割引",
+    "🛌 연박 서비스 및 할인 혜택"
+  ],
+  "• 隱私維護： 為保障入住旅客的隱私與安寧，續住期間我們不進行隔日房務清潔，亦不另行補充毛巾、浴巾、備品與食材，敬請見諒。若有額外緊急需求，請主動告知管家協助。": [
+    "• Privacy: For your peace and privacy, we do not provide daily housekeeping during a multi-night stay. We do not replenish hand towels, bath towels, amenities or food supplies. If you urgently need anything, please let your host know.",
+    "• プライバシーへの配慮：お客様のプライバシーを守り、静かにお過ごしいただくため、連泊中は翌日の客室清掃を行っておりません。タオル、バスタオル、アメニティ、食材の補充もございませんので、あらかじめご了承ください。緊急のご用件がございましたら、スタッフにお知らせください。",
+    "• 사생활 보호: 편안하고 조용한 휴식과 사생활 보호를 위해 연박 시 다음 날 객실 청소를 해 드리지 않으며, 수건, 목욕 수건, 어메니티 및 식재료도 추가로 제공하지 않습니다. 너른 양해 부탁드립니다. 급히 더 필요하신 것이 있으면 담당자에게 말씀해 주세요."
+  ],
+  "🚫 館內安全與法規管制": [
+    "🚫 Safety and Legal Restrictions at the Villa",
+    "🚫 館内の安全と法令による禁止事項",
+    "🚫 숙소 내 안전 수칙 및 법적 제한 사항"
+  ],
+  "• 全面禁菸： 室內空間全面禁菸（含電子菸），違者將收取清潔費 NT$10,000。": [
+    "• No smoking: Smoking, including the use of e-cigarettes, is prohibited in all indoor spaces. A cleaning fee of NT$10,000 applies to violations.",
+    "• 館内全面禁煙：電子タバコを含め、屋内はすべて禁煙です。違反された場合は清掃料としてNT$10,000を申し受けます。",
+    "• 실내 전면 금연: 전자담배를 포함해 모든 실내 공간에서 흡연이 금지됩니다. 위반 시 청소비 NT$10,000이 부과됩니다."
+  ],
+  "• 嚴禁違法： 嚴禁吸毒、攜帶危險物品（如槍械）、賭博、酗酒鬧事、轟趴等違法行為，若違反將立即報警處理。": [
+    "• Prohibited activities: Illegal drug use, bringing dangerous items such as firearms onto the property, gambling, drunken disturbances, house parties and other unlawful activities are strictly prohibited. We will report any violation to the police immediately.",
+    "• 違法行為の禁止：違法薬物の使用、銃器などの危険物の持ち込み、賭博、飲酒による迷惑行為、騒がしいパーティーなどは固くお断りします。違反があった場合は直ちに警察に通報します。",
+    "• 불법 행위 금지: 마약류 투약, 총기 등 위험물 반입, 도박, 음주 소란, 소란스러운 파티 등 불법 행위는 엄격히 금지합니다. 위반 시 즉시 경찰에 신고합니다."
+  ],
+  "• 戶外禁火： 戶外嚴禁施放天燈、煙火及使用自備之瓦斯器具，以免發生危險。": [
+    "• Outdoor fire safety: For everyone’s safety, releasing sky lanterns, setting off fireworks and using your own gas appliances outdoors are strictly prohibited.",
+    "• 屋外での火気の使用禁止：事故防止のため、屋外でのスカイランタンの打ち上げ、花火、お持ち込みのガス器具の使用は固くお断りします。",
+    "• 야외 화기 사용 금지: 사고 예방을 위해 야외에서 풍등을 날리거나 폭죽을 터뜨리는 행위, 개인 가스 기기 사용은 엄격히 금지합니다."
+  ],
+  "🛡️ 安全與環境貼心提醒": [
+    "🛡️ Safety Tips and Local Surroundings",
+    "🛡️ 安全にお過ごしいただくために・周辺環境のご案内",
+    "🛡️ 안전 및 주변 환경 안내"
+  ],
+  "• 用電與兒童安全： 請勿使用非民宿提供之電器或瓦斯器具。使用廚房與電器時，請務必留意自身安全，並照顧好隨行的幼童與長者。": [
+    "• Appliance and child safety: Please use only electrical and gas appliances provided by the villa. Take care when using the kitchen and electrical appliances, and look after any young children and older adults in your group.",
+    "• 電気器具の使用とお子様の安全：当館備え付け以外の電気器具やガス器具は使用しないでください。キッチンや電気器具をお使いの際は、ご自身の安全に十分ご注意のうえ、ご同伴の小さなお子様やご高齢の方にも目を配ってください。",
+    "• 전기 기기 사용 및 어린이 안전: 숙소에서 제공하는 전기 및 가스 기기만 사용해 주세요. 주방과 전기 기기를 이용하실 때는 본인의 안전에 유의하시고, 함께 오신 어린아이와 어르신도 잘 살펴 주세요."
+  ],
+  "• 防竊須知： 外出時請隨手鎖好門窗，並妥善保管個人貴重物品；如有遺失，民宿恕不負責。": [
+    "• Preventing theft: Please lock all doors and windows when you go out and keep your valuables secure. The villa cannot accept responsibility for lost belongings.",
+    "• 盗難防止：外出時にはドアや窓を施錠し、貴重品はお客様ご自身で大切に保管してください。紛失については当館では責任を負いかねます。",
+    "• 도난 예방: 외출 시 문과 창문을 잠그고 귀중품은 안전하게 보관해 주세요. 분실 시 숙소에서는 책임을 지지 않습니다."
+  ],
+  "• 自然生態： 民宿鄰近農田，戶外自然蚊蟲較多，建議攜帶防蚊用品。": [
+    "• Local surroundings: The villa is close to farmland, so mosquitoes and other insects are common outdoors. We recommend bringing insect repellent.",
+    "• 周辺環境：当館は田畑に近く、屋外には蚊などの虫が多く見られます。虫よけのご持参をおすすめします。",
+    "• 주변 환경: 숙소가 농경지와 가까워 야외에 모기와 벌레가 많습니다. 모기 기피제를 준비해 오시는 것이 좋습니다."
+  ],
+  "• 隱翅蟲防護： 夏秋季為隱翅蟲好發季節，若遇見請用口輕輕吹走，切勿在皮膚上拍打或壓碎，以避免皮膚過敏或嚴重灼傷。": [
+    "• Rove beetles: These beetles are most common in summer and autumn. If one lands on you, gently blow it off. Never swat or crush it against your skin, as this can cause an allergic skin reaction or severe burns.",
+    "• ハネカクシにご注意ください：夏から秋にかけて多く見られます。肌にとまったら、そっと息を吹きかけて飛ばしてください。皮膚のアレルギー反応や重いやけどを防ぐため、肌の上で絶対にたたいたり押しつぶしたりしないでください。",
+    "• 화상벌레 주의: 화상벌레는 여름과 가을에 자주 나타납니다. 피부에 내려앉으면 입으로 살살 불어 날려 보내세요. 피부 알레르기 반응이나 심한 화상을 일으킬 수 있으므로 절대 피부 위에서 때리거나 눌러 터뜨리지 마세요."
+  ],
+  "• 監視器設置： 為維護公共安全，以下區域設有監視攝影機（僅供安全管理及必要時調閱使用）：民宿大門庭院及停車場、一樓公共區域角落、烤肉區及露台。": [
+    "• Security cameras: For everyone’s safety, cameras are installed in the entrance courtyard and parking area, in corners of the ground-floor common areas, and in the barbecue area and on the terrace. Footage is used only for safety purposes and reviewed only when necessary.",
+    "• 防犯カメラ：皆さまの安全のため、当館の正面玄関前の庭と駐車場、1階共用スペースの隅、バーベキューエリアおよびテラスに防犯カメラを設置しています。映像は安全管理の目的にのみ使用し、必要な場合に限り確認します。",
+    "• CCTV 설치: 모두의 안전을 위해 숙소 정문 앞 마당과 주차장, 1층 공용 공간 모서리, 바비큐 공간 및 테라스에 CCTV가 설치되어 있습니다. 영상은 안전 관리 목적으로만 사용하며 필요한 경우에만 열람합니다."
+  ],
+  "📜 取消與退訂政策": [
+    "📜 Cancellation and Refund Policy",
+    "📜 キャンセル・返金規定",
+    "📜 예약 취소 및 환불 규정"
+  ],
+  "慢慢蒔光秉持「一次只接待一組客人」的包棟原則，讓您能安心享受專屬的藝術空間。當您的訂房確認後，我們將婉拒其他客人的申請，並於當日全心準備好空間迎接您。": [
+    "At STime Villa, we welcome just one group at a time, so you can enjoy the villa and its art in privacy. Once your booking is confirmed, we turn down other requests for the same dates. On the day you arrive, we devote our time to getting the villa ready for you.",
+    "STime Villaでは、アートに囲まれた空間を心ゆくまでお楽しみいただけるよう、一度に一組のお客様だけをお迎えする一棟貸しとしています。ご予約確定後は、同じ日程のほかのお客様からのお申し込みをお断りし、当日はお客様をお迎えするために心を込めて準備を整えます。",
+    "STime Villa는 예술이 깃든 공간을 오롯이 누리실 수 있도록 한 번에 한 팀만 모시는 독채 이용 원칙을 지킵니다. 예약이 확정되면 같은 일정의 다른 예약 요청은 받지 않으며, 입실 당일에는 오직 고객님을 맞이하기 위해 정성껏 공간을 준비합니다."
+  ],
+  "💡 颱風與地震等天災特別條款：": [
+    "💡 Special terms for typhoons, earthquakes and other natural disasters:",
+    "💡 台風・地震などの自然災害に関する特別規定：",
+    "💡 태풍, 지진 등 자연재해에 관한 특별 규정:"
+  ],
+  "💡 一般取消退還訂金標準（依據交通部觀光局規定）：": [
+    "💡 Standard booking deposit refunds for cancellations (under the regulations of Taiwan’s Tourism Bureau, Ministry of Transportation and Communications):",
+    "💡 通常のキャンセルに伴う予約金の返金基準（台湾交通部観光局の規定による）：",
+    "💡 일반 예약 취소 시 예약금 환불 기준(대만 교통부 관광국 규정에 따름):"
+  ],
+  "• 距入住日 14 天（含）以上取消，全額退還已付的訂房訂金；訂金為住宿總額的 30%。": [
+    "• If you cancel at least 14 days before check-in, we’ll refund your paid booking deposit in full. The deposit is 30% of the total accommodation charge.",
+    "• チェックイン日の14日前まで（14日前当日を含む）にキャンセルされた場合、お支払い済みの予約金を全額返金いたします。予約金は宿泊料金総額の30％です。",
+    "• 체크인일 14일 전까지(14일 전 당일 포함) 취소하시면 이미 납부하신 예약금 전액을 환불해 드립니다. 예약금은 총 숙박 요금의 30%입니다."
+  ],
+  "• 入住日前 10 日至 13 日取消：退回 70% 訂金。": [
+    "• Cancel 10 to 13 days before check-in: 70% of the booking deposit is refunded.",
+    "• チェックイン日の10～13日前のキャンセル：予約金の70％を返金いたします。",
+    "• 체크인 10~13일 전 취소 시 예약금의 70%를 환불해 드립니다."
+  ],
+  "• 入住日前 7 日至 9 日取消：退回 50% 訂金。": [
+    "• Cancel 7 to 9 days before check-in: 50% of the booking deposit is refunded.",
+    "• チェックイン日の7～9日前のキャンセル：予約金の50％を返金いたします。",
+    "• 체크인 7~9일 전 취소 시 예약금의 50%를 환불해 드립니다."
+  ],
+  "• 入住日前 4 日至 6 日取消：退回 40% 訂金。": [
+    "• Cancel 4 to 6 days before check-in: 40% of the booking deposit is refunded.",
+    "• チェックイン日の4～6日前のキャンセル：予約金の40％を返金いたします。",
+    "• 체크인 4~6일 전 취소 시 예약금의 40%를 환불해 드립니다."
+  ],
+  "• 入住日前 2 日至 3 日取消：退回 30% 訂金。": [
+    "• Cancel 2 to 3 days before check-in: 30% of the booking deposit is refunded.",
+    "• チェックイン日の2～3日前のキャンセル：予約金の30％を返金いたします。",
+    "• 체크인 2~3일 전 취소 시 예약금의 30%를 환불해 드립니다."
+  ],
+  "• 入住日前 1 日取消：退回 20% 訂金。": [
+    "• Cancel 1 day before check-in: 20% of the booking deposit is refunded.",
+    "• チェックイン日の1日前のキャンセル：予約金の20％を返金いたします。",
+    "• 체크인 1일 전 취소 시 예약금의 20%를 환불해 드립니다."
+  ],
+  "• 入住日當天取消或未辦理入住（No-Show）：視同取消訂房，不退回訂金。": [
+    "• If you cancel on the day of check-in or do not check in (no-show), the booking is treated as cancelled and the booking deposit is not refunded.",
+    "• チェックイン当日のキャンセル、またはチェックインされなかった場合（ノーショー）は、予約の取り消しとみなし、予約金は返金いたしません。",
+    "• 체크인 당일 취소하거나 체크인하지 않으신 경우(노쇼)에는 예약 취소로 간주하며 예약금은 환불되지 않습니다."
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙": [
+    "STime Villa | MUMBAO Universe",
+    "STime Villa｜MUMBAOユニバース",
+    "STime Villa | MUMBAO 유니버스"
+  ],
+  "1. 前言": [
+    "1. Introduction",
+    "1. はじめに",
+    "1. 소개"
+  ],
+  "最後更新日期：": [
+    "Last updated: ",
+    "最終更新日：",
+    "최종 수정일: "
+  ],
+  "官網建置與營運說明": [
+    "Website Development and Operations",
+    "公式サイトの制作・運営について",
+    "공식 웹사이트 구축 및 운영 안내"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙官網目前仍在建置中，預計於 2026 年 11 月試營運。最新服務內容與營運資訊以官網公告為準。": [
+    "The official website for STime Villa and MUMBAO Universe is still under development. A trial launch is planned for November 2026. Please refer to the announcements on our official website for the latest information on our services and operations.",
+    "STime Villa｜MUMBAOユニバースの公式サイトは現在制作中で、2026年11月に試験運用を開始する予定です。サービス内容や運営に関する最新情報は、公式サイトのお知らせをご確認ください。",
+    "STime Villa | MUMBAO 유니버스 공식 웹사이트는 현재 구축 중이며 2026년 11월에 시범 운영을 시작할 예정입니다. 최신 서비스 및 운영 정보는 공식 웹사이트 공지를 기준으로 합니다."
+  ],
+  "宜蘭縣員山鄉深洲二路158號": [
+    "No. 158, Shenzhou 2nd Rd., Yuanshan Township, Yilan County, Taiwan",
+    "台湾 宜蘭県員山郷深洲二路158号",
+    "대만 이란현 위안산향 선저우 2로 158번지"
+  ],
+  "聯絡我們": [
+    "Contact us",
+    "お問い合わせ",
+    "문의하기"
+  ],
+  "慢慢蒔光 STime Villa": [
+    "STime Villa",
+    "慢慢蒔光（STime Villa）",
+    "STime Villa"
+  ],
+  "官方社群": [
+    "Official social media accounts",
+    "公式SNS",
+    "공식 SNS"
+  ],
+  "官方 LINE ID": [
+    "Official LINE ID",
+    "LINE公式アカウントID",
+    "공식 LINE ID"
+  ],
+  "聯絡電話": [
+    "Phone number",
+    "連絡先電話番号",
+    "전화번호"
+  ],
+  "聯絡 Email": [
+    "Email",
+    "メールアドレス",
+    "이메일"
+  ],
+  "民宿地址": [
+    "Villa address",
+    "宿泊施設の住所",
+    "숙소 주소"
+  ],
+  "Google 地圖導航": [
+    "Get directions on Google Maps",
+    "Google マップで経路を検索",
+    "Google 지도에서 길찾기"
+  ],
+  "使用者資料刪除說明": [
+    "How to Request Deletion of Your Data",
+    "利用者データの削除について",
+    "이용자 데이터 삭제 안내"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙使用者資料刪除申請方式，適用於 Meta、Facebook、Instagram、LINE、AI 客服、訂房與購物服務。": [
+    "How to request deletion of your data from STime Villa and MUMBAO Universe, including data related to Meta, Facebook, Instagram, LINE, AI customer support, bookings and shopping.",
+    "STime Villa｜MUMBAOユニバースの利用者データの削除申請方法をご案内します。Meta、Facebook、Instagram、LINE、AIカスタマーサポート、宿泊予約、ショッピングが対象です。",
+    "STime Villa | MUMBAO 유니버스의 이용자 데이터 삭제 신청 방법을 안내합니다. Meta, Facebook, Instagram, LINE, AI 고객 상담, 숙박 예약 및 쇼핑 서비스에 적용됩니다."
+  ],
+  "2026 年 6 月 10 日": [
+    "June 10, 2026",
+    "2026年6月10日",
+    "2026년 6월 10일"
+  ],
+  "若您曾透過慢慢蒔光 villa｜慢寶宇宙網站、Meta、Facebook、Instagram 授權、LINE 登入、AI 客服、訂房表單或購物服務提供個人資料，可依本頁方式申請刪除資料。": [
+    "If you have provided personal data through the STime Villa and MUMBAO Universe website, an authorization on Meta, Facebook or Instagram, LINE Login, AI customer support, a booking form or our shopping services, you can request its deletion by following the steps on this page.",
+    "STime Villa｜MUMBAOユニバースのウェブサイト、Meta・Facebook・Instagramでのアクセス許可、LINEログイン、AIカスタマーサポート、宿泊予約フォーム、ショッピングサービスを通じて個人情報をご提供いただいた方は、このページに記載の方法でデータの削除を申請できます。",
+    "STime Villa | MUMBAO 유니버스 웹사이트, Meta·Facebook·Instagram 권한 승인, LINE 로그인, AI 고객 상담, 숙박 예약 양식 또는 쇼핑 서비스를 통해 개인정보를 제공하신 경우 이 페이지에 안내된 방법으로 데이터 삭제를 신청하실 수 있습니다."
+  ],
+  "如何申請刪除資料": [
+    "Submitting a Deletion Request",
+    "削除申請の方法",
+    "데이터 삭제 신청 방법"
+  ],
+  "請寄信至": [
+    "Please email ",
+    "削除をご希望の方は、",
+    "다음 이메일 주소("
+  ],
+  "，信件主旨建議填寫「資料刪除申請」。": [
+    ". We suggest using “Data Deletion Request” as the subject line.",
+    "宛てにメールをお送りください。件名は「データ削除申請」をおすすめします。",
+    ")로 신청해 주세요. 메일 제목은 ‘데이터 삭제 신청’으로 작성하시는 것이 좋습니다."
+  ],
+  "信件內容請提供：": [
+    "Please include the following in your email:",
+    "メール本文に以下の情報をご記載ください。",
+    "이메일 본문에 다음 내용을 적어 주세요."
+  ],
+  "您的姓名或稱呼。": [
+    "Your name or how you would like us to address you.",
+    "お名前またはご希望の呼び名。",
+    "성함 또는 원하시는 호칭."
+  ],
+  "可供聯絡的 Email。": [
+    "An email address where we can reach you.",
+    "ご連絡の取れるメールアドレス。",
+    "연락받으실 이메일 주소."
+  ],
+  "使用過的服務，例如 Facebook 授權、LINE 登入、AI 客服、訂房詢問或購物訂單。": [
+    "The services you used, such as Facebook authorization, LINE Login, AI customer support, a booking inquiry or an online order.",
+    "ご利用のサービス（Facebookでのアクセス許可、LINEログイン、AIカスタマーサポート、宿泊予約のお問い合わせ、商品のご注文など）。",
+    "이용하신 서비스(예: Facebook 권한 승인, LINE 로그인, AI 고객 상담, 숙박 예약 문의 또는 상품 주문)."
+  ],
+  "希望刪除的資料範圍。": [
+    "Which data you would like us to delete.",
+    "削除をご希望のデータの範囲。",
+    "삭제를 원하시는 데이터의 범위."
+  ],
+  "可協助識別資料的資訊，例如訂單編號、對話時間或社群帳號名稱。": [
+    "Details that can help us locate your data, such as an order number, the date and time of a conversation or a social media account name.",
+    "注文番号、やり取りの日時、SNSのアカウント名など、データの特定に役立つ情報。",
+    "주문 번호, 대화 일시, SNS 계정 이름 등 해당 데이터를 찾는 데 도움이 되는 정보."
+  ],
+  "請勿在信件中提供 Facebook、LINE 或任何第三方平台密碼。": [
+    "Please do not include your password for Facebook, LINE or any other third-party platform in your email.",
+    "メールにはFacebook、LINE、その他の外部プラットフォームのパスワードを絶対に記載しないでください。",
+    "이메일에 Facebook, LINE 또는 그 밖의 외부 플랫폼 비밀번호를 기재하지 마세요."
+  ],
+  "處理方式": [
+    "How We Handle Requests",
+    "申請後の手続き",
+    "신청 처리 절차"
+  ],
+  "收到申請後，我們會在合理時間內聯絡您，以確認申請人身分及資料範圍，並協助刪除或匿名化可刪除的個人資料。為避免他人冒名申請，我們可能要求提供合理且必要的識別資訊。": [
+    "After we receive your request, we will contact you within a reasonable time to verify your identity and confirm which data your request covers. We will then help delete or anonymize the personal data eligible for deletion. To prevent anyone from posing as you, we may ask for information reasonably necessary to verify your identity.",
+    "申請を受け付けた後、合理的な期間内にご連絡し、ご本人であることと対象データの範囲を確認したうえで、削除可能な個人情報の削除または匿名化をお手伝いします。なりすましによる申請を防ぐため、本人確認に必要な情報を合理的な範囲でお願いする場合があります。",
+    "신청을 접수하면 합리적인 기간 내에 연락드려 본인 여부와 대상 데이터의 범위를 확인한 후, 삭제 가능한 개인정보를 삭제하거나 익명으로 처리할 수 있도록 도와드립니다. 타인의 명의 도용을 방지하기 위해 본인 확인에 필요한 정보를 합리적인 범위에서 요청할 수 있습니다."
+  ],
+  "可能無法立即刪除的資料": [
+    "Data We May Not Be Able to Delete Immediately",
+    "すぐに削除できない場合があるデータ",
+    "즉시 삭제가 어려울 수 있는 데이터"
+  ],
+  "基於法律、稅務、交易紀錄、帳務、資訊安全、防詐、備份週期或爭議處理需要，部分資料可能無法立即刪除，或需依法及基於合理目的保留必要期間。保留期間屆滿後，我們將依適用規範處理。": [
+    "Legal or tax obligations, transaction records, accounting, information security, fraud prevention, backup cycles or dispute resolution may prevent us from deleting some data immediately. We may need to retain it for as long as necessary under the law and for reasonable purposes. Once the retention period ends, we will handle the data in accordance with the applicable rules.",
+    "法令、税務、取引記録、会計処理、情報セキュリティ、不正防止、バックアップの周期、紛争解決などの事情により、一部のデータはすぐに削除できない場合や、法令に従い、合理的な目的のために必要な期間保存する場合があります。保存期間が満了した後は、適用される規定に従って処理します。",
+    "법률, 세무, 거래 기록, 회계, 정보 보안, 사기 방지, 백업 주기 또는 분쟁 해결과 관련한 사유로 일부 데이터는 즉시 삭제하기 어렵거나 법령에 따라 합리적인 목적에 필요한 기간 동안 보관해야 할 수 있습니다. 보관 기간이 끝나면 관련 규정에 따라 처리합니다."
+  ],
+  "第三方平台資料": [
+    "Data on Third-Party Platforms",
+    "外部プラットフォーム上のデータ",
+    "외부 플랫폼에 저장된 데이터"
+  ],
+  "若資料儲存在 Meta、Facebook、Instagram、LINE、Google 或其他第三方平台，您亦可至該平台的帳號設定中移除應用程式授權，或依該平台的隱私政策與資料刪除程序提出申請。": [
+    "If your data is stored on Meta, Facebook, Instagram, LINE, Google or another third-party platform, you can also revoke the app’s access in your account settings on that platform or submit a deletion request under its privacy policy and data deletion procedures.",
+    "データがMeta、Facebook、Instagram、LINE、Googleなどの外部プラットフォームに保存されている場合は、各プラットフォームのアカウント設定でアプリのアクセス許可を取り消すことも、各社のプライバシーポリシーとデータ削除手順に従って削除を申請することもできます。",
+    "데이터가 Meta, Facebook, Instagram, LINE, Google 등 외부 플랫폼에 저장되어 있다면 해당 플랫폼의 계정 설정에서 앱 접근 권한을 해제하거나, 해당 플랫폼의 개인정보 처리방침 및 데이터 삭제 절차에 따라 삭제를 신청하실 수도 있습니다."
+  ],
+  "聯絡方式": [
+    "Contact Information",
+    "お問い合わせ先",
+    "문의처"
+  ],
+  "資料刪除申請與相關問題請聯絡：": [
+    "For data deletion requests and related questions, please contact us at ",
+    "データの削除申請や関連するお問い合わせはこちらまで：",
+    "데이터 삭제 신청 및 관련 문의: "
+  ],
+  "隱私權政策": [
+    "Privacy Policy",
+    "プライバシーポリシー",
+    "개인정보 처리방침"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙隱私權政策，說明官網、AI 客服、訂房、購物與 Meta、LINE 等功能如何蒐集、使用及保護個人資料。": [
+    "The STime Villa and MUMBAO Universe Privacy Policy explains how we collect, use and protect personal data on our official website and through AI customer support, bookings, shopping, Meta, LINE and other features.",
+    "STime Villa｜MUMBAOユニバースのプライバシーポリシーでは、公式サイト、AIカスタマーサポート、宿泊予約、ショッピング、MetaやLINEとの連携機能などにおける個人情報の収集、利用、保護についてご説明します。",
+    "STime Villa | MUMBAO 유니버스 개인정보 처리방침은 공식 웹사이트, AI 고객 상담, 숙박 예약, 쇼핑, Meta 및 LINE 연동 기능 등에서 개인정보를 수집하고 이용하며 보호하는 방법을 안내합니다."
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙重視每一位使用者的隱私與個人資料安全。本政策說明您使用本網站、AI 客服、訂房或聯絡表單、購物車、訂單、社群登入及 Meta 相關功能時，我們可能蒐集、使用、保存及保護資料的方式。": [
+    "At STime Villa and MUMBAO Universe, we value your privacy and the security of your personal data. This policy explains how we may collect, use, store and protect data when you use this website, AI customer support, booking or contact forms, the shopping cart, order features, social sign-in or features related to Meta.",
+    "STime Villa｜MUMBAOユニバースでは、ご利用の皆さまのプライバシーと個人情報の安全を大切にしています。本ポリシーでは、当サイト、AIカスタマーサポート、宿泊予約・お問い合わせフォーム、ショッピングカート、注文機能、SNSログイン、Meta関連機能のご利用に伴い、当方が収集する場合のあるデータと、その利用、保存、保護の方法についてご説明します。",
+    "STime Villa | MUMBAO 유니버스는 모든 이용자의 사생활과 개인정보 보호를 중요하게 생각합니다. 본 방침에서는 웹사이트, AI 고객 상담, 숙박 예약 또는 문의 양식, 장바구니, 주문, 소셜 로그인 및 Meta 관련 기능을 이용하실 때 저희가 데이터를 수집, 이용, 보관 및 보호할 수 있는 방식에 대해 안내합니다."
+  ],
+  "可能蒐集的資料": [
+    "Data We May Collect",
+    "収集する場合がある情報",
+    "수집할 수 있는 정보"
+  ],
+  "依您使用的服務不同，我們可能蒐集下列資料：": [
+    "Depending on the services you use, we may collect the following data:",
+    "ご利用のサービスに応じて、以下の情報を収集する場合があります。",
+    "이용하시는 서비스에 따라 다음 정보를 수집할 수 있습니다."
+  ],
+  "您主動提供的姓名、電話、Email，以及 LINE、Facebook 或 Instagram 顯示名稱。": [
+    "Your name, phone number, email address and display name on LINE, Facebook or Instagram, if you choose to share them with us.",
+    "お客様がご自身の意思で提供されたお名前、電話番号、メールアドレス、LINE・Facebook・Instagramの表示名。",
+    "직접 제공하신 이름, 전화번호, 이메일 주소 및 LINE, Facebook 또는 Instagram에 표시되는 이름."
+  ],
+  "訂房、詢問、購物車、訂單及客服對話內容。": [
+    "Details of your bookings, inquiries, shopping cart, orders and conversations with customer support.",
+    "宿泊予約、お問い合わせ、ショッピングカート、ご注文、カスタマーサポートとのやり取りの内容。",
+    "숙박 예약, 문의, 장바구니, 주문 및 고객 상담 대화 내용."
+  ],
+  "IP 位址、裝置資訊、瀏覽器資訊、使用時間及網站操作紀錄。": [
+    "Your IP address, device and browser details, access times and activity on the website.",
+    "IPアドレス、端末やブラウザーに関する情報、ご利用日時、サイト上での操作履歴。",
+    "IP 주소, 기기 및 브라우저 정보, 이용 시간, 웹사이트 이용 기록."
+  ],
+  "經第三方平台授權取得的基本公開資料，例如 Meta、Facebook 粉絲專頁授權或 LINE 登入資料。": [
+    "Basic public information obtained with authorization from third-party platforms, such as Meta or Facebook Page authorization details or LINE Login information.",
+    "外部プラットフォームの許可を得て取得した基本的な公開情報（MetaやFacebookページのアクセス許可に関する情報、LINEログイン情報など）。",
+    "외부 플랫폼의 승인을 받아 취득한 기본 공개 정보(예: Meta, Facebook 페이지 권한 승인 정보 또는 LINE 로그인 정보)."
+  ],
+  "後台營運工具所需的公開平台識別資料與操作紀錄。": [
+    "Public platform identifiers and activity logs needed by our administrative tools.",
+    "サイトの管理・運営ツールに必要な、プラットフォーム上の公開識別情報と操作履歴。",
+    "관리자용 운영 도구에 필요한 플랫폼의 공개 식별 정보 및 작업 기록."
+  ],
+  "我們不會要求或保存您的 Facebook 密碼、LINE 密碼，或其他第三方平台的登入密碼。": [
+    "We never ask for or store your password for Facebook, LINE or any other third-party platform.",
+    "Facebook、LINE、その他の外部プラットフォームのログインパスワードをお尋ねしたり、保存したりすることはありません。",
+    "저희는 Facebook, LINE 또는 그 밖의 외부 플랫폼 로그인 비밀번호를 요청하거나 저장하지 않습니다."
+  ],
+  "資料使用目的": [
+    "How We Use Your Data",
+    "情報の利用目的",
+    "정보 이용 목적"
+  ],
+  "提供住宿、訂房、客服、購物及售後服務。": [
+    "To provide accommodation, booking services, customer support, shopping and after-sales service.",
+    "ご宿泊、予約受付、カスタマーサポート、ショッピング、アフターサービスの提供。",
+    "숙박, 예약, 고객 상담, 쇼핑 및 사후 서비스 제공."
+  ],
+  "回覆詢問、處理訂單及發送必要通知。": [
+    "To answer inquiries, process orders and send necessary notices.",
+    "お問い合わせへの回答、ご注文の処理、必要なご連絡。",
+    "문의 답변, 주문 처리 및 필요한 안내 발송."
+  ],
+  "維護網站、AI 客服與後台系統正常運作。": [
+    "To keep our website, AI customer support and administrative systems running properly.",
+    "ウェブサイト、AIカスタマーサポート、管理システムの正常な動作の維持。",
+    "웹사이트, AI 고객 상담 및 관리자 시스템의 정상 운영 유지."
+  ],
+  "管理官方社群平台及發布品牌內容。": [
+    "To manage our official social media accounts and publish brand content.",
+    "公式SNSアカウントの管理とブランドコンテンツの発信。",
+    "공식 SNS 계정 관리 및 브랜드 콘텐츠 게시."
+  ],
+  "改善網站體驗、資訊安全與服務品質。": [
+    "To improve your experience on our website, information security and the quality of our services.",
+    "サイトの使いやすさ、情報セキュリティ、サービス品質の向上。",
+    "웹사이트 이용 경험, 정보 보안 및 서비스 품질 개선."
+  ],
+  "符合法律、平台政策或主管機關要求。": [
+    "To comply with laws, platform policies or requirements set by the relevant authorities.",
+    "法令、プラットフォームのポリシー、所管当局の要請への対応。",
+    "법령, 플랫폼 정책 또는 관계 기관의 요구 사항 준수."
+  ],
+  "第三方服務": [
+    "Third-Party Services",
+    "外部サービス",
+    "외부 서비스"
+  ],
+  "本網站可能使用或連結下列第三方服務：": [
+    "This website may use or link to the following third-party services:",
+    "当サイトでは、以下の外部サービスを利用したり、これらのサービスへのリンクを掲載したりする場合があります。",
+    "본 웹사이트는 다음 외부 서비스를 이용하거나 해당 서비스로 연결되는 링크를 제공할 수 있습니다."
+  ],
+  "Meta、Facebook、Instagram 及 Threads API": [
+    "Meta, Facebook, Instagram and Threads APIs",
+    "Meta、Facebook、Instagram、Threadsの各API",
+    "Meta, Facebook, Instagram 및 Threads API"
+  ],
+  "LINE Login 與 LINE 官方帳號": [
+    "LINE Login and LINE Official Account",
+    "LINEログインとLINE公式アカウント",
+    "LINE 로그인 및 LINE 공식 계정"
+  ],
+  "Google 相關服務": [
+    "Google services",
+    "Google関連サービス",
+    "Google 관련 서비스"
+  ],
+  "上述第三方可能依其服務條款與隱私政策獨立處理資料，建議您一併閱讀相關平台的政策。": [
+    "These third parties may process data independently under their own terms of service and privacy policies. We recommend reviewing the policies of each platform as well.",
+    "これらの事業者は、それぞれの利用規約とプライバシーポリシーに基づいて独自にデータを取り扱う場合があります。各プラットフォームのポリシーも併せてご確認ください。",
+    "위 외부 서비스 제공자는 자체 이용약관과 개인정보 처리방침에 따라 독립적으로 데이터를 처리할 수 있습니다. 각 플랫폼의 정책도 함께 확인하시기를 권장합니다."
+  ],
+  "Cookie 與類似技術": [
+    "Cookies and Similar Technologies",
+    "Cookieおよび類似の技術",
+    "쿠키 및 유사 기술"
+  ],
+  "本網站可能使用 Cookie、localStorage、sessionStorage 或類似技術，保存登入狀態、購物車、偏好設定及必要的操作資訊，以維持功能與改善使用體驗。您可透過瀏覽器設定管理相關資料，但停用後部分功能可能無法正常使用。": [
+    "This website may use cookies, localStorage, sessionStorage or similar technologies to keep you signed in and save your shopping cart, preferences and essential activity information. This helps the site work properly and improves your experience. You can manage this data in your browser settings, but some features may not work properly if you disable these technologies.",
+    "当サイトでは、サイトの機能を維持し、より快適にご利用いただくため、Cookie、localStorage、sessionStorageなどの技術を使って、ログイン状態、カートの中身、設定、操作に必要な情報を保存する場合があります。これらのデータはブラウザーの設定で管理できますが、これらの技術を無効にすると一部の機能が正常に動作しない場合があります。",
+    "본 웹사이트는 기능을 유지하고 이용 경험을 개선하기 위해 쿠키, localStorage, sessionStorage 또는 이와 유사한 기술을 사용해 로그인 상태, 장바구니 내용, 환경 설정 및 이용에 필요한 정보를 저장할 수 있습니다. 브라우저 설정에서 관련 데이터를 관리하실 수 있으나, 이러한 기술을 비활성화하면 일부 기능이 정상적으로 작동하지 않을 수 있습니다."
+  ],
+  "資料保存與保護": [
+    "Data Retention and Protection",
+    "データの保存と保護",
+    "데이터 보관 및 보호"
+  ],
+  "我們會依資料性質及服務需求，在必要期間內保存資料，並採取合理的技術與管理措施防止未授權存取、洩漏、竄改或遺失。然而，任何網路傳輸或電子儲存方式均無法保證百分之百安全。": [
+    "We keep data for as long as necessary, taking into account the nature of the data and the needs of the service. We use reasonable technical and administrative safeguards to prevent unauthorized access, disclosure, alteration or loss. However, no method of online transmission or electronic storage can guarantee complete security.",
+    "データの性質とサービス上の必要性に応じて必要な期間に限りデータを保存し、不正アクセス、漏えい、改ざん、紛失を防ぐため、技術面および管理面で合理的な対策を講じます。ただし、インターネットを介した通信や電子的な保存について、完全な安全性を保証できる方法はありません。",
+    "데이터의 성격과 서비스 제공에 필요한 사항을 고려하여 필요한 기간 동안 데이터를 보관하고, 무단 접근, 유출, 변조 또는 분실을 방지하기 위해 합리적인 기술적·관리적 보호 조치를 취합니다. 다만 인터넷을 통한 전송이나 전자적 저장은 어떤 방식으로도 완전한 안전을 보장할 수 없습니다."
+  ],
+  "使用者權利": [
+    "Your Rights",
+    "ご利用者の権利",
+    "이용자의 권리"
+  ],
+  "您可透過": [
+    "You can email us at ",
+    "お客様は、",
+    "다음 이메일 주소("
+  ],
+  "要求查詢、閱覽、更正、停止使用或刪除您的個人資料。若法令、交易紀錄、帳務、資訊安全、防詐或爭議處理需要保留資料，我們可能依法或於合理必要範圍內保留相關紀錄。": [
+    " to inquire about your personal data, request access or corrections, or ask us to stop using or delete it. If we need to keep data to comply with the law, maintain transaction records or accounts, protect information security, prevent fraud or resolve disputes, we may retain the relevant records as permitted by law or to the extent reasonably necessary.",
+    "を通じて、ご自身の個人情報の照会、閲覧、訂正、利用停止または削除を請求できます。法令の遵守、取引記録の管理、会計処理、情報セキュリティの確保、不正防止、紛争解決のために保存が必要な場合は、法令に基づき、または合理的に必要な範囲で関連記録を保存することがあります。",
+    ")로 본인의 개인정보 조회, 열람, 정정, 이용 중지 또는 삭제를 요청하실 수 있습니다. 법령 준수, 거래 기록 관리, 회계 처리, 정보 보안, 사기 방지 또는 분쟁 해결을 위해 자료를 보관해야 할 경우, 법령에 따르거나 합리적으로 필요한 범위에서 관련 기록을 보관할 수 있습니다."
+  ],
+  "未成年人": [
+    "Minors",
+    "未成年の方について",
+    "미성년자"
+  ],
+  "未成年人使用本網站或相關服務時，應由法定代理人陪同、同意或協助。若法定代理人認為未成年人未經同意提供個人資料，可與我們聯絡。": [
+    "Minors should use this website and related services with a legal representative present or with their consent or assistance. Legal representatives who believe a minor has provided personal data without their consent may contact us.",
+    "未成年の方は、法定代理人の同伴、同意またはサポートのもとで当サイトや関連サービスをご利用ください。未成年の方が同意を得ずに個人情報を提供したと思われる場合は、法定代理人の方からご連絡いただけます。",
+    "미성년자는 법정대리인과 함께 또는 법정대리인의 동의나 도움을 받아 본 웹사이트와 관련 서비스를 이용해야 합니다. 미성년자가 동의 없이 개인정보를 제공했다고 판단되는 경우 법정대리인은 저희에게 연락하실 수 있습니다."
+  ],
+  "政策變更": [
+    "Changes to This Policy",
+    "ポリシーの変更",
+    "개인정보 처리방침 변경"
+  ],
+  "本政策可能因網站功能、服務內容、第三方平台政策或法規調整而更新。更新後內容將公布於本頁，並以本頁所示的最後更新日期為準。": [
+    "We may update this policy as website features, our services, third-party platform policies or laws and regulations change. We will publish any updates on this page. The date shown here under “Last updated” identifies the latest version.",
+    "サイトの機能、サービス内容、外部プラットフォームのポリシー、法令の変更に伴い、本ポリシーを改定する場合があります。改定後の内容はこのページに掲載し、このページに表示する最終更新日を基準とします。",
+    "웹사이트 기능, 서비스 내용, 외부 플랫폼 정책 또는 법령의 변경에 따라 본 방침을 개정할 수 있습니다. 개정된 내용은 이 페이지에 게시하며, 이 페이지에 표시된 최종 수정일을 기준으로 합니다."
+  ],
+  "如對本政策或個人資料處理有任何疑問，請聯絡：": [
+    "For questions about this policy or how we handle personal data, please contact us at ",
+    "本ポリシーや個人情報の取り扱いに関するお問い合わせはこちらまで：",
+    "본 방침이나 개인정보 처리에 관한 문의: "
+  ],
+  "快速查看": [
+    "Quick View",
+    "クイックビュー",
+    "빠르게 보기"
+  ],
+  "服務條款": [
+    "Terms of Service",
+    "利用規約",
+    "이용약관"
+  ],
+  "慢慢蒔光 villa｜慢寶宇宙服務條款，說明住宿資訊、AI 客服、文創商品、訂房與網站內容的使用規範。": [
+    "The STime Villa and MUMBAO Universe Terms of Service set out the rules for using accommodation information, AI customer support, creative merchandise listings, booking services and website content.",
+    "STime Villa｜MUMBAOユニバースの利用規約では、宿泊情報、AIカスタマーサポート、オリジナルグッズ、宿泊予約、サイト内のコンテンツに関するご利用のルールをご案内します。",
+    "STime Villa | MUMBAO 유니버스 이용약관은 숙박 정보, AI 고객 상담, 문화·디자인 상품, 숙박 예약 및 웹사이트 콘텐츠 이용에 관한 규정을 안내합니다."
+  ],
+  "歡迎使用慢慢蒔光 villa｜慢寶宇宙官方網站。當您瀏覽或使用本網站及相關服務，即表示您已閱讀、理解並同意遵守本服務條款。": [
+    "Welcome to the official website of STime Villa and MUMBAO Universe. By browsing or using this website and its related services, you acknowledge that you have read and understood these Terms of Service and agree to follow them.",
+    "STime Villa｜MUMBAOユニバースの公式サイトへようこそ。当サイトおよび関連サービスを閲覧または利用された場合は、本利用規約をお読みになり、内容をご理解のうえ、規約の遵守にご同意いただいたものとします。",
+    "STime Villa | MUMBAO 유니버스 공식 웹사이트에 오신 것을 환영합니다. 본 웹사이트 및 관련 서비스를 열람하거나 이용하시면 본 이용약관을 읽고 이해하셨으며 이를 준수하는 데 동의하신 것으로 간주합니다."
+  ],
+  "網站與服務內容": [
+    "Website Content and Services",
+    "サイトの内容とサービス",
+    "웹사이트 콘텐츠 및 서비스"
+  ],
+  "本網站提供宜蘭員山包棟 villa、寵物友善住宿、房型與訂房導引、AI 客服、慢寶宇宙 IP 內容、文創商品展示、購物車與訂單、社群資訊及其他品牌相關內容。部分功能仍在建置或測試中，實際提供項目以網站公告為準。": [
+    "This website offers information on exclusive villa rental in Yuanshan, Yilan, pet-friendly stays, room types and how to book. It also provides AI customer support, content based on MUMBAO Universe intellectual property, a showcase of creative merchandise, a shopping cart and ordering services, social media updates and other brand content. Some features are still in development or testing. Please see the notices on this website for what is currently available.",
+    "当サイトでは、宜蘭県員山郷の一棟貸しヴィラ、ペット同伴でのご宿泊、客室タイプや予約方法のご案内のほか、AIカスタマーサポート、MUMBAOユニバースのIP関連コンテンツ、オリジナルグッズのご紹介、ショッピングカートや注文機能、SNS情報、その他のブランド関連コンテンツを提供しています。一部の機能は開発中またはテスト中です。実際にご利用いただける内容は、当サイトのお知らせをご確認ください。",
+    "본 웹사이트에서는 이란현 위안산향에 있는 빌라의 독채 이용과 반려동물 동반 숙박, 객실 유형 및 예약 방법을 안내합니다. 또한 AI 고객 상담, MUMBAO 유니버스 IP 콘텐츠, 문화·디자인 상품 소개, 장바구니 및 주문 기능, SNS 소식과 그 밖의 브랜드 관련 콘텐츠를 제공합니다. 일부 기능은 아직 개발 또는 테스트 중이며, 실제 제공 항목은 웹사이트 공지를 기준으로 합니다."
+  ],
+  "資訊正確性": [
+    "Accuracy of Information",
+    "情報の正確性",
+    "정보의 정확성"
+  ],
+  "我們會盡力維持網站資訊正確與即時，但網站內容、價格、活動、房型、商品、庫存、開放時間及營運資訊可能隨時調整。正式資訊應以官網最新公告、客服回覆、訂房平台或雙方實際確認內容為準。": [
+    "We do our best to keep the information on this website accurate and up to date. However, website content, prices, events, room types, products, stock levels, opening hours and operational details may change at any time. For definitive information, please refer to the latest notices on our official website, replies from customer support, the booking platform or the details confirmed by both parties.",
+    "サイトの情報は正確かつ最新の状態に保つよう努めていますが、掲載内容、料金、イベント、客室タイプ、商品、在庫、営業時間、運営情報は随時変更される場合があります。正式な情報は、公式サイトの最新のお知らせ、カスタマーサポートからの回答、予約サイトの掲載情報、または双方が実際に確認した内容に従うものとします。",
+    "웹사이트 정보를 정확하고 최신 상태로 유지하기 위해 노력하지만, 게시 내용, 가격, 행사, 객실 유형, 상품, 재고, 운영 시간 및 운영 정보는 언제든지 변경될 수 있습니다. 공식 정보는 공식 웹사이트의 최신 공지, 고객센터 답변, 예약 플랫폼의 안내 또는 양측이 실제로 확인한 내용을 기준으로 합니다."
+  ],
+  "使用者責任": [
+    "Your Responsibilities",
+    "ご利用者の責任",
+    "이용자의 책임"
+  ],
+  "使用者不得惡意攻擊、干擾或破壞網站與系統，不得冒用他人身分、提供不實或侵權資料、濫用 AI 客服、未經授權存取後台，或利用本網站從事任何違法、詐欺、騷擾或損害他人權益的行為。": [
+    "You must not maliciously attack, disrupt or damage the website or its systems, impersonate others, submit false information or material that infringes on anyone’s rights, misuse AI customer support or access administrative systems without authorization. You must not use this website for illegal activity, fraud, harassment or any conduct that harms the rights or interests of others.",
+    "当サイトやシステムへの悪意ある攻撃、妨害、破壊、他人へのなりすまし、虚偽の情報や他人の権利を侵害する資料の提供、AIカスタマーサポートの悪用、管理画面への無許可でのアクセスを禁止します。また、当サイトを利用して違法行為、詐欺、嫌がらせ、その他、他人の権利や利益を損なう行為を行ってはなりません。",
+    "이용자는 웹사이트와 시스템을 악의적으로 공격하거나 방해 또는 훼손해서는 안 됩니다. 타인 사칭, 허위 정보나 타인의 권리를 침해하는 자료 제공, AI 고객 상담 악용, 관리자 시스템 무단 접속도 금지됩니다. 본 웹사이트를 이용해 불법 행위, 사기, 괴롭힘 또는 타인의 권익을 침해하는 행위를 해서는 안 됩니다."
+  ],
+  "訂房與商品": [
+    "Bookings and Merchandise",
+    "宿泊予約と商品",
+    "숙박 예약 및 상품"
+  ],
+  "訂房、取消、付款、退款、入住與寵物規範，以及商品價格、付款、出貨、退換貨與售後服務，均依相關頁面公告、客服說明、訂房平台規範或雙方實際確認內容為準。完成網站送單不代表訂房或交易必然成立，仍可能需要人工確認。": [
+    "The rules for bookings, cancellations, payments, refunds, check-in and pets, as well as product prices, payment, shipping, returns, exchanges and after-sales service, are governed by notices on the relevant pages, guidance from customer support, the booking platform’s rules or the details confirmed by both parties. Submitting a request or order on this website does not guarantee a confirmed booking or a completed transaction. Our staff may still need to confirm it.",
+    "宿泊予約、キャンセル、お支払い、返金、チェックイン、ペット同伴に関する規定、および商品の価格、お支払い、発送、返品・交換、アフターサービスについては、各ページのお知らせ、カスタマーサポートのご案内、予約サイトの規定、または双方が実際に確認した内容に従うものとします。当サイトでお申し込みやご注文の送信が完了しても、宿泊予約や取引が成立したとは限りません。スタッフによる確認が必要な場合があります。",
+    "숙박 예약, 취소, 결제, 환불, 체크인 및 반려동물 동반 규정과 상품 가격, 결제, 배송, 반품·교환 및 사후 서비스는 해당 페이지의 공지, 고객센터 안내, 예약 플랫폼의 규정 또는 양측이 실제로 확인한 내용을 따릅니다. 웹사이트에서 예약 신청이나 주문을 제출했다고 해서 숙박 예약이 확정되거나 거래가 성립하는 것은 아닙니다. 담당자의 확인이 추가로 필요할 수 있습니다."
+  ],
+  "智慧財產權": [
+    "Intellectual Property Rights",
+    "知的財産権",
+    "지식재산권"
+  ],
+  "慢慢蒔光、STime villa、慢寶、慢寶宇宙、MUMBAO、角色設定、插畫、文字、圖片、Logo、商品設計、網站版面及其他內容，除另有標示外，均屬慢慢蒔光或相關權利人所有。未經書面授權，不得重製、改作、散布、販售、公開傳輸、商業使用，或用於建立、訓練及改善 AI 模型。": [
+    "Unless otherwise stated, the names 慢慢蒔光, STime Villa, 慢寶, MUMBAO Universe (慢寶宇宙) and MUMBAO, as well as character profiles, illustrations, text, images, logos, product designs, website layouts and other content, belong to STime Villa (慢慢蒔光) or the respective rights holders. Without written authorization, you may not reproduce, adapt, distribute, sell, transmit to the public or commercially exploit any of this material, or use it to build, train or improve AI models.",
+    "別途記載のない限り、慢慢蒔光、STime Villa、慢寶、MUMBAOユニバース（慢寶宇宙）、MUMBAOの名称、キャラクター設定、イラスト、文章、画像、ロゴ、商品デザイン、サイトのレイアウト、その他のコンテンツに関する権利は、慢慢蒔光またはそれぞれの権利者に帰属します。書面による許諾なく、これらを複製、翻案、頒布、販売、公衆送信、商用利用したり、AIモデルの構築、学習、改善に使用したりすることを禁止します。",
+    "별도 표시가 없는 한 慢慢蒔光, STime Villa, 慢寶, MUMBAO 유니버스(慢寶宇宙), MUMBAO 명칭을 비롯해 캐릭터 설정, 일러스트, 글, 이미지, 로고, 상품 디자인, 웹사이트 레이아웃 및 기타 콘텐츠에 대한 권리는 慢慢蒔光 또는 해당 권리자에게 있습니다. 서면 허가 없이 이를 복제, 각색, 배포, 판매, 공중 송신하거나 상업적으로 이용할 수 없으며, AI 모델의 구축, 학습 및 개선에도 사용할 수 없습니다."
+  ],
+  "第三方連結": [
+    "Third-Party Links",
+    "外部サイトへのリンク",
+    "외부 링크"
+  ],
+  "本網站可能連結至 Meta、Facebook、Instagram、Threads、LINE、Google、訂房平台或其他第三方網站與服務。第三方服務由其各自的條款、政策與營運方式規範，我們不控制其內容或可用性。": [
+    "This website may link to Meta, Facebook, Instagram, Threads, LINE, Google, booking platforms or other third-party websites and services. Each third-party service operates under its own terms, policies and practices. We do not control its content or availability.",
+    "当サイトには、Meta、Facebook、Instagram、Threads、LINE、Google、宿泊予約サイト、その他の外部サイトやサービスへのリンクが含まれる場合があります。外部サービスには、それぞれの規約、ポリシー、運営方法が適用されます。これらのサービスの内容や利用の可否は当方が管理するものではありません。",
+    "본 웹사이트에는 Meta, Facebook, Instagram, Threads, LINE, Google, 예약 플랫폼 또는 그 밖의 외부 웹사이트 및 서비스로 연결되는 링크가 포함될 수 있습니다. 외부 서비스에는 각 업체의 약관, 정책 및 운영 방식이 적용되며, 저희는 해당 서비스의 내용이나 이용 가능 여부를 통제하지 않습니다."
+  ],
+  "免責聲明": [
+    "Disclaimer",
+    "免責事項",
+    "면책 조항"
+  ],
+  "因網路中斷、第三方服務異常、系統維護、不可抗力、使用者設備或操作問題造成的服務中斷、資訊延遲或資料顯示差異，我們將在合理範圍內協助處理，但不負擔超出依法應負或合理可控制範圍的責任。": [
+    "If network outages, third-party service failures, system maintenance, events beyond our control, or issues with your device or how you use it cause service interruptions, delays in information or discrepancies in the data displayed, we will provide reasonable assistance. We accept no liability beyond what the law requires or what we can reasonably control.",
+    "通信の途絶、外部サービスの不具合、システムの保守、不可抗力、ご利用の端末や操作上の問題により、サービスの中断、情報提供の遅れ、表示データの相違が生じた場合は、合理的な範囲で対応いたします。ただし、法令上負うべき責任の範囲または当方が合理的に管理できる範囲を超えて責任を負うものではありません。",
+    "네트워크 중단, 외부 서비스 장애, 시스템 점검, 불가항력, 이용자의 기기 또는 조작상의 문제로 서비스가 중단되거나 정보 제공이 지연되거나 표시된 데이터에 차이가 생긴 경우 합리적인 범위에서 해결을 도와드립니다. 다만 법령상 부담해야 하는 책임이나 합리적으로 통제할 수 있는 범위를 넘어서는 책임은 지지 않습니다."
+  ],
+  "條款變更": [
+    "Changes to These Terms",
+    "利用規約の変更",
+    "이용약관 변경"
+  ],
+  "本條款可能因服務內容、網站功能、平台政策或法規調整而更新。更新後內容將公布於本頁，繼續使用本網站即表示您同意更新後的條款。": [
+    "We may update these terms as our services, website features, platform policies or laws and regulations change. We will publish the revised terms on this page. By continuing to use this website, you agree to the revised terms.",
+    "サービス内容、サイトの機能、プラットフォームのポリシー、法令の変更に伴い、本規約を改定する場合があります。改定後の規約はこのページに掲載します。当サイトを引き続きご利用いただいた場合は、改定後の規約にご同意いただいたものとします。",
+    "서비스 내용, 웹사이트 기능, 플랫폼 정책 또는 법령 변경에 따라 본 약관을 개정할 수 있습니다. 개정된 약관은 이 페이지에 게시하며, 웹사이트를 계속 이용하시면 개정된 약관에 동의하신 것으로 간주합니다."
+  ],
+  "如對本條款有任何疑問，請聯絡：": [
+    "For questions about these terms, please contact us at ",
+    "本規約に関するお問い合わせはこちらまで：",
+    "본 약관에 관한 문의: "
+  ],
+  "0～3 歲兒童不佔床，前 2 位免費，第 3 位起每位每晚 NT$300。4～12 歲兒童不佔床，每位每晚 NT$500。": [
+    "When sharing an existing bed, the first two children aged 0–3 stay free. Each additional child in this age group is NT$300 per night. For children aged 4–12 sharing an existing bed, the fee is NT$500 per child per night.",
+    "0～3歳のお子様の添い寝は2名様まで無料です。3人目からは1名様1泊につきNT$300です。4～12歳のお子様の添い寝は、1名様1泊につきNT$500です。",
+    "만 0~3세 어린이가 별도 침대를 사용하지 않는 경우, 2명까지 무료이며 세 번째 어린이부터 1인 1박당 NT$300입니다. 만 4~12세 어린이가 별도 침대를 사용하지 않는 경우에는 1인 1박당 NT$500입니다."
+  ],
+  "包棟的 20 人上限按佔床人數計算。不佔床兒童請一併登記，以便我們確認實際入住人數及費用。": [
+    "For whole-villa bookings, children sharing an existing bed do not count toward the 20-person limit. Please include them in your booking so we can record the total number of guests and calculate any child fees.",
+    "一棟貸しの定員20名に、添い寝のお子様は含まれません。ご宿泊人数と料金を確認するため、添い寝のお子様もご予約時にお知らせください。",
+    "독채 이용 시 별도 침대를 사용하지 않는 어린이는 20명 정원에 포함되지 않습니다. 전체 투숙 인원과 요금을 확인할 수 있도록 예약 시 해당 어린이도 함께 등록해 주세요."
+  ],
+  "單間入住人數上限依各房型規定，不佔床兒童也請一併登記。": [
+    "Each room has its own occupancy limit. Please include all children in your booking, even if they share a bed.",
+    "客室ごとに定員が異なります。添い寝のお子様も含めてご予約ください。",
+    "객실별 정원이 다릅니다. 별도 침대를 사용하지 않는 어린이도 함께 등록해 주세요."
+  ],
+  "因颱風、地震等不可抗力事由致住宿契約無法履行時，我們會立即無息退還已支付的全部訂金及其他費用。若您希望改期，也可與我們協議新的入住日期。": [
+    "If a typhoon, earthquake or other event beyond either party’s control makes it impossible to fulfil your booking, we will promptly refund your booking deposit and any other charges you have paid, in full and without interest. If you prefer to reschedule, you and the villa can agree on a new date.",
+    "台風や地震などの不可抗力により宿泊契約を履行できない場合は、お支払い済みの予約金およびその他の費用を、利息を付さず速やかに全額返金いたします。日程変更をご希望の場合は、当館とご相談のうえ、新たな宿泊日をお決めいただけます。",
+    "태풍이나 지진 등 불가항력으로 숙박 계약을 이행할 수 없는 경우, 이미 납부하신 예약금과 기타 비용 전액을 이자 없이 즉시 환불해 드립니다. 일정 변경을 원하시면 숙소와 협의하여 새 숙박일을 정하실 수 있습니다."
+  ],
+  "• 人數限制： 包棟標準床位可供 18 位旅客入住。": [
+    "• Standard bedding in the villa sleeps 18 guests.",
+    "• 一棟貸しの通常の寝具は18名様分です。",
+    "• 독채의 기본 침구는 18인용입니다."
+  ],
+  "• 加床費用： 最多可再加 2 張床墊（至多 20 位佔床），每張床墊 NT$800。": [
+    "• Extra mattresses: Up to 2 additional mattresses are available at NT$800 each, for up to 20 guests with their own bed spaces.",
+    "• 寝具の追加料金：マットレスは1枚NT$800で、最大2枚まで追加できます。添い寝のお子様を除き、計20名様までご宿泊いただけます。",
+    "• 매트리스 추가 요금: 1개당 NT$800이며 최대 2개까지 추가할 수 있습니다. 별도 침대를 사용하지 않는 어린이를 제외하고 최대 20명까지 투숙할 수 있습니다."
+  ],
+  "• 加人費用： 包棟超過 18 位且不需加床的加人，每人酌收清潔費 NT$500（恕不提供盥洗用具與寢具）。不佔床兒童依下列兒童費用計收。": [
+    "• Additional guests beyond 18 who do not need an extra mattress pay a cleaning fee of NT$500 each. Toiletries and bedding are not provided for them. Children sharing a bed pay the child rates below instead.",
+    "• 18名様を超える方で寝具の追加が不要な場合は、1名様につき清掃料NT$500を頂戴します（アメニティ・寝具のご用意はありません）。添い寝のお子様には、代わりに下記のお子様料金を適用します。",
+    "• 18명을 초과하는 추가 인원 중 매트리스가 필요하지 않은 분은 1인당 청소비 NT$500이 부과되며 세면용품과 침구는 제공되지 않습니다. 별도 침대를 사용하지 않는 어린이에게는 이 요금 대신 아래 어린이 요금이 적용됩니다."
+  ],
+  "• 續住優惠： 續住第二晚起房價享 95 折，不佔床兒童費及狗狗住宿費按每晚原價計收。": [
+    "• Stay longer: Save 5% on the room rate from the second consecutive night. Fees for children sharing beds and for dogs are charged at the full nightly rate.",
+    "• 連泊割引：2泊目から宿泊料金が5％引きになります。添い寝のお子様と愛犬の料金は毎晩通常料金です。",
+    "• 연박 할인: 둘째 날부터 객실 요금이 5% 할인됩니다. 별도 침대를 사용하지 않는 어린이와 반려견의 요금은 매일 정상 요금으로 부과됩니다."
+  ],
+  "訂房確認後即視為同意以下規定。一般訂房恕不接受改期或延期；因不可抗力致契約無法履行時，適用下列特別條款。": [
+    "By confirming your booking, you agree to the following terms. Dates cannot normally be changed or postponed. The special terms below apply if circumstances beyond either party’s control make it impossible to fulfil the booking.",
+    "ご予約の確定をもって以下の規定に同意いただいたものとします。原則として日程の変更・延期は承っておりません。不可抗力で宿泊契約を履行できない場合は、以下の特則が適用されます。",
+    "예약이 확정되면 아래 규정에 동의하신 것으로 봅니다. 일반적으로 예약 날짜 변경이나 연기는 불가합니다. 불가항력으로 숙박 계약을 이행할 수 없는 경우에는 아래 특별 규정이 적용됩니다."
+  ]
+}

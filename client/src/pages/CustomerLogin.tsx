@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Eye, EyeOff, LogIn, Mail } from "lucide-react";
 import { Link, useLocation } from "wouter";
@@ -130,7 +131,7 @@ export default function CustomerLogin() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="rounded-full bg-white"
+                    className="max-w-full rounded-full bg-white"
                     disabled={isResendingVerification || resendCooldownSeconds > 0}
                     type="button"
                     onClick={handleResendVerification}

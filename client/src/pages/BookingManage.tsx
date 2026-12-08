@@ -1,9 +1,12 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { AlertCircle, CheckCircle2, Clock3, Copy, FileText, Loader2 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
+import { formatDisplayDate } from "@/i18n/dates";
+import { currentLanguage } from "@/i18n/locale";
 import {
   fetchBookingManageSession,
   reportBookingManageBankTransfer,
@@ -39,7 +42,7 @@ function textareaClassName() {
 
 function formatTwd(value?: number | null) {
   if (typeof value !== "number") return "-";
-  return new Intl.NumberFormat("zh-TW", {
+  return new Intl.NumberFormat(currentLanguage(), {
     style: "currency",
     currency: "TWD",
     maximumFractionDigits: 0,
@@ -48,24 +51,14 @@ function formatTwd(value?: number | null) {
 
 function formatDate(value?: string | null) {
   if (!value) return "-";
-  return new Intl.DateTimeFormat("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date(`${value}T00:00:00`));
+  return formatDisplayDate(new Date(`${value}T00:00:00`), "date");
 }
 
 function formatDateTime(value?: string | null) {
   if (!value) return "-";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
+  return formatDisplayDate(date, "dateTime");
 }
 
 function row(label: string, value: string | number | null | undefined) {
@@ -236,7 +229,7 @@ export default function BookingManage() {
                       {data.booking.bookingReference}
                     </h2>
                     <p className="mt-1 text-sm text-stone-500">
-                      {formatDate(data.booking.checkIn)} - {formatDate(data.booking.checkOut)}｜{data.booking.nights} 晚
+                      {formatDate(data.booking.checkIn)} - {formatDate(data.booking.checkOut)}｜{`${data.booking.nights} 晚`}
                     </p>
                   </div>
                   <span className="rounded-full bg-[#f3eadf] px-4 py-2 text-sm font-medium text-[#765d4a]">

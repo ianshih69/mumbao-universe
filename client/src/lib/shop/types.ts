@@ -36,6 +36,8 @@ export type ShopProduct = {
 };
 
 export type CartItem = {
+  // Last public availability shown by the product picker; older carts may omit it.
+  inventory?: number;
   productId: string;
   slug: string;
   name: string;

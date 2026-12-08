@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";

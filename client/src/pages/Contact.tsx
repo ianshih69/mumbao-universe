@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { VisitorPage } from "@/components/layout/VisitorPage";
 import { contact, contactSocialLinks, contactMapHref } from "@/data/contact";
 import { contactSeo } from "@/lib/publicPageSeo";

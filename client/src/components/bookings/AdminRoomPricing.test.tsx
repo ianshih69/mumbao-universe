@@ -18,6 +18,9 @@ const aria = (name: string) => nodes().find(n => n.props?.["aria-label"] === nam
 const button = (name: string) => nodes().find(n => n.props?.onClick && n.props.children === name).props;
 function change(name: string, value: string) { aria(name).onChange({ target: { value } }); render(); }
 beforeEach(() => {
+  // The fixture edits 2 November; start on its month regardless of the system date.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-01T04:00:00Z"));
   h.cleanup?.(); h.values = []; h.cursor = 0; h.deps = h.effect = h.cleanup = undefined; vi.clearAllMocks(); vi.stubGlobal("React", React);
   data = { enabled: true, periods: [{ id: "period", name: "TEST", is_active: true, effective_from: "2026-11-01", effective_to: "2027-01-31" }],
     rooms: ["S360", "S521", "S530", "S666", "S888", "S520"].map(code => ({ id: code, code, public_name: code, is_fallback: code === "S520" })),
@@ -25,7 +28,7 @@ beforeEach(() => {
   data.rates = data.rooms.map((r: any) => ({ rule_set_id: "period", room_id: r.id, weekday_base_price: 3500, friday_base_price: 4500, saturday_base_price: 5500 }));
   api.read.mockImplementation(async () => structuredClone(data)); api.save.mockResolvedValue({ ok: true });
 });
-afterEach(() => { h.cleanup?.(); vi.unstubAllGlobals(); });
+afterEach(() => { h.cleanup?.(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 describe("room calendar UI", () => {
   it("starts with calendar and collapsed defaults, same month is a no-op after year clamp", async () => {
     render(); await flush(); expect(nodes().find(n => n.type === "details").props.open).toBeUndefined();

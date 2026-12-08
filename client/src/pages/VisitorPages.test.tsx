@@ -23,9 +23,9 @@ function collect(node: any, attribute: string, result: any[] = []) {
 }
 
 describe("owner-approved visitor pages", () => {
-  it("preserves the normalized Appendix A bytes, including punctuation and emoji", () => {
+  it("preserves the approved 2026-12-09 revision, including punctuation and emoji", () => {
     expect(createHash("sha256").update(stayGuideText).digest("hex"))
-      .toBe("f90f803880254fc4b834a84012f3b21777318ac14614af6aaeddad4369053793");
+      .toBe("fcfdcd54b2b87a48fbfac757996ddd31818b532ccda0ba4ec2f68bf5d1da3935");
   });
 
   it("renders every original text line in order, not only the source data", () => {

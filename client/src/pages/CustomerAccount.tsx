@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -19,6 +20,9 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { useCustomerAuth } from "@/contexts/CustomerAuthContext";
+import { formatDisplayDate } from "@/i18n/dates";
+import { currentLanguage } from "@/i18n/locale";
+import { translate } from "@/i18n/translate";
 import { getCustomerSupabaseClient, normalizeCustomerEmail } from "@/lib/shop/customerAuthClient";
 import { logoutToHome } from "@/lib/shop/logout";
 import {
@@ -84,11 +88,11 @@ function fieldClassName() {
 }
 
 function formatCurrency(value: number) {
-  return `NT$${Number(value || 0).toLocaleString("zh-TW")}`;
+  return `NT$${Number(value || 0).toLocaleString(currentLanguage())}`;
 }
 
 function formatPoints(value: number) {
-  return `${Number(value || 0).toLocaleString("zh-TW")} 點`;
+  return `${Number(value || 0).toLocaleString(currentLanguage())} 點`;
 }
 
 function getPointActivityTypeLabel(row: CustomerPointActivityRow) {
@@ -113,17 +117,11 @@ function formatPointActivityPoints(row: CustomerPointActivityRow) {
   return formatPoints(row.points);
 }
 
-function formatDateTime(value?: string | null) {
+function formatDateTime(value?: string | null, style: "date" | "dateTime" = "dateTime") {
   if (!value) return "-";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
+  return formatDisplayDate(date, style);
 }
 
 function getReadonlyValue(value?: string | null) {
@@ -163,7 +161,7 @@ function AccountField({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[8px] border border-[#f0e5d7] bg-white/70 px-4 py-3">
       <dt className="text-xs text-stone-500">{label}</dt>
-      <dd className="mt-1 break-words text-sm font-medium text-stone-900">{value}</dd>
+      <dd translate={value !== "尚未設定" && ["姓名", "手機", "Email", "預設地址", "專屬優惠碼"].includes(label) ? "no" : undefined} className="mt-1 break-words text-sm font-medium text-stone-900">{value}</dd>
     </div>
   );
 }
@@ -760,7 +758,7 @@ export default function CustomerAccount() {
                               key={row.id}
                               className="grid gap-2 rounded-[8px] border border-[#f0e5d7] bg-white/70 px-3 py-2 text-sm sm:grid-cols-[8rem_5rem_7rem_minmax(0,1fr)_5rem] sm:items-center"
                             >
-                              <span className="text-stone-500">{formatDateTime(row.created_at).slice(0, 10)}</span>
+                              <span className="text-stone-500">{formatDateTime(row.created_at, "date")}</span>
                               <span className="text-stone-600">{getPointActivityTypeLabel(row)}</span>
                               <span className={getPointActivityPointsClass(row)}>{formatPointActivityPoints(row)}</span>
                               <span className="break-words text-stone-700">
@@ -782,7 +780,7 @@ export default function CustomerAccount() {
                       )}
                       <div className="mt-4 flex flex-col gap-3 border-t border-[#eadfce] pt-4 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
                         <span>
-                          第 {currentPointActivityPage}／{pointActivityTotalPages} 頁
+                          {`第 ${currentPointActivityPage}／${pointActivityTotalPages} 頁`}
                         </span>
                         <div className="flex gap-2">
                           <Button
@@ -886,7 +884,7 @@ export default function CustomerAccount() {
               {!isOrdersLoading && !ordersError && ordersData ? (
                 <div className="mt-4 flex flex-col gap-3 border-t border-[#eadfce] pt-4 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
                   <span>
-                    第 {ordersData.page}／{totalOrderPages} 頁
+                    {`第 ${ordersData.page}／${totalOrderPages} 頁`}
                   </span>
                   <div className="flex gap-2">
                     <Button
@@ -915,7 +913,7 @@ export default function CustomerAccount() {
             {(isOrderDetailLoading || orderDetailError || selectedOrder) && (
               <section className="rounded-[8px] border border-[#eadfce] bg-[#fffdf8] p-6 shadow-sm shadow-stone-200/60">
                 {isOrderDetailLoading && (
-                  <p className="text-sm text-stone-500">正在載入 {selectedOrderNumber || "訂單"} 詳情...</p>
+                  <p className="text-sm text-stone-500">{`正在載入 ${selectedOrderNumber || "訂單"} 詳情...`}</p>
                 )}
 
                 {!isOrderDetailLoading && orderDetailError && (
@@ -937,10 +935,10 @@ export default function CustomerAccount() {
                     </div>
 
                     <div className="grid gap-3 rounded-[8px] border border-[#eadfce] bg-white/75 p-4 text-sm text-stone-600 sm:grid-cols-2">
-                      <p>收件人：{selectedOrder.customer.name || "-"}</p>
+                      <p>收件人：<span translate="no">{selectedOrder.customer.name || "-"}</span></p>
                       <p>電話：{selectedOrder.customer.phone || "-"}</p>
                       <p>Email：{selectedOrder.customer.email || "-"}</p>
-                      <p>地址：{selectedOrder.customer.address || "-"}</p>
+                      <p>地址：<span translate="no">{selectedOrder.customer.address || "-"}</span></p>
                       <p>配送方式：{selectedOrder.shipping_carrier || "尚未設定"}</p>
                       <p>追蹤編號：{selectedOrder.tracking_number || "-"}</p>
                     </div>
@@ -1074,7 +1072,7 @@ export default function CustomerAccount() {
               <div>
                 <h2 className="font-serif text-2xl text-stone-900">申請積分兌換</h2>
                 <p className="mt-2 text-sm leading-6 text-stone-500">
-                  可兌換積分為 {formatPoints(diamondProfile?.available_points || 0)}。送出後會列入待處理積分，慢慢蒔光確認匯款後會更新狀態。
+                  {`可兌換積分為 ${translate(formatPoints(diamondProfile?.available_points || 0))}。送出後會列入待處理積分，慢慢蒔光確認匯款後會更新狀態。`}
                 </p>
               </div>
             </div>

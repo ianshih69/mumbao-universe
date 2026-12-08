@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { LegalPage } from "@/components/legal/LegalPage";
 
 const emailLink = (

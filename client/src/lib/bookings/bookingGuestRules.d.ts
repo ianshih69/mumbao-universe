@@ -83,6 +83,10 @@ export type BookingGuestPlan = {
   childCount: number;
   infantCount: number;
   actualGuestCount: number;
+  bedGuestCount: number;
+  chargeableInfantCount: number;
+  infantFeeUnitPrice: number;
+  nightlyChildFeeOriginalAmount: number;
   chargeableChildCount: number;
   childFeeUnitPrice: number;
   childFeeTotal: number;
@@ -112,6 +116,8 @@ export const bookingGuestRules: {
   maxAdultCount: 20;
   maxChildCount: 9;
   childFeeUnitPrice: 500;
+  freeInfantCount: 2;
+  infantFeeUnitPrice: 300;
   extraAdultUnitPrice: 800;
   petDepositAmount: 3000;
   dogFeeTiers: Array<{
@@ -137,6 +143,8 @@ export function normalizeDogCounts(input?: BookingDogCountsInput): {
 export function calculateDogCount(input?: BookingDogCountsInput): number;
 export function resolveBookingPetPlan(input?: BookingDogCountsInput): BookingPetPlan;
 export function calculateActualGuestCount(input?: BookingGuestCountsInput): number;
+export function resolveSharedBedFees(input?: BookingGuestCountsInput): Pick<BookingGuestPlan,
+  "chargeableInfantCount" | "infantFeeUnitPrice" | "chargeableChildCount" | "childFeeUnitPrice" | "nightlyChildFeeOriginalAmount" | "childFeeTotal">;
 export function calculateChargeableChildCount(input?: BookingGuestCountsInput): number;
 export function calculateExtraAdultCount(input?: BookingGuestCountsInput): number;
 export function calculateRegularExtraAdultCount(input?: BookingGuestCountsInput): number;

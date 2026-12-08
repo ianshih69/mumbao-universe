@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Link } from "wouter";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -63,7 +64,7 @@ export function CartLineItem({
 
           <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[#f0e5d7] bg-white/70 px-3 py-2 md:justify-center">
             <span className="text-sm font-medium text-stone-600 md:hidden">數量</span>
-            <QuantityStepper value={item.quantity} onChange={onQuantityChange} />
+            <QuantityStepper value={item.quantity} max={item.inventory} onChange={onQuantityChange} />
           </div>
 
           <div className="rounded-[8px] border border-[#eadfce] bg-[#f8f1e8] px-3 py-2 text-right">

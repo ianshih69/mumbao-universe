@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";

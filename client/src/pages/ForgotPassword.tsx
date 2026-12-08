@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { FormEvent, useState } from "react";
 import { KeyRound, Mail } from "lucide-react";
 import { Link } from "wouter";

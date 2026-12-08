@@ -1,11 +1,10 @@
-import { readFileSync } from "node:fs";
+import { approvedFacilities as approved } from "./__fixtures__/approvedFacilities";
 import { describe, expect, it } from "vitest";
 import { facilitiesContent as copy } from "./facilitiesContent";
 import { withFacilitiesNavigation } from "../lib/site/facilitiesNavigation";
 
-describe("facilities approved content 2026-11-14", () => {
+describe("facilities approved content 2026-12-09", () => {
   it("preserves Appendix A verbatim in reading order, ignoring only layout whitespace", () => {
-    const approved = readFileSync(new URL("./__fixtures__/facilities-approved-20261114.txt", import.meta.url), "utf8");
     const actual = [...copy.chapters.flatMap(c => [c.title, ...c.intro, ...c.features.flatMap(f => [f.title, ...f.paragraphs])]), copy.closing].join("\n");
     expect(actual.replace(/\s/g, "")).toBe(approved.replace(/\s/g, ""));
   });

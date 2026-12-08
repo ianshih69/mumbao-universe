@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
 import { fetchRoomPriceAvailability, isRoomOptionEligible, type RoomPriceAvailability } from "@/lib/bookings/bookingApi";
 import { bookingRoomName } from "@/lib/bookings/bookingRoomDisplay";

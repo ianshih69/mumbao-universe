@@ -1,9 +1,10 @@
 import type { FacilitiesGroupId } from "./facilitiesGallery";
+import { dogStayPolicy } from "./stayGuide";
 
 export type FacilityFeature = { id: string; title: string; paragraphs: readonly string[]; album?: FacilitiesGroupId };
 export type FacilityChapter = { id: string; title: string; intro: readonly string[]; features: readonly FacilityFeature[] };
 
-// Owner-approved copy: 2026-11-14, Appendix A. No editorial rewriting.
+// Appendix A (2026-11-14) plus the owner's 2026-12-09 dog policy.
 export const facilitiesContent = {
   "intro": [
     "誰說包棟度假，只能在「頂級品味」與「極致娛樂」之間二選一？🥂✨",
@@ -137,6 +138,7 @@ export const facilitiesContent = {
           "title": "🐾 頂級寵物友善 ｜",
           "album": "pets",
           "paragraphs": [
+            dogStayPolicy,
             "誰說住進當代藝術館，只能把最愛的毛孩留在家？館內特別備妥 Cirius Pet 近紅外線寵物熱敷墊、專屬餐碗與活動圍籬，讓毛孩也能化身雜誌名模，跟著你一起優雅度假。（🐶 貼心提醒：毛孩不上床與沙發，入住需酌收清潔費與押金唷！）"
           ]
         }

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

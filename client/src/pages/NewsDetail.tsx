@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect } from "react";
 import { Link, useRoute } from "wouter";
 import { ArrowLeft } from "lucide-react";

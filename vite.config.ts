@@ -8,7 +8,7 @@ import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 import { publicPagesPrerender } from "./client/scripts/prerender.mjs";
 import { facilitiesPhotosPlugin } from "./client/scripts/facilities/plugin.mjs";
 
-const plugins = [react(), tailwindcss(), vitePluginManusRuntime(), publicPagesPrerender(), facilitiesPhotosPlugin()];
+const plugins = [react(), tailwindcss(), { ...vitePluginManusRuntime(), apply: "serve" as const }, publicPagesPrerender(), facilitiesPhotosPlugin()];
 
 export default defineConfig({
   plugins,

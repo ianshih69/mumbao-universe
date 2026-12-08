@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { ChevronDown, Globe, X, LogOut, UserRound } from "lucide-react";
@@ -21,6 +22,7 @@ import {
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { asArray, asBoolean, asString, fetchSiteGlobalContent } from "@/lib/site/siteContentApi";
 import { withFacilitiesNavigation } from "@/lib/site/facilitiesNavigation";
+import { currentLanguage, languages, localizedPath, rememberLanguage, type Locale } from "@/i18n/locale";
 
 type MenuItem = {
   label: string;
@@ -120,16 +122,15 @@ export function Header() {
     };
   }, []);
 
-  const languages = ["繁體中文", "日本語", "韓語", "English"];
-  const isShopPage = location === "/shop" || location.startsWith("/shop/");
-  const isAccountPage = location.startsWith("/account");
-  const isBookingManagementPage =
-    location === "/booking/lookup" || location === "/booking/manage";
-  const isLegalPage = ["/privacy", "/terms", "/data-deletion", "/stay-guide", "/contact"].includes(
-    location
-  );
-  const useDarkControls =
-    isScrolled || isShopPage || isLegalPage || isAccountPage || isBookingManagementPage;
+  const language = currentLanguage();
+  function changeLanguage(next: Locale) {
+    rememberLanguage(next);
+    if (next === language) return;
+    const url = localizedPath(location, next) + window.location.search + window.location.hash;
+    setLocation("~" + url);
+  }
+  const hasCoverPhoto = ["/", "/stay/whole-house", "/facilities"].includes(location);
+  const useDarkControls = isScrolled || !hasCoverPhoto;
   const authLinkClass = cn(
     "inline-flex h-9 items-center justify-center px-3 text-sm font-medium underline-offset-4 transition-colors aria-[current=page]:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current",
     useDarkControls
@@ -193,6 +194,7 @@ export function Header() {
             </button>
           </SheetTrigger>
           <SheetContent
+            aria-describedby={undefined}
             side="left"
             overlayClassName="!z-[99] !bg-[rgba(28,22,18,0.48)] backdrop-blur-[2px] data-[state=open]:duration-[260ms] data-[state=closed]:duration-[240ms]"
             className="!z-[100] !w-[84vw] !max-w-[420px] gap-0 border-r border-[rgba(120,95,70,0.12)] !bg-[rgba(248,243,235,0.92)] p-0 !shadow-[18px_0_60px_rgba(60,45,32,0.16)] backdrop-blur-[18px] data-[state=open]:duration-[300ms] data-[state=closed]:duration-[260ms] sm:!w-[360px] sm:!max-w-[420px] md:!w-[400px] lg:!w-[420px]"
@@ -355,7 +357,7 @@ export function Header() {
             isAuthenticated && "min-[60rem]:max-lg:absolute min-[60rem]:max-lg:right-8 min-[60rem]:max-lg:top-1/2 min-[60rem]:max-lg:-translate-y-1/2 min-[60rem]:max-lg:gap-4"
           )}
         >
-          <div className={cn("hidden items-center gap-2", isAuthenticated ? "min-[60rem]:flex" : "md:flex")}>
+          <div className={cn("hidden items-center gap-2", isAuthenticated ? "min-[60rem]:flex" : "md:flex", language !== "zh-TW" && "max-lg:!hidden")}>
             <Link href="/booking/lookup" aria-current={location === "/booking/lookup" ? "page" : undefined} className={authLinkClass}>
               訂單查詢
             </Link>
@@ -400,7 +402,8 @@ export function Header() {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                aria-label="語言選單，目前繁體中文"
+                aria-label={languages[language].menu}
+                data-language-switch
                 className={cn(
                   "flex items-center gap-1 rounded-full px-2 py-1 text-sm font-medium tracking-wider cursor-pointer transition-colors",
                   useDarkControls
@@ -409,16 +412,21 @@ export function Header() {
                 )}
               >
                 <Globe className="w-4 h-4 mr-1" />
-                <span>繁中</span>
+                <span translate="no">{languages[language].short}</span>
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-white/95 backdrop-blur-xl border-none shadow-lg min-w-[150px]">
-              {languages.map((lang) => (
+              {(["zh-TW", "ja", "ko", "en"] as const).map((lang) => (
                 <DropdownMenuItem
                   key={lang}
+                  lang={lang}
+                  data-locale={lang}
+                  onSelect={() => changeLanguage(lang)}
+                  aria-current={lang === language ? "true" : undefined}
+                  translate="no"
                   className="font-serif text-primary hover:text-[#E8A0BF] hover:bg-black/5 cursor-pointer py-3 px-4 text-sm tracking-wide"
                 >
-                  {lang}
+                  {languages[lang].name}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

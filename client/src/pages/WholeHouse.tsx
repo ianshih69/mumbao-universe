@@ -3,7 +3,8 @@ import { useEffect, type ReactNode } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronDown, MessageCircle, Phone } from "lucide-react";
-import { contact, contactSocialLinks } from "@/data/contact";
+import { contactPhone, contactSocialLinks } from "@/data/contact";
+import { thumbnailSources } from "@/lib/thumbnailSources";
 import { s360Gallery } from "@/data/s360Gallery";
 import { s521Gallery } from "@/data/s521Gallery";
 import { bookingGuestRules } from "@/lib/bookings/bookingGuestRules.js";
@@ -158,6 +159,7 @@ function WholeHouseImage({
     <div className={`overflow-hidden bg-[#eee4d8] ${className}`}>
       <img
         src={src}
+        {...thumbnailSources(src, "(min-width: 768px) 540px, 100vw")}
         alt={alt}
         loading={loading}
         decoding="async"
@@ -198,6 +200,7 @@ function SectionIntro({
 }
 
 export default function WholeHouse() {
+  const { phone, phoneHref } = contactPhone();
   useEffect(removeNewsArticleJsonLd, []);
 
   return (
@@ -207,6 +210,8 @@ export default function WholeHouse() {
       <main>
         <section className="relative flex min-h-[450px] items-end overflow-hidden bg-[#2f2924] px-5 pb-10 pt-32 text-white md:min-h-[62vh] md:px-8 md:pb-16">
           <img src={villaPhoto} alt="慢慢蒔光宜蘭員山多人包棟住宿" fetchPriority="high"
+            srcSet={`/images/thumbs/STime-1280.webp 1280w, ${villaPhoto} 1733w`}
+            sizes="(max-width: 767px) max(100vw, 610px), 100vw"
             className="absolute inset-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30" />
           <div className="relative mx-auto w-full max-w-6xl">
@@ -235,7 +240,7 @@ export default function WholeHouse() {
               <a href={officialLineUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={17} aria-hidden="true" />官方 LINE
               </a>
-              <a href={contact.phoneHref}><Phone size={16} aria-hidden="true" />{contact.phone}</a>
+              <a href={phoneHref}><Phone size={16} aria-hidden="true" />{phone}</a>
             </div>
           </div>
         </nav>
@@ -462,8 +467,8 @@ export default function WholeHouse() {
                 className="inline-flex min-h-12 items-center gap-2 rounded-md bg-[#fffaf2] px-5 py-3 text-[#513a29] hover:bg-white">
                 <MessageCircle size={18} aria-hidden="true" />官方 LINE
               </a>
-              <a href={contact.phoneHref} className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white px-5 py-3 hover:bg-white/15">
-                <Phone size={17} aria-hidden="true" />{contact.phone}
+              <a href={phoneHref} className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white px-5 py-3 hover:bg-white/15">
+                <Phone size={17} aria-hidden="true" />{phone}
               </a>
             </div>
           </div>

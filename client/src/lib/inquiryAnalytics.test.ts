@@ -46,7 +46,13 @@ it.each(["load", "error"])("delivers once even when clicked during analytics scr
   click();
   const data = {page:"contact",source:"villa",language:"ja",placement:"content"};
   if (result === "load") {
-    expect(track.mock.calls).toEqual([["line_click",data],["line_click",data]]);
+    expect(track).toHaveBeenCalledTimes(2);
+    for (const [build] of track.mock.calls) {
+      const defaults = {website:"test", hostname:"www.mumbao.tw", url:url.href, title:"PRIVATE", referrer:"SECRET"};
+      expect(build(defaults)).toEqual({
+        website:"test", hostname:"www.mumbao.tw", url:"/ja/contact", name:"line_click", data,
+      });
+    }
     expect(host.dataLayer).toHaveLength(0);
   } else {
     expect(host.dataLayer).toEqual(Array(2).fill({event:"line_click",...data}));

@@ -540,7 +540,10 @@ export function MumbaoChatLauncher() {
             </span>
           )}
           <img
-            src="/images/stand.png"
+            src="/images/thumbs/stand-256.webp"
+            width={256}
+            height={280}
+            decoding="async"
             alt=""
             className="h-[78px] w-auto object-contain drop-shadow-[0_9px_14px_rgba(94,74,58,0.2)] sm:h-[92px]"
             draggable={false}

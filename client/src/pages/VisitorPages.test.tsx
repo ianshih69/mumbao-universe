@@ -41,13 +41,16 @@ describe("owner-approved visitor pages", () => {
     for (const path of ["/", "/news/private-event-and-production-venue"]) {
       expect(links(path)).toContainEqual({ label: villaLabel, href: prefix + villa });
     }
+    const phone = prefix
+      ? { label: "+886 988-098-367", href: "tel:+886988098367" }
+      : { label: "0988-098-367", href: "tel:0988098367" };
     expect(links("/contact")).toEqual(expect.arrayContaining([
       { label: contact.lineId, href: "https://lin.ee/u3JpTa6" },
-      { label: contact.phone, href: contact.phoneHref },
+      phone,
     ]));
     const page = get(villa);
     const anchors = links(villa);
-    expect(anchors).toContainEqual({ label: contact.phone, href: contact.phoneHref });
+    expect(anchors.filter(a => a.label === phone.label && a.href === phone.href)).toHaveLength(2);
     expect(anchors.map(a => a.href)).toEqual(expect.arrayContaining([
       "#dogs", "#children", "#rooms", "https://lin.ee/u3JpTa6",
       prefix + "/rooms/room-521-yunxin", prefix + "/rooms/room-360-senguang", prefix + "/stay-guide",

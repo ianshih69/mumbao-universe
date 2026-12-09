@@ -11,13 +11,14 @@ const browser = await chromium.launch({args:["--no-proxy-server"]});
 const villa = "/stay/whole-house", venue = "/news/private-event-and-production-venue";
 const languages = ["zh-TW","en","ja","ko"];
 const labels = ["詢問空房","Ask about availability","空室状況を問い合わせる","예약 가능 여부 문의"];
-const line = 'a[href="https://lin.ee/u3JpTa6"]', phone = 'a[href="tel:0988098367"]';
+const line = 'a[href="https://lin.ee/u3JpTa6"]';
 const totals = {inquiry_click:0, line_click:0, phone_click:0};
 const out = "dist/" + (live ? "preview" : "local");
 mkdirSync(out,{recursive:true});
 let passed=0;
 async function test(i,width) {
   const lang=languages[i], prefix=i?"/"+lang:"", mobile=width===390;
+  const phone=i?'a[href="tel:+886988098367"]':'a[href="tel:0988098367"]';
   const ctx=await browser.newContext({viewport:{width,height:mobile?844:960},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce",serviceWorkers:"block"});
   const page=await ctx.newPage(), errors=[];
   page.setDefaultTimeout(8000);
@@ -95,6 +96,8 @@ async function test(i,width) {
       await click(entry,"inquiry_click",source,source,"content",!mobile&&route===venue);
       stage=source+" to contact";
       await page.waitForFunction(()=>window.scrollY<3);
+      assert.equal(await main.locator('a[href="mailto:service@mumbao.tw"]').count(),1);
+      assert.equal((await main.locator(phone).innerText()).trim(),i?"+886 988-098-367":"0988-098-367");
       for(const el of [main.locator(line).last(),main.locator(phone)]){
         const b=await el.boundingBox();
         assert.ok(b&&b.y>=0&&b.y+b.height<=page.viewportSize().height,"contact below fold");

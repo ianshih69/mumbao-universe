@@ -11,6 +11,8 @@ export function BookingCTA() {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80&w=3000&auto=format&fit=crop"
+          loading="lazy"
+          decoding="async"
           alt="Warm Cabin Night"
           className="w-full h-full object-cover"
         />

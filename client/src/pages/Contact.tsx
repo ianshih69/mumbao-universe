@@ -1,9 +1,10 @@
 /** @jsxImportSource @/i18n */
 import { VisitorPage } from "@/components/layout/VisitorPage";
-import { contact, contactSocialLinks, contactMapHref } from "@/data/contact";
+import { contact, contactPhone, contactSocialLinks, contactMapHref } from "@/data/contact";
 import { contactSeo } from "@/lib/publicPageSeo";
 
 export default function Contact() {
+  const { phone, phoneHref } = contactPhone();
   const line = contactSocialLinks.find(link => link.label === "LINE")!;
   return (
     <VisitorPage seo={contactSeo}>
@@ -22,7 +23,7 @@ export default function Contact() {
       </nav>
       <dl className={"visitor-details"}>
         <div><dt>官方 LINE ID</dt><dd><a href={line.href} target="_blank" rel="noopener noreferrer">{contact.lineId}</a></dd></div>
-        <div><dt>聯絡電話</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+        <div><dt>聯絡電話</dt><dd><a href={phoneHref}>{phone}</a></dd></div>
         <div><dt>聯絡 Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
         <div><dt>民宿地址</dt><dd><span className={"visitor-address"}>{contact.address}</span><a className={"visitor-map"} href={contactMapHref} target="_blank" rel="noopener noreferrer">Google 地圖導航</a></dd></div>
       </dl>

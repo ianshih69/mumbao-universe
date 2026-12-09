@@ -5,15 +5,20 @@ import { installInquiryAnalytics } from "./lib/inquiryAnalytics";
 import "./index.css";
 import "./i18n/typography.css";
 
-const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
-const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
+const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT?.trim();
+const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID?.trim();
+// Accept the exact tracker URL from Umami, or the existing site's /umami proxy.
+const trackerUrl = import.meta.env.VITE_UMAMI_SCRIPT_URL?.trim() ||
+  (analyticsEndpoint && `${analyticsEndpoint.replace(/\/$/, "")}/umami`);
 
-const script = analyticsEndpoint && analyticsWebsiteId ? document.createElement("script") : undefined;
+const script = trackerUrl && analyticsWebsiteId ? document.createElement("script") : undefined;
 const stopTracking = installInquiryAnalytics(script);
 if (import.meta.hot) import.meta.hot.dispose(stopTracking);
 if (script) {
   script.defer = true;
-  script.src = `${analyticsEndpoint.replace(/\/$/, "")}/umami`;
+  script.src = trackerUrl;
+  script.referrerPolicy = "no-referrer";
+  script.dataset.autoTrack = "false";
   script.dataset.websiteId = analyticsWebsiteId;
   document.head.appendChild(script);
 }

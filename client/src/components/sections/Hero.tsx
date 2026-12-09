@@ -1,6 +1,5 @@
 /** @jsxImportSource @/i18n */
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { useMobileViewportHeight } from "@/hooks/useMobileViewportHeight";
 import { getHomeHeroImage } from "@/lib/adminStore";
 import { asString, fetchSitePageContent } from "@/lib/site/siteContentApi";
@@ -74,16 +73,12 @@ export function Hero() {
       className="relative w-full overflow-hidden transition-none"
       style={{ height: height ? `${height}px` : "100svh" }}
     >
-      <motion.div
-        className="absolute inset-0 z-0"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-      >
+      <div className="absolute inset-0 z-0">
         <picture className="block h-full w-full">
           <source media="(min-width: 768px)" srcSet={backgroundImage} />
           <img
             src={mobileBackgroundImage}
+            fetchPriority="high"
             alt={backgroundAlt}
             className="h-full w-full object-cover object-center"
             onError={(event) => {
@@ -92,19 +87,10 @@ export function Hero() {
           />
         </picture>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,36,31,0.22)_0%,rgba(48,39,33,0.16)_42%,rgba(35,29,25,0.30)_100%)]" />
-      </motion.div>
+      </div>
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center text-white">
-        <motion.div
-          className="mx-auto max-w-5xl space-y-8 md:space-y-9"
-          initial={{ opacity: 0, translateY: 30 }}
-          animate={{ opacity: 1, translateY: 0 }}
-          transition={{
-            duration: 0.8,
-            ease: "easeOut",
-            delay: 0.5,
-          }}
-        >
+        <div className="mx-auto max-w-5xl space-y-8 md:space-y-9">
           <p className="mx-auto max-w-[330px] text-[15px] leading-[1.85] tracking-[0.06em] text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.28)] [text-wrap:balance] md:max-w-[740px] md:text-[21px] md:leading-[1.78] md:tracking-[0.095em]">
             {heroCopy.eyebrow}
           </p>
@@ -122,7 +108,7 @@ export function Hero() {
             {heroCopy.quote}
           </p>
 
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -11,10 +11,12 @@ const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID?.trim();
 const trackerUrl = import.meta.env.VITE_UMAMI_SCRIPT_URL?.trim() ||
   (analyticsEndpoint && `${analyticsEndpoint.replace(/\/$/, "")}/umami`);
 
-const script = trackerUrl && analyticsWebsiteId ? document.createElement("script") : undefined;
+const script = trackerUrl && analyticsWebsiteId
+  ? Array.from(document.scripts).find(s => s.dataset.websiteId === analyticsWebsiteId) ?? document.createElement("script")
+  : undefined;
 const stopTracking = installInquiryAnalytics(script);
 if (import.meta.hot) import.meta.hot.dispose(stopTracking);
-if (script) {
+if (script && !script.isConnected) {
   script.defer = true;
   script.src = trackerUrl;
   script.referrerPolicy = "no-referrer";

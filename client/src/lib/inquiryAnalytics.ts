@@ -43,6 +43,8 @@ export function inquiryClick(link: HTMLAnchorElement, url: URL, from: unknown): 
 
 export function installInquiryAnalytics(script?: HTMLScriptElement) {
   const host = window as Window & { dataLayer?: unknown[]; umami?: Tracker };
+  // Keep the test label through SPA navigation, never persist it or send the fragment.
+  const tag = location.hash === "#inquiry-qa" ? "inquiry-qa" : "live";
   type Pending = { click: Click; path: string };
   const pending: Pending[] = [];
   let loading = !!script;
@@ -51,7 +53,7 @@ export function installInquiryAnalytics(script?: HTMLScriptElement) {
       // Use the validated click-time path, not the SDK's URL, referrer or page title.
       if (host.umami?.track) {
         void Promise.resolve(host.umami.track(({ website, hostname }) => ({
-          website, hostname, url: path, name: event, data,
+          website, hostname, url: path, name: event, tag, data: { ...data, traffic: tag },
         }))).catch(() => {});
       } else {
         (host.dataLayer ??= []).push({event, ...data});

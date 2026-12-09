@@ -514,6 +514,7 @@ export function MumbaoChatLauncher() {
       ) : !isOpen ? (
         <button
           ref={launcherButtonRef}
+          data-chat-launcher=""
           type="button"
           onPointerDown={handleLauncherPointerDown}
           onClick={handleLauncherClick}

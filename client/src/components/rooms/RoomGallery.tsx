@@ -4,28 +4,39 @@ import * as Dialog from "@radix-ui/react-dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { thumbnailSources } from "@/lib/thumbnailSources";
+import { useIsMobile } from "@/hooks/useMobile";
 import { RoomGalleryLightbox } from "./RoomGalleryLightbox";
 import "./RoomGallery.css";
 
 export type RoomGalleryImage = { src: string; alt: string; width: number; height: number };
-type Props = { images: readonly RoomGalleryImage[]; roomName: string; lightboxTheme?: "dark" | "cream" };
+type Props = {
+  images: readonly RoomGalleryImage[];
+  mobileImages?: readonly RoomGalleryImage[];
+  roomName: string;
+  lightboxTheme?: "dark" | "cream";
+};
 
-// Match the mobile cover and its thumbnail to avoid fetching the original twice
-// at different resolutions. The desktop gallery and lightbox keep the originals.
-function MobileCover({ image }: { image: RoomGalleryImage }) {
+// Let the browser choose the right cover before hydration, including the mobile art direction.
+function MobileCover({ image, desktop }: { image: RoomGalleryImage; desktop: RoomGalleryImage }) {
   const { srcSet } = thumbnailSources(image.src, "100vw");
-  return srcSet ? <source media="(max-width: 767px)" sizes="calc(100vw - 40px)"
-    srcSet={`${srcSet}, ${image.src} ${image.width}w`} /> : null;
+  if (!srcSet && image.src === desktop.src) return null;
+  return <source media="(max-width: 767px)" sizes="calc(100vw - 94px)"
+    srcSet={srcSet ? `${srcSet}, ${image.src} ${image.width}w` : image.src} />;
 }
 
-export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props) {
+export function RoomGallery({ images, mobileImages = images, roomName, lightboxTheme = "dark" }: Props) {
+  const isMobile = useIsMobile();
+  const ordered = isMobile ? mobileImages : images;
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState(false);
   const [visibleThumbs, setVisibleThumbs] = useState<number[]>([0, 1, 2, 3, 4, 5]);
-  const [thumbRef, thumbs] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", dragFree: true });
+  const [thumbRef, thumbs] = useEmblaCarousel({
+    align: "start", containScroll: "trimSnaps", dragFree: true,
+    breakpoints: { "(min-width: 960px)": { axis: "y" } },
+  });
   const gesture = useRef<{ x: number; y: number; id: number } | null>(null);
   const swiped = useRef(false);
-  const active = images[selected];
+  const active = ordered[selected];
   const select = useCallback((index: number) => {
     const next = (index + images.length) % images.length;
     setSelected(next);
@@ -73,9 +84,9 @@ export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props)
           <Dialog.Trigger asChild>
             <button type="button" className="room-gallery-mainButton" aria-label={`放大照片：${active.alt}`}
               {...swipeProps} onClick={event => { if (swiped.current) { event.preventDefault(); swiped.current = false; } }}>
-              <picture key={active.src} className="contents">
-                <MobileCover image={active} />
-                <img src={active.src} alt={active.alt} width={active.width} height={active.height}
+              <picture key={selected} className="contents">
+                <MobileCover image={mobileImages[selected]} desktop={images[selected]} />
+                <img src={images[selected].src} alt={active.alt} width={active.width} height={active.height}
                   className="room-gallery-mainImage" loading={selected === 0 ? "eager" : "lazy"}
                   fetchPriority={selected === 0 ? "high" : "auto"} decoding="async" draggable={false} />
               </picture>
@@ -96,14 +107,14 @@ export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props)
           </button>
           <div ref={thumbRef} className="room-gallery-thumbnailViewport">
             <div className="room-gallery-thumbnails">
-              {images.map((image, index) => (
-                <div className="room-gallery-thumbnailSlide" key={image.src}>
+              {ordered.map((image, index) => (
+                <div className="room-gallery-thumbnailSlide" key={images[index].src}>
                   <button type="button" className="room-gallery-thumbnail" aria-label={`第 ${index + 1} 張：${image.alt}`}
                     aria-pressed={selected === index} onClick={() => select(index)} onFocus={() => thumbs?.scrollTo(index)}>
                     {visibleThumbs.includes(index) && (
                       <picture className="contents">
-                        <MobileCover image={image} />
-                        <img src={image.src} alt={image.alt} width={image.width} height={image.height}
+                        <MobileCover image={mobileImages[index]} desktop={images[index]} />
+                        <img src={images[index].src} alt={image.alt} width={image.width} height={image.height}
                           loading="lazy" fetchPriority="low" decoding="async" draggable={false} />
                       </picture>
                     )}

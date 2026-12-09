@@ -108,6 +108,15 @@ describe("Room detail isolation", () => {
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
     expect(html).toContain("Back / 回房型介紹");
   });
+  it("uses the mobile catalogue portrait without replacing the desktop gallery cover", () => {
+    const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-521-yunxin"><RoomDetail /></Router>);
+    const sources = elements(html, "source");
+    expect(sources[0]).toMatchObject({ media: "(max-width: 767px)", srcset: s521Gallery[1].src });
+    expect(elements(html, "img").find(img => img.loading === "eager")?.src).toBe(s521Gallery[0].src);
+    expect(sources[1].srcset).toBe(sources[0].srcset);
+    expect(sources[2].srcset).toContain("S521-3-800.webp");
+    expect(elements(html, "h1")[0]["aria-label"]).toBe("雲心 S521");
+  });
   it.each(rooms.filter(room => !["S521", "S888", "S360", "S530"].includes(room.roomNumber)))("preserves $roomNumber story and existing notices", room => {
     const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
     expect(html).toContain(`src="${room.image}"`);

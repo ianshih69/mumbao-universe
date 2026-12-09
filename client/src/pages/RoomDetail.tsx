@@ -186,7 +186,7 @@ export default function RoomDetail() {
           <div className="room-overview" data-landscape={gallery && gallery[0].width > gallery[0].height}>
             <header className="room-heading">
               <span className="room-number">ROOM {room.roomNumber}</span>
-              <h1 aria-label={room.name}>
+              <h1 lang="zh-TW" aria-label={room.name}>
                 {room.name.replace(" " + room.roomNumber, "")}
                 <span className="sr-only">{` ${room.roomNumber}`}</span>
               </h1>

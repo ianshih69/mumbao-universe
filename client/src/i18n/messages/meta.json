@@ -1,4 +1,12 @@
 {
+  "不佔床兒童費用": ["Fees for children sharing a bed","添い寝のお子様の料金","침대를 함께 쓰는 어린이 요금"],
+  "官網線上訂房功能目前仍在建置中。詢問空房請透過官方 LINE 或電話聯絡管家。": ["Online booking is still under construction. To check availability, please contact our team by phone or via our official LINE account.","公式サイトのオンライン予約機能は現在準備中です。空室状況は公式LINEまたはお電話でお問い合わせください。","공식 홈페이지의 온라인 예약 기능은 현재 준비 중입니다. 빈 객실은 공식 LINE 또는 전화로 문의해 주세요."],
+  "2026 年 12 月 9 日": ["December 9, 2026","2026年12月9日","2026년 12월 9일"],
+  "更多消息": ["More news","その他のお知らせ","지난 소식"],
+  "查看館內設施與照片": ["Explore facilities and photos","館内設備と写真を見る","시설 및 사진 보기"],
+  "宜蘭員山民宿設施｜KTV、電動麻將、烤肉與親子設備": ["Villa facilities in Yilan: karaoke, automatic mahjong, BBQ and family amenities","宜蘭・員山の館内設備｜カラオケ・全自動麻雀卓・BBQ・お子様用品","이란 위안산 숙소 시설 | 노래방, 자동 마작 테이블, 바비큐와 유아용품"],
+  "查看慢慢蒔光的歡唱空間、電動麻將桌、庭院烤肉區、親子備品與一樓孝親房。入住前請先確認烤肉需求及長輩的行動需求。": ["Explore karaoke, an automatic mahjong table, courtyard BBQ, baby essentials and a ground-floor room for older guests. Discuss BBQ and mobility needs before arrival.","カラオケ、全自動麻雀卓、中庭のBBQスペース、ベビー用品、ご年配の方に便利な1階の客室をご紹介します。BBQのご希望や移動に関するご要望は事前にご相談ください。","노래방, 자동 마작 테이블, 정원 바비큐 공간, 유아용품과 어르신을 위한 1층 객실을 살펴보세요. 바비큐 이용이나 이동에 도움이 필요하시면 미리 문의해 주세요."],
+  "我們使用 Umami 統計詢問空房、LINE 與電話連結的點擊，記錄頁面、來源頁類別、語言、按鈕位置、適用的公開房號及測試標記。點擊不代表已送出訊息或完成訂房。我們不會在這些事件中傳送姓名、電話號碼、訂單權杖、客服對話或網址查詢參數。": ["We use Umami to count clicks on availability, LINE and phone links. Events include the page, referring page category, language, button position, public room code where relevant and a test label. A click does not mean a message was sent or a booking made. These events exclude names, phone numbers, order tokens, support conversations and URL query parameters.","空室のお問い合わせ、LINE、電話のリンクがクリックされた回数をUmamiで集計しています。対象ページ、流入元ページの種類、言語、ボタンの位置、該当する場合は公開客室番号、テスト識別用のタグを記録します。クリックはメッセージの送信や予約成立を意味しません。氏名、電話番号、注文用トークン、チャットの内容、URLのクエリパラメータはこれらのイベントに含めません。","Umami를 통해 빈 객실 문의, LINE 및 전화 링크의 클릭 수를 집계합니다. 페이지, 유입 페이지 유형, 언어, 버튼 위치, 해당하는 경우 공개 객실 번호와 테스트 구분 태그를 기록합니다. 클릭은 메시지 발송이나 예약 완료를 의미하지 않습니다. 이름, 전화번호, 주문 토큰, 상담 내용 및 URL 쿼리 매개변수는 이러한 이벤트에 포함하지 않습니다."],
   "Navigation Menu": ["Navigation menu","ナビゲーションメニュー","탐색 메뉴"],
   "您造訪的頁面不存在或已移動，": ["This page could not be found or may have moved.", "お探しのページが見つかりません。", "찾으시는 페이지가 없거나 이동되었습니다."],
   "請返回慢慢蒔光 STime Villa 官方網站繼續瀏覽。": ["Please return to the STime Villa homepage to continue browsing.", "引き続き、STime Villa公式サイトのトップページからご覧ください。", "STime Villa 공식 홈페이지로 돌아가 계속 둘러보세요."],

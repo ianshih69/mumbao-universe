@@ -1,4 +1,6 @@
 import { getRoomBySlug } from "@/data/rooms";
+import type { Locale } from "@/i18n/locale";
+import { translate } from "@/i18n/translate";
 import { getNewsBySlug } from "@/data/news";
 import { stayGuideTitle, stayGuideIntroduction } from "@/data/stayGuide";
 import { contact } from "@/data/contact";
@@ -31,27 +33,33 @@ export const roomsSeo = {
   canonical: `${origin}/rooms`,
 };
 
-const roomDescriptions: Record<string, string> = {
-  "room-521-yunxin":
-    "雲心 S521 是慢慢蒔光 STime Villa 的雙子 × 水瓶主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受屬於雙子與水瓶的自由靈感。",
-  "room-360-senguang":
-    "畫雲 S360 是慢慢蒔光 STime Villa 的天蠍 × 雙魚主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山展開帶有夢境與想像的住宿體驗。",
-  "room-530-nuanjin":
-    "雲間 S530 是慢慢蒔光 STime Villa 的處女 × 射手主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受細膩與自由交會的住宿空間。",
-  "room-666-anhe":
-    "牧雲 S666 是慢慢蒔光 STime Villa 的牡羊 × 獅子主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受熱情、自信與勇氣交織的住宿氛圍。",
-  "room-888-xinghuo":
-    "雲容 S888 是慢慢蒔光 STime Villa 的天秤 × 金牛主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受美感、平衡與慢生活交織的住宿空間。",
-};
-
-export function getRoomSeo(slug: string) {
+// Use the same capacity and visible features as the room summary. Photos
+// establish a layout, not an approved bed size, floor or availability.
+export function getRoomSeo(slug: string, language: Locale = "zh-TW") {
   const room = getRoomBySlug(slug);
   if (!room) return undefined;
-  return {
-    title: `${room.name}｜ROOM ${room.roomNumber}｜慢慢蒔光 STime Villa`,
-    description: roomDescriptions[slug] || room.subtitle || room.tagline,
-    canonical: `${origin}/rooms/${slug}`,
-  };
+  const { name, capacity: n } = room;
+  const stars = translate(room.subtitle, language);
+  const feature = translate(room.feature, language);
+  const copy = {
+    "zh-TW": [
+      `${name}｜宜蘭員山 ${n} 人房・${stars}｜慢慢蒔光 STime Villa`,
+      `慢慢蒔光 ${name} 以${stars}為主題，最多入住 ${n} 人。房內有${feature}、獨立淋浴衛浴與冷暖氣。查看房間實拍，向管家詢問入住日期與空房。`,
+    ],
+    en: [
+      `${name} | ${stars} room for ${n} in Yilan | STime Villa`,
+      `Explore ${name} at STime Villa in Yuanshan, Yilan. ${feature}, a private shower, heating and air conditioning. Sleeps up to ${n}. View photos and ask about dates.`,
+    ],
+    ja: [
+      `${name}｜宜蘭・員山の${n}名様用客室（${stars}）｜STime Villa`,
+      `宜蘭・員山のSTime Villaで、${stars}をテーマにした「${name}」をご紹介します。定員${n}名。${feature}、専用シャワー、冷暖房を備えています。客室写真をご覧のうえ、空室状況をお問い合わせください。`,
+    ],
+    ko: [
+      `${name} | 이란 위안산 ${n}인 객실 · ${stars} | STime Villa`,
+      `이란 위안산 STime Villa의 ${stars} 테마 객실 ${name}. 최대 ${n}명까지 머무실 수 있습니다. ${feature}, 전용 샤워 시설과 냉난방을 갖추고 있습니다. 객실 사진을 보고 원하시는 날짜를 문의해 주세요.`,
+    ],
+  }[language];
+  return { title: copy[0], description: copy[1], canonical: `${origin}/rooms/${slug}` };
 }
 
 // Older News routes retain their existing SEO.

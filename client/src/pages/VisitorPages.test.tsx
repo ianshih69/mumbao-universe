@@ -23,6 +23,39 @@ function collect(node: any, attribute: string, result: any[] = []) {
 }
 
 describe("owner-approved visitor pages", () => {
+  it("publishes one linked, language-specific graph per indexable page without transactions", () => {
+    const titles = new Set<string>();
+    for (const page of pages) {
+      expect(page.graph).toBeTruthy();
+      const graph = page.graph!["@graph"] as Record<string, any>[];
+      const byType = (type: string) => graph.find(node => node["@type"] === type);
+      const villa = byType("LodgingBusiness");
+      expect(villa?.["@id"]).toBe("https://www.mumbao.tw/#villa");
+      expect(byType("WebPage")).toMatchObject({url:page.canonical, inLanguage:page.language,
+        isPartOf:{"@id":byType("WebSite")?.["@id"]}, publisher:{"@id":villa?.["@id"]}});
+      expect(JSON.stringify(graph)).not.toMatch(/"(@type":"(FAQPage|Offer|Review)|aggregateRating|starRating|availability|price|numberOfRooms)"/);
+      if (page.pathname.includes("/rooms/")) {
+        const room = byType("HotelRoom");
+        expect(room?.containedInPlace).toEqual({"@id":villa?.["@id"]});
+        expect(room?.occupancy.maxValue).toBe(/521|530/.test(page.pathname) ? 2 : 4);
+        expect(page.image).toContain("/Room/" + room?.identifier + "/");
+        expect(room).not.toHaveProperty("floorLevel");
+        expect(room).not.toHaveProperty("bed");
+        titles.add(page.title);
+      }
+      if (page.pathname.includes("/news/")) {
+        expect(byType("Article")?.mainEntityOfPage).toEqual({"@id":byType("WebPage")?.["@id"]});
+      }
+      if (page.pathname.endsWith("/privacy")) expect(page.body).toContain("Umami Cloud");
+      if (page.pathname.endsWith("/stay/whole-house")) {
+        expect(page.body.match(/<details\b/g)).toHaveLength(9);
+        expect(page.body).toContain("15:00");
+        expect(page.body).toContain("11:00");
+      }
+    }
+    expect(titles.size).toBe(20);
+  });
+
   it.each([
     ["", "詢問這間房的空房", "最多 2 人", "最多 4 人", "無浴缸"],
     ["/en", "Ask about this room’s availability", "Up to 2 guests", "Up to 4 guests", "no bathtub"],

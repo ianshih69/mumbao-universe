@@ -4,19 +4,9 @@ import { Link, useRoute } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { getNewsBySlug, type NewsItem } from "@/data/news";
+import { getNewsBySlug } from "@/data/news";
 
 const siteOrigin = "https://www.mumbao.tw";
-const newsArticleJsonLdId = "news-article-json-ld";
-const newsArticleSlugs = new Set([
-  "mumbao-universe-goes-global",
-  "private-event-and-production-venue",
-  "mumbao-ip-copyright",
-  "mumbao-line-stickers-coming-soon",
-  "mumbao-goods-coming-soon",
-  "stime-villa-website-updates",
-  "mumbao-universe-starry-fashion-exhibition-2026",
-]);
 const unframedNewsSlugs = new Set([
   "mumbao-universe-goes-global",
   "mumbao-ip-copyright",
@@ -92,45 +82,6 @@ function getAbsoluteUrl(path: string) {
   return new URL(path, `${siteOrigin}/`).href;
 }
 
-function removeNewsArticleJsonLd() {
-  document.getElementById(newsArticleJsonLdId)?.remove();
-}
-
-function upsertNewsArticleJsonLd(news: NewsItem, canonicalUrl: string) {
-  let script = document.getElementById(newsArticleJsonLdId) as HTMLScriptElement | null;
-
-  if (!script) {
-    script = document.createElement("script");
-    script.id = newsArticleJsonLdId;
-    script.type = "application/ld+json";
-    document.head.appendChild(script);
-  }
-
-  script.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: news.title,
-    description: news.seoDescription ?? news.excerpt,
-    image: getAbsoluteUrl(news.image),
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonicalUrl,
-    },
-    author: {
-      "@type": "Organization",
-      name: "慢慢蒔光 STime Villa",
-      url: `${siteOrigin}/`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "慢慢蒔光 STime Villa",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteOrigin}/images/logo.webp`,
-      },
-    },
-  });
-}
 
 export default function NewsDetail() {
   const [, params] = useRoute("/news/:slug");
@@ -144,7 +95,7 @@ export default function NewsDetail() {
       const content = document.head.querySelector<HTMLMetaElement>(selector)?.content;
       setMetaContent(selector, imageUrl);
       // A direct prerendered visit already contains this article's image.
-      return { selector, content: content === imageUrl ? "/images/Hero.webp" : content };
+      return { selector, content: content === imageUrl ? "/images/Main/STime.JPG" : content };
     });
     return () => previous.forEach(({ selector, content }) => {
       if (content === undefined) removeMetaElements(selector);
@@ -166,7 +117,6 @@ export default function NewsDetail() {
       removeCanonicalUrl();
       removeMetaElements("meta[property=\"og:url\"]");
       removeMetaElements("meta[property=\"twitter:url\"]");
-      removeNewsArticleJsonLd();
       return;
     }
 
@@ -186,11 +136,6 @@ export default function NewsDetail() {
 
     removeMetaElements("meta[name=\"robots\"]");
 
-    if (newsArticleSlugs.has(news.slug)) {
-      upsertNewsArticleJsonLd(news, canonicalUrl);
-    } else {
-      removeNewsArticleJsonLd();
-    }
   }, [news]);
 
   if (!news) {

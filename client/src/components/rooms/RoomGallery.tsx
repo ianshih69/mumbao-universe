@@ -3,11 +3,20 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import * as Dialog from "@radix-ui/react-dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { thumbnailSources } from "@/lib/thumbnailSources";
 import { RoomGalleryLightbox } from "./RoomGalleryLightbox";
 import "./RoomGallery.css";
 
 export type RoomGalleryImage = { src: string; alt: string; width: number; height: number };
 type Props = { images: readonly RoomGalleryImage[]; roomName: string; lightboxTheme?: "dark" | "cream" };
+
+// Match the mobile cover and its thumbnail to avoid fetching the original twice
+// at different resolutions. The desktop gallery and lightbox keep the originals.
+function MobileCover({ image }: { image: RoomGalleryImage }) {
+  const { srcSet } = thumbnailSources(image.src, "100vw");
+  return srcSet ? <source media="(max-width: 767px)" sizes="calc(100vw - 40px)"
+    srcSet={`${srcSet}, ${image.src} ${image.width}w`} /> : null;
+}
 
 export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props) {
   const [selected, setSelected] = useState(0);
@@ -64,9 +73,12 @@ export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props)
           <Dialog.Trigger asChild>
             <button type="button" className="room-gallery-mainButton" aria-label={`放大照片：${active.alt}`}
               {...swipeProps} onClick={event => { if (swiped.current) { event.preventDefault(); swiped.current = false; } }}>
-              <img key={active.src} src={active.src} alt={active.alt} width={active.width} height={active.height}
-                className="room-gallery-mainImage" loading={selected === 0 ? "eager" : "lazy"}
-                fetchPriority={selected === 0 ? "high" : "auto"} decoding="async" draggable={false} />
+              <picture key={active.src} className="contents">
+                <MobileCover image={active} />
+                <img src={active.src} alt={active.alt} width={active.width} height={active.height}
+                  className="room-gallery-mainImage" loading={selected === 0 ? "eager" : "lazy"}
+                  fetchPriority={selected === 0 ? "high" : "auto"} decoding="async" draggable={false} />
+              </picture>
             </button>
           </Dialog.Trigger>
           <button type="button" className={`room-gallery-arrow room-gallery-previous`} aria-label="上一張照片" title="上一張照片" onClick={() => select(selected - 1)}>
@@ -88,8 +100,13 @@ export function RoomGallery({ images, roomName, lightboxTheme = "dark" }: Props)
                 <div className="room-gallery-thumbnailSlide" key={image.src}>
                   <button type="button" className="room-gallery-thumbnail" aria-label={`第 ${index + 1} 張：${image.alt}`}
                     aria-pressed={selected === index} onClick={() => select(index)} onFocus={() => thumbs?.scrollTo(index)}>
-                    {visibleThumbs.includes(index) && <img src={image.src} alt={image.alt} width={image.width} height={image.height}
-                      loading="lazy" decoding="async" draggable={false} />}
+                    {visibleThumbs.includes(index) && (
+                      <picture className="contents">
+                        <MobileCover image={image} />
+                        <img src={image.src} alt={image.alt} width={image.width} height={image.height}
+                          loading="lazy" fetchPriority="low" decoding="async" draggable={false} />
+                      </picture>
+                    )}
                   </button>
                 </div>
               ))}

@@ -62,6 +62,11 @@ describe("RoomGallery initial output", () => {
   it("prioritizes only S521-3, reserves its real dimensions and starts at 1 / 12", () => {
     const html = render(), images = elements(html, "img");
     expect(images[0]).toMatchObject({ src: s521Gallery[0].src, width: "2196", height: "2896", loading: "eager", fetchpriority: "high", decoding: "async" });
+    const mobile = elements(html, "source");
+    expect(mobile).toHaveLength(2);
+    expect(mobile[0]).toEqual(mobile[1]);
+    expect(mobile[0].srcset).toContain("/images/thumbs/S521-3-800.webp 800w");
+    expect(mobile[0].srcset).toContain(s521Gallery[0].src + " 2196w");
     expect(images.filter(image => image.loading === "eager")).toHaveLength(1);
     expect(html).toContain("1 / 12");
   });
@@ -201,7 +206,7 @@ describe("S530 gallery integration", () => {
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "雲間 S530｜ROOM S530｜慢慢蒔光 STime Villa",
+      title: "雲間 S530｜宜蘭員山 2 人房・處女 × 射手｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-530-nuanjin",
     });
   });
@@ -253,7 +258,7 @@ describe("S360 gallery integration", () => {
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "畫雲 S360｜ROOM S360｜慢慢蒔光 STime Villa",
+      title: "畫雲 S360｜宜蘭員山 4 人房・天蠍 × 雙魚｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-360-senguang",
     });
   });
@@ -322,7 +327,7 @@ describe("S888 gallery integration", () => {
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "雲容 S888｜ROOM S888｜慢慢蒔光 STime Villa",
+      title: "雲容 S888｜宜蘭員山 4 人房・天秤 × 金牛｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-888-xinghuo",
     });
   });

@@ -160,6 +160,11 @@ export default function Facilities() {
           </section>)}
           <div className={styles.closing}>
             <Reveal className={styles.container}><p className={styles.closingQuote} data-approved-copy>{copy.closing}</p></Reveal>
+            <nav className="mt-6 flex flex-wrap justify-center gap-x-6 px-5 text-base text-[#76553b]">
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/stay/whole-house#dogs">攜犬費用</a>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/stay/whole-house#children">不佔床兒童費用</a>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/stay-guide">入住須知</a>
+            </nav>
           </div>
         </article>
       </main>

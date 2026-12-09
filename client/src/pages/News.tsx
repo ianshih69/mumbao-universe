@@ -166,6 +166,17 @@ export default function NewsPage() {
             ))}
           </div>
 
+          {currentPage === 1 && sortedNewsItems.length > newsItemsPerPage && (
+            <section className="mx-auto mt-12 max-w-6xl border-t border-[#ded1c1] pt-6">
+              <h2 className="mb-3 text-lg">更多消息</h2>
+              {sortedNewsItems.slice(newsItemsPerPage).map(item => (
+                <Link key={item.slug} href={`/news/${item.slug}`}
+                  className="block py-3 text-[#76553b] underline underline-offset-4">
+                  {item.title}
+                </Link>
+              ))}
+            </section>
+          )}
           <nav
             aria-label="最新消息分頁"
             className="mx-auto mt-12 flex max-w-6xl items-center justify-center gap-6 text-[13px] uppercase tracking-[0.18em] text-[#8a7667] md:mt-14 md:text-sm"

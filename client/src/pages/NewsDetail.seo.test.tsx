@@ -119,7 +119,7 @@ describe("News detail metadata transitions", () => {
     expectNotFoundMetadata();
   });
 
-  it.each(["/images/Hero.webp", "https://www.mumbao.tw/images/News/News-8.jpg"])(
+  it.each(["/images/Main/STime.JPG", "https://www.mumbao.tw/images/News/News-8.jpg"])(
     "uses News-8 social images without leaking into old articles from %s", (initialImage) => {
       for (const prefix of ["og", "twitter"]) {
         const meta = headDocument.createElement("meta");
@@ -136,7 +136,7 @@ describe("News detail metadata transitions", () => {
       visit("mumbao-ip-copyright");
       for (const prefix of ["og", "twitter"]) {
         expect(headDocument.head.querySelector(`meta[property="${prefix}:image"]`)?.content)
-          .toBe("/images/Hero.webp");
+          .toBe("/images/Main/STime.JPG");
       }
     },
   );
@@ -159,10 +159,8 @@ describe("News detail metadata transitions", () => {
     for (const slug of ["mumbao-ip-copyright", target, "private-event-and-production-venue"]) {
       visit(slug);
       expectArticleMetadata(slug);
-      const jsonLd = headDocument.getElementById("news-article-json-ld");
-      if (slug === target) expect(jsonLd).toBeNull();
-      else expect(JSON.parse(jsonLd!.textContent).mainEntityOfPage["@id"])
-        .toBe(`https://www.mumbao.tw/news/${slug}`);
+      // JSON-LD is now rendered by the shared locale-aware metadata layer.
+      expect(headDocument.getElementById("news-article-json-ld")).toBeNull();
     }
   });
 });

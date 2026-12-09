@@ -1,4 +1,5 @@
-import { contact, contactSocialLinks, internationalPhone } from "@/data/contact";
+import { contact, contactSocialLinks, internationalPhone, roomInquiryLinks } from "@/data/contact";
+import { getRoomBySlug, roomContactPath, roomFromSearch } from "@/data/rooms";
 import { languageFor, localizedPath, unprefixed } from "@/i18n/locale";
 
 const pages = new Map([
@@ -15,30 +16,36 @@ type Click = {
   page: string;
   source: string;
   placement: string;
+  room?: string;
 };
 type TrackerSite = { website: string; hostname: string };
 type Tracker = { track: (build: (site: TrackerSite) => object) => unknown };
 
 export function inquiryClick(link: HTMLAnchorElement, url: URL, from: unknown): Click | null {
   const language = languageFor(url.pathname);
-  const page = pages.get(unprefixed(url.pathname).replace(/\/$/, "") || "/");
+  const path = unprefixed(url.pathname).replace(/\/$/, "") || "/";
+  const detail = path.startsWith("/rooms/") ? getRoomBySlug(path.slice("/rooms/".length)) : undefined;
+  const page = detail ? "room" : pages.get(path);
   if (!page) return null;
+  const room = page === "contact" ? roomFromSearch(url.search) : detail;
+  const destination = detail ? roomContactPath(detail) : "/contact";
   const href = link.href;
   let event: EventName;
-  if (href === url.origin + localizedPath("/contact", language) && page !== "contact" && link.closest("main")) {
+  if (href === url.origin + localizedPath(destination, language) && page !== "contact" && link.closest("main")) {
     event = "inquiry_click";
-  } else if (href === line) {
+  } else if (href === line || (room && page === "contact" && href === roomInquiryLinks(room, language).line)) {
     event = "line_click";
   } else if (href === contact.phoneHref || href === internationalPhone.phoneHref) {
     event = "phone_click";
   } else return null;
 
   // Attribution is scoped to the contact history entry, not a persistent visitor ID.
-  const source = page !== "contact" ? page :
+  const source = room ? "room" : page !== "contact" ? page :
     typeof from === "string" && ["home", "villa", "venue"].includes(from) ? from : "direct";
-  const placement = link.closest("footer") ? "footer" : link.closest("main") ?
+  const placement = detail && event === "inquiry_click" ? "room_summary" :
+    link.closest("footer") ? "footer" : link.closest("main") ?
     (link.closest("nav") ? "social" : "content") : "navigation";
-  return { event, language, page, source, placement };
+  return { event, language, page, source, placement, ...(room && { room: room.roomNumber }) };
 }
 
 export function installInquiryAnalytics(script?: HTMLScriptElement) {

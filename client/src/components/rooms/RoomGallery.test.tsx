@@ -13,6 +13,7 @@ import { s360Gallery } from "@/data/s360Gallery";
 import { s530Gallery } from "@/data/s530Gallery";
 import { s666Gallery } from "@/data/s666Gallery";
 import { rooms } from "@/data/rooms";
+import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { RoomGallery } from "./RoomGallery";
 import RoomDetail from "@/pages/RoomDetail";
 import RoomsPage from "@/pages/Rooms";
@@ -82,6 +83,12 @@ describe("RoomGallery initial output", () => {
 });
 
 describe("Room detail isolation", () => {
+  it.each(rooms)("retains the approved stay terms exactly once in $roomNumber", room => {
+    const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
+    for (const policy of [roomCapacityPolicy, sharedBedPolicy, dogStayPolicy]) {
+      expect(html.split(policy)).toHaveLength(2);
+    }
+  });
   it("replaces only the S521 detail image, before the unchanged story", () => {
     const room = rooms.find(room => room.roomNumber === "S521")!;
     const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
@@ -94,7 +101,6 @@ describe("Room detail isolation", () => {
     expect(room.image).toBe(s521Gallery[0].src);
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
   });
   it.each(rooms.filter(room => !["S521", "S888", "S360", "S530"].includes(room.roomNumber)))("preserves $roomNumber story and existing notices", room => {
@@ -180,7 +186,7 @@ describe("S530 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s530Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story without the entire white notice", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S530")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-530-nuanjin"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-530-nuanjin");
@@ -193,7 +199,6 @@ describe("S530 gallery integration", () => {
     expect(html.indexOf(s530Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
       title: "雲間 S530｜ROOM S530｜慢慢蒔光 STime Villa",
@@ -233,7 +238,7 @@ describe("S360 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s360Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story without the entire white notice", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S360")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-360-senguang"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-360-senguang");
@@ -246,7 +251,6 @@ describe("S360 gallery integration", () => {
     expect(html.indexOf(s360Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
       title: "畫雲 S360｜ROOM S360｜慢慢蒔光 STime Villa",
@@ -303,7 +307,7 @@ describe("S888 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s888Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story, removing the entire notice only for gallery rooms", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S888")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-888-xinghuo"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-888-xinghuo");
@@ -316,7 +320,6 @@ describe("S888 gallery integration", () => {
     expect(html.indexOf(s888Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
       title: "雲容 S888｜ROOM S888｜慢慢蒔光 STime Villa",

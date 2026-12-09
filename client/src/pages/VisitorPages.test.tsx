@@ -24,6 +24,25 @@ function collect(node: any, attribute: string, result: any[] = []) {
 
 describe("owner-approved visitor pages", () => {
   it.each([
+    ["", "詢問這間房的空房", "最多 2 人", "最多 4 人", "無浴缸"],
+    ["/en", "Ask about this room’s availability", "Up to 2 guests", "Up to 4 guests", "no bathtub"],
+    ["/ja", "この客室の空室状況を問い合わせる", "定員2名", "定員4名", "シャワーのみ"],
+    ["/ko", "이 객실의 예약 가능 여부 문의", "최대 2명", "최대 4명", "욕조 없음"],
+  ])("renders the room facts and one room-specific inquiry link for '%s'", (prefix, action, two, four, bath) => {
+    const details = pages.filter(page => page.pathname.startsWith(prefix + "/rooms/"));
+    expect(details).toHaveLength(5);
+    for (const { pathname, body } of details) {
+      const number = pathname.match(/room-(\d+)-/)![1];
+      const page = parseFragment(body);
+      const links = collect(page, "href").filter(node => text(node).trim() === action);
+      expect(links).toHaveLength(1);
+      expect(links[0].attrs).toContainEqual({name:"href", value:prefix + "/contact?room=S" + number});
+      expect(text(page)).toContain(["521", "530"].includes(number) ? two : four);
+      expect(text(page)).toContain(bath);
+    }
+  });
+
+  it.each([
     ["", "詢問空房", "查看包棟住宿詳情"],
     ["/en", "Ask about availability", "Explore whole-villa stays"],
     ["/ja", "空室状況を問い合わせる", "一棟貸しの詳細を見る"],

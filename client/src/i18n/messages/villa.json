@@ -1,4 +1,79 @@
 {
+  "客房規格": [
+    "Room details",
+    "客室情報",
+    "객실 정보"
+  ],
+  "最多 2 人": [
+    "Up to 2 guests",
+    "定員2名",
+    "최대 2명"
+  ],
+  "最多 4 人": [
+    "Up to 4 guests",
+    "定員4名",
+    "최대 4명"
+  ],
+  "實拍：1 張床": [
+    "1 bed as pictured",
+    "ベッド1台（写真）",
+    "사진 속 침대 1개"
+  ],
+  "實拍：2 張床": [
+    "2 beds as pictured",
+    "ベッド2台（写真）",
+    "사진 속 침대 2개"
+  ],
+  "窗邊休憩椅與腳凳": [
+    "Window-side armchair with a footstool",
+    "窓辺のアームチェアとオットマン",
+    "창가 안락의자와 발 받침대"
+  ],
+  "並排雙床與圓鏡梳妝台": [
+    "Side-by-side beds and a dressing table with a round mirror",
+    "並んだベッドと丸い鏡のドレッサー",
+    "나란히 놓인 침대와 원형 거울 화장대"
+  ],
+  "沙發休憩區與閱讀推車": [
+    "Sofa nook and a rolling book cart",
+    "ソファコーナーと本を置いたワゴン",
+    "소파가 있는 휴식 공간과 이동식 책꽂이"
+  ],
+  "百葉窗與圓鏡梳妝台": [
+    "Window blinds and a dressing table with a round mirror",
+    "ブラインドと丸い鏡のドレッサー",
+    "블라인드와 원형 거울 화장대"
+  ],
+  "拱形梳妝區與床邊小圓桌": [
+    "Arched dressing nook and a round bedside table",
+    "アーチ型のドレッサースペースと丸いナイトテーブル",
+    "아치형 화장대 공간과 침대 옆 원형 테이블"
+  ],
+  "獨立衛浴，設淋浴、無浴缸": [
+    "Private bathroom with shower, no bathtub",
+    "専用バスルーム（シャワーのみ）",
+    "전용 욕실 (샤워 시설, 욕조 없음)"
+  ],
+  "冷暖氣、電視、免費 Wi-Fi、熱水壺": [
+    "Heating and air conditioning, TV, free Wi-Fi and an electric kettle",
+    "冷暖房、テレビ、無料Wi-Fi、電気ケトル",
+    "냉난방, TV, 무료 Wi-Fi, 전기 주전자"
+  ],
+  "詢問這間房的空房": [
+    "Ask about this room’s availability",
+    "この客室の空室状況を問い合わせる",
+    "이 객실의 예약 가능 여부 문의"
+  ],
+  "詢問空房時，請告訴我們入住及退房日期、同行人數與孩子的年齡。來電時請告知房號。": [
+    "Please share your check-in and check-out dates, party size and the ages of any children. If you call, please mention the room number.",
+    "チェックイン・チェックアウト日、ご宿泊人数、お子様の年齢をお知らせください。お電話の際は客室番号もお伝えください。",
+    "체크인 및 체크아웃 날짜, 투숙 인원과 동반 아동의 나이를 알려 주세요. 전화로 문의하실 때는 객실 번호도 말씀해 주세요."
+  ],
+  "您好，想詢問 {0} 的空房情況。": [
+    "Hello, could I check availability for room {0}?",
+    "こんにちは。客室 {0} の空室状況を教えていただけますか。",
+    "안녕하세요. {0} 객실의 예약 가능 여부를 문의드립니다."
+  ],
   "房間實拍": [
     "Room photos",
     "客室写真",

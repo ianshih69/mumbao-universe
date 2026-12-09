@@ -1,11 +1,11 @@
 /** @jsxImportSource @/i18n */
 import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { useEffect } from "react";
-import { useRoute } from "wouter";
-import { ArrowLeft } from "lucide-react";
+import { Link, useRoute } from "wouter";
+import { ArrowLeft, ArrowRight, Bed, ShowerHead, Users, Tv, Armchair } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { getRoomBySlug } from "@/data/rooms";
+import { getRoomBySlug, roomContactPath, type RoomDetailContent } from "@/data/rooms";
 import { getRoomSeo } from "@/lib/publicPageSeo";
 import { RoomGallery } from "@/components/rooms/RoomGallery";
 import { s521Gallery } from "@/data/s521Gallery";
@@ -102,6 +102,31 @@ function removeNewsArticleJsonLd() {
   document.getElementById("news-article-json-ld")?.remove();
 }
 
+function RoomSummary({ room }: { room: RoomDetailContent }) {
+  const facts = [
+    { icon: Users, text: room.capacity === 2 ? "最多 2 人" : "最多 4 人" },
+    { icon: Bed, text: room.bedsInPhotos === 1 ? "實拍：1 張床" : "實拍：2 張床" },
+    { icon: Armchair, text: room.feature },
+    { icon: ShowerHead, text: "獨立衛浴，設淋浴、無浴缸" },
+    { icon: Tv, text: "冷暖氣、電視、免費 Wi-Fi、熱水壺" },
+  ];
+  return (
+    <section aria-label="客房規格" className="room-facts mx-auto flex w-full max-w-xl flex-col gap-4 lg:max-w-sm lg:gap-5">
+      <ul className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-[#dfd4c8] py-4 text-[15px] leading-6 text-[#584638] sm:text-base lg:gap-y-4 lg:py-6">
+        {facts.map(({ icon: Icon, text }, index) => (
+          <li key={text} className={`flex items-start gap-2.5 ${index > 1 ? "col-span-2" : ""}`}>
+            <Icon aria-hidden="true" size={19} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#976b47]" />
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+      <Link href={roomContactPath(room)} className="flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#795138] px-4 py-3 text-center font-medium text-[#fffaf2] transition-colors hover:bg-[#633f2a]">
+        詢問這間房的空房 <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
+      </Link>
+    </section>
+  );
+}
+
 export default function RoomDetail() {
   const [, params] = useRoute("/rooms/:slug");
   const room = getRoomBySlug(params?.slug || "");
@@ -175,53 +200,57 @@ export default function RoomDetail() {
 
       <main className="px-5 pb-20 pt-28 md:px-8 md:pb-28 md:pt-36">
         <article className="mx-auto max-w-6xl">
-          <header className="mx-auto max-w-4xl text-center">
-            <span className="block text-xs font-medium uppercase tracking-[0.34em] text-[#a57652]">
-              ROOM {room.roomNumber}
-            </span>
-            <h1 className="mt-5 flex flex-wrap items-center justify-center gap-y-2 text-4xl font-light leading-tight tracking-wide text-[#3d332b] md:text-5xl">
-              {room.zodiacIcons && room.zodiacIcons.length > 0 && (
-                <span
-                  className={`mr-3.5 inline-flex items-center overflow-visible md:mr-4 ${
-                    hasZodiacPair(room.zodiacIcons, "Gemini", "Aquarius")
-                      ? "gap-[18px] md:gap-6"
-                      : hasZodiacPair(room.zodiacIcons, "Scorpio", "Pisces")
-                      ? "gap-[18px] md:gap-6"
-                      : "gap-3.5 md:gap-4"
-                  }`}
-                >
-                  {room.zodiacIcons.map((icon) => (
-                    <img
-                      key={icon.src}
-                      src={icon.src}
-                      alt={icon.alt}
-                      className="h-[clamp(46px,5.5vw,76px)] w-[clamp(46px,5.5vw,76px)] shrink-0 object-contain"
-                      style={{
-                        transform: `scale(${getZodiacIconScale(icon.src)})`,
-                        transformOrigin: "center",
-                      }}
-                      loading="lazy"
-                    />
-                  ))}
-                </span>
-              )}
-              <span>{room.name}</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-9 text-[#75685d] md:text-xl">
-              {room.subtitle}
-            </p>
-          </header>
+          <div className="room-overview">
+            <header className="mx-auto max-w-4xl text-center lg:self-end">
+              <span className="block text-xs font-medium uppercase tracking-[0.34em] text-[#a57652]">
+                ROOM {room.roomNumber}
+              </span>
+              <h1 className="mt-2 flex flex-wrap items-center justify-center gap-y-2 text-3xl font-light leading-tight text-[#3d332b] md:mt-4 md:text-4xl">
+                {room.zodiacIcons && room.zodiacIcons.length > 0 && (
+                  <span
+                    className={`mr-3.5 inline-flex items-center overflow-visible md:mr-4 ${
+                      hasZodiacPair(room.zodiacIcons, "Gemini", "Aquarius")
+                        ? "gap-[18px] md:gap-6"
+                        : hasZodiacPair(room.zodiacIcons, "Scorpio", "Pisces")
+                        ? "gap-[18px] md:gap-6"
+                        : "gap-3.5 md:gap-4"
+                    }`}
+                  >
+                    {room.zodiacIcons.map((icon) => (
+                      <img
+                        key={icon.src}
+                        src={icon.src}
+                        alt={icon.alt}
+                        className="h-[clamp(46px,5.5vw,76px)] w-[clamp(46px,5.5vw,76px)] shrink-0 object-contain"
+                        style={{
+                          transform: `scale(${getZodiacIconScale(icon.src)})`,
+                          transformOrigin: "center",
+                        }}
+                        loading="lazy"
+                      />
+                    ))}
+                  </span>
+                )}
+                <span>{room.name}</span>
+              </h1>
+              <p className="mx-auto mt-2 max-w-3xl text-base leading-7 text-[#75685d] md:text-lg">
+                {room.subtitle}
+              </p>
+            </header>
 
-          {gallery ? (
-            <RoomGallery key={room.slug} images={gallery} roomName={room.name}
-              lightboxTheme={room.slug === "room-521-yunxin" ? "dark" : "cream"} />
-          ) : <div className="mx-auto mt-12 flex aspect-[4/3] w-full max-w-[920px] items-center justify-center overflow-hidden rounded-[14px] bg-[#fbf7f1] shadow-[0_16px_44px_rgba(90,70,50,0.08)] md:mt-16">
-            <img
-              src={room.image}
-              alt={room.alt}
-              className="block h-full w-full object-cover object-center"
-            />
-          </div>}
+            <RoomSummary room={room} />
+            {gallery ? (
+              <RoomGallery key={room.slug} images={gallery} roomName={room.name}
+                lightboxTheme={room.slug === "room-521-yunxin" ? "dark" : "cream"} />
+            ) : <div className="mx-auto mt-12 flex aspect-[4/3] w-full max-w-[920px] items-center justify-center overflow-hidden rounded-[14px] bg-[#fbf7f1] shadow-[0_16px_44px_rgba(90,70,50,0.08)] md:mt-16">
+              <img
+                src={room.image}
+                alt={room.alt}
+                className="block h-full w-full object-cover object-center"
+              />
+            </div>}
+
+          </div>
 
           <div className="mx-auto mt-14 max-w-3xl space-y-9 md:mt-16">
             <div className="space-y-6 text-base leading-[2.05] text-[#75685d] md:text-lg md:leading-[2.15]">

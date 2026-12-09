@@ -33,6 +33,7 @@ const pages = entries.map(entry => {
   const alts = all("link").filter(n=>attr(n,"hreflang"));
   const bare = route.replace(/^\/(en|ja|ko)(?=\/)/,"");
   const ids = nodes.map(n=>attr(n,"id")).filter(Boolean);
+  check(new Set(ids).size === ids.length, route, "duplicate element id");
   const root = nodes.find(n=>attr(n,"id")==="root");
   const body = content(all("main")[0] || root).replace(/\s+/g," ").trim();
   const headings = nodes.filter(n=>/^h[1-3]$/.test(n.tagName)).map(n=>[n.tagName,content(n).trim()]);

@@ -108,14 +108,22 @@ describe("Room detail isolation", () => {
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
     expect(html).toContain("Back / 回房型介紹");
   });
-  it("uses the mobile catalogue portrait without replacing the desktop gallery cover", () => {
+  it("keeps the original S521 cover and responsive thumbnail on both layouts", () => {
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-521-yunxin"><RoomDetail /></Router>);
     const sources = elements(html, "source");
-    expect(sources[0]).toMatchObject({ media: "(max-width: 767px)", srcset: s521Gallery[1].src });
-    expect(elements(html, "img").find(img => img.loading === "eager")?.src).toBe(s521Gallery[0].src);
+    expect(sources[0]).toMatchObject({ media: "(max-width: 767px)", sizes: "calc(100vw - 40px)" });
+    expect(sources[0].srcset).toContain("S521-3-800.webp");
     expect(sources[1].srcset).toBe(sources[0].srcset);
-    expect(sources[2].srcset).toContain("S521-3-800.webp");
-    expect(elements(html, "h1")[0]["aria-label"]).toBe("雲心 S521");
+    expect(elements(html, "img").find(img => img.loading === "eager")?.src).toBe(s521Gallery[0].src);
+  });
+  it.each(rooms)("keeps the original heading, album, quiet inquiry and story order for $roomNumber", room => {
+    const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
+    expect(elements(heading, "img").map(image => image.src)).toEqual(room.zodiacIcons?.map(icon => icon.src));
+    expect(heading).toContain(room.name);
+    const order = [heading, room.subtitle, "room-gallery-stage", "room-gallery-thumbnailRow", "room-facts", room.intro[0]]
+      .map(part => html.indexOf(part, html.indexOf("<main")));
+    expect(order.every((position, i) => position > (order[i - 1] ?? -1))).toBe(true);
   });
   it.each(rooms.filter(room => !["S521", "S888", "S360", "S530"].includes(room.roomNumber)))("preserves $roomNumber story and existing notices", room => {
     const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);

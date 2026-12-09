@@ -13,10 +13,6 @@ import { s888Gallery } from "@/data/s888Gallery";
 import { s360Gallery } from "@/data/s360Gallery";
 import { s530Gallery } from "@/data/s530Gallery";
 import { s666Gallery } from "@/data/s666Gallery";
-import "./RoomDetail.css";
-
-// The mobile catalogue opens with the sunset portrait; keep all twelve originals.
-const s521Mobile = [s521Gallery[1], s521Gallery[0], ...s521Gallery.slice(2)];
 
 const sharedNotice = [
   "房型設備、入住人數、床型與實際配置，請以訂房頁與現場安排為準。",
@@ -43,6 +39,16 @@ function getZodiacIconScale(src: string) {
   return match ? zodiacIconScale[match] : 1;
 }
 
+function hasZodiacPair(
+  icons: Array<{ src: string }> | undefined,
+  first: string,
+  second: string,
+) {
+  if (!icons) return false;
+
+  return icons.some((icon) => icon.src.includes(`/${first}`))
+    && icons.some((icon) => icon.src.includes(`/${second}`));
+}
 
 function setMetaContent(selector: string, content: string) {
   const meta = document.head.querySelector<HTMLMetaElement>(selector);
@@ -98,13 +104,13 @@ function removeNewsArticleJsonLd() {
 
 function RoomSummary({ room }: { room: RoomDetailContent }) {
   return (
-    <section aria-label="客房規格" className="room-facts">
-      <p>
-        <BedDouble aria-hidden="true" size={19} strokeWidth={1.35} className="shrink-0 text-[#976b47]" />
+    <section aria-label="客房規格" className="room-facts mt-6 flex flex-col items-center gap-1 text-center text-sm leading-6 text-[#75685d] md:flex-row md:justify-center md:gap-8 md:text-base">
+      <p className="inline-flex items-center gap-2">
+        <BedDouble aria-hidden="true" size={18} strokeWidth={1.35} className="shrink-0 text-[#a57652]" />
         <span>{room.capacity === 2 ? "雙人房" : "四人房"}｜{room.standardDoubleBeds === 1 ? "1 張標準雙人床" : "2 張標準雙人床"}</span>
       </p>
-      <Link href={roomContactPath(room)}>
-        詢問這間房的空房 <ArrowRight aria-hidden="true" size={22} strokeWidth={1.15} />
+      <Link href={roomContactPath(room)} className="inline-flex min-h-11 items-center gap-2 text-[#855b3c] underline decoration-[#c9aa8e] underline-offset-4 transition-colors hover:text-[#5e402c]">
+        詢問這間房的空房 <ArrowRight aria-hidden="true" size={17} strokeWidth={1.35} className="shrink-0" />
       </Link>
     </section>
   );
@@ -181,42 +187,59 @@ export default function RoomDetail() {
     <div className="min-h-screen-safe bg-[#fbf8f2] font-serif text-[#3d332b] selection:bg-[#c58a54] selection:text-white">
       <Header />
 
-      <main className="room-detail pb-20 md:pb-28">
-        <article>
-          <div className="room-overview" data-landscape={gallery && gallery[0].width > gallery[0].height}>
-            <header className="room-heading">
-              <span className="room-number">ROOM {room.roomNumber}</span>
-              <h1 lang="zh-TW" aria-label={room.name}>
-                {room.name.replace(" " + room.roomNumber, "")}
-                <span className="sr-only">{` ${room.roomNumber}`}</span>
-              </h1>
-              <span className="room-pair">
-                {room.zodiacIcons?.map(icon => (
-                  <img
-                    key={icon.src}
-                    src={icon.src}
-                    alt={icon.alt}
-                    style={{ transform: `scale(${getZodiacIconScale(icon.src)})` }}
-                  />
-                ))}
-              </span>
-              <p className="room-stars">{room.subtitle}</p>
-            </header>
-            {gallery ? (
-              <RoomGallery key={room.slug} images={gallery} roomName={room.name}
-                mobileImages={gallery === s521Gallery ? s521Mobile : undefined}
-                lightboxTheme={room.slug === "room-521-yunxin" ? "dark" : "cream"} />
-            ) : <div className="mx-auto mt-12 flex aspect-[4/3] w-full max-w-[920px] items-center justify-center overflow-hidden rounded-[14px] bg-[#fbf7f1] shadow-[0_16px_44px_rgba(90,70,50,0.08)] md:mt-16">
-              <img
-                src={room.image}
-                alt={room.alt}
-                className="block h-full w-full object-cover object-center"
-              />
-            </div>}
-            <RoomSummary room={room} />
-          </div>
+      <main className="px-5 pb-20 pt-28 md:px-8 md:pb-28 md:pt-36">
+        <article className="mx-auto max-w-6xl">
+          <header className="mx-auto max-w-4xl text-center">
+            <span className="block text-xs font-medium uppercase tracking-[0.34em] text-[#a57652]">
+              ROOM {room.roomNumber}
+            </span>
+            <h1 className="mt-5 flex flex-wrap items-center justify-center gap-y-2 text-4xl font-light leading-tight tracking-wide text-[#3d332b] md:text-5xl">
+              {room.zodiacIcons && room.zodiacIcons.length > 0 && (
+                <span
+                  className={`mr-3.5 inline-flex items-center overflow-visible md:mr-4 ${
+                    hasZodiacPair(room.zodiacIcons, "Gemini", "Aquarius")
+                      ? "gap-[18px] md:gap-6"
+                      : hasZodiacPair(room.zodiacIcons, "Scorpio", "Pisces")
+                      ? "gap-[18px] md:gap-6"
+                      : "gap-3.5 md:gap-4"
+                  }`}
+                >
+                  {room.zodiacIcons.map((icon) => (
+                    <img
+                      key={icon.src}
+                      src={icon.src}
+                      alt={icon.alt}
+                      className="h-[clamp(46px,5.5vw,76px)] w-[clamp(46px,5.5vw,76px)] shrink-0 object-contain"
+                      style={{
+                        transform: `scale(${getZodiacIconScale(icon.src)})`,
+                        transformOrigin: "center",
+                      }}
+                      loading="lazy"
+                    />
+                  ))}
+                </span>
+              )}
+              <span>{room.name}</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-9 text-[#75685d] md:text-xl">
+              {room.subtitle}
+            </p>
+          </header>
 
-          <div className="room-story mx-auto max-w-3xl space-y-9">
+          {gallery ? (
+            <RoomGallery key={room.slug} images={gallery} roomName={room.name}
+              lightboxTheme={room.slug === "room-521-yunxin" ? "dark" : "cream"} />
+          ) : <div className="mx-auto mt-12 flex aspect-[4/3] w-full max-w-[920px] items-center justify-center overflow-hidden rounded-[14px] bg-[#fbf7f1] shadow-[0_16px_44px_rgba(90,70,50,0.08)] md:mt-16">
+            <img
+              src={room.image}
+              alt={room.alt}
+              className="block h-full w-full object-cover object-center"
+            />
+          </div>}
+
+          <RoomSummary room={room} />
+
+          <div className="mx-auto mt-7 max-w-3xl space-y-9 md:mt-9">
             <div className="space-y-6 text-base leading-[2.05] text-[#75685d] md:text-lg md:leading-[2.15]">
               {room.intro.map((paragraph) => (
                 <p className="whitespace-pre-line" key={paragraph}>{paragraph}</p>

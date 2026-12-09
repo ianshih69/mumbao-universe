@@ -1,3 +1,5 @@
+import { currentLanguage } from "@/i18n/locale";
+
 export const contact = {
   lineId: "@417rqiuu",
   phone: "0988-098-367",
@@ -5,6 +7,12 @@ export const contact = {
   email: "service@mumbao.tw",
   address: "宜蘭縣員山鄉深洲二路158號",
 };
+
+export const internationalPhone = { phone: "+886 988-098-367", phoneHref: "tel:+886988098367" };
+
+export function contactPhone() {
+  return currentLanguage() === "zh-TW" ? contact : internationalPhone;
+}
 
 // Existing Footer assets and destinations; unconfigured services stay unlinked.
 export const socialLinks = [

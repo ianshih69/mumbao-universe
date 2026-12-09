@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"; // Added AnimatePresenc
 import { useState } from "react"; // Added useState
 import { Link } from "wouter";
 import { newsItems } from "@/data/news";
+import { thumbnailSources } from "@/lib/thumbnailSources";
 
 const homeNewsItems = newsItems.filter(
   (item) => item.slug !== "stime-villa-summer-preview-preparation"
@@ -49,6 +50,9 @@ export function News() {
               <div className="relative mb-4 flex aspect-video items-center justify-center overflow-hidden rounded-none border border-[rgba(120,95,70,0.08)] bg-[#fbf7f1]">
                 <img
                   src={homeNewsItems[0].image}
+                  {...thumbnailSources(homeNewsItems[0].image, "100vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt={homeNewsItems[0].alt}
                   className="block h-full w-full object-contain transition-transform duration-700"
                 />
@@ -81,6 +85,9 @@ export function News() {
                 <div className="flex aspect-video w-32 flex-shrink-0 items-center justify-center overflow-hidden rounded-none border border-[rgba(120,95,70,0.08)] bg-[#fbf7f1]">
                   <img
                     src={item.image}
+                    {...thumbnailSources(item.image, "128px")}
+                    loading="lazy"
+                    decoding="async"
                     alt={item.alt}
                     className="block h-full w-full object-contain transition-transform duration-700"
                   />
@@ -117,6 +124,9 @@ export function News() {
                   <div className="relative mb-6 flex aspect-video w-full max-w-[560px] items-center justify-center overflow-hidden rounded-none border border-[rgba(120,95,70,0.08)] bg-[#fbf7f1]">
                     <img
                       src={activeNews.image}
+                      {...thumbnailSources(activeNews.image, "560px")}
+                      loading="lazy"
+                      decoding="async"
                       alt={activeNews.alt}
                       className="block h-full w-full object-contain transition-transform duration-700"
                     />
@@ -164,6 +174,9 @@ export function News() {
                     <div className="flex aspect-video w-44 flex-shrink-0 items-center justify-center overflow-hidden rounded-none border border-[rgba(120,95,70,0.08)] bg-[#fbf7f1]">
                       <img
                         src={item.image}
+                        {...thumbnailSources(item.image, "176px")}
+                        loading="lazy"
+                        decoding="async"
                         alt={item.alt}
                         className="w-full h-full object-contain transition-transform duration-700"
                       />

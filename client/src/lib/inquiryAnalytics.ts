@@ -1,4 +1,4 @@
-import { contact, contactSocialLinks } from "@/data/contact";
+import { contact, contactSocialLinks, internationalPhone } from "@/data/contact";
 import { languageFor, localizedPath, unprefixed } from "@/i18n/locale";
 
 const pages = new Map([
@@ -16,7 +16,8 @@ type Click = {
   source: string;
   placement: string;
 };
-type Tracker = { track: (name: EventName, fields: Omit<Click, "event">) => unknown };
+type TrackerSite = { website: string; hostname: string };
+type Tracker = { track: (build: (site: TrackerSite) => object) => unknown };
 
 export function inquiryClick(link: HTMLAnchorElement, url: URL, from: unknown): Click | null {
   const language = languageFor(url.pathname);
@@ -28,7 +29,7 @@ export function inquiryClick(link: HTMLAnchorElement, url: URL, from: unknown): 
     event = "inquiry_click";
   } else if (href === line) {
     event = "line_click";
-  } else if (href === contact.phoneHref || href === "tel:+886988098367") {
+  } else if (href === contact.phoneHref || href === internationalPhone.phoneHref) {
     event = "phone_click";
   } else return null;
 
@@ -42,13 +43,18 @@ export function inquiryClick(link: HTMLAnchorElement, url: URL, from: unknown): 
 
 export function installInquiryAnalytics(script?: HTMLScriptElement) {
   const host = window as Window & { dataLayer?: unknown[]; umami?: Tracker };
-  const pending: Click[] = [];
+  // Keep the test label through SPA navigation, never persist it or send the fragment.
+  const tag = location.hash === "#inquiry-qa" ? "inquiry-qa" : "live";
+  type Pending = { click: Click; path: string };
+  const pending: Pending[] = [];
   let loading = !!script;
-  const send = ({event, ...data}: Click) => {
+  const send = ({ click: {event, ...data}, path }: Pending) => {
     try {
-      // One destination per click. Do not forward the URL, query, phone or form data.
+      // Use the validated click-time path, not the SDK's URL, referrer or page title.
       if (host.umami?.track) {
-        void Promise.resolve(host.umami.track(event, data)).catch(() => {});
+        void Promise.resolve(host.umami.track(({ website, hostname }) => ({
+          website, hostname, url: path, name: event, tag, data: { ...data, traffic: tag },
+        }))).catch(() => {});
       } else {
         (host.dataLayer ??= []).push({event, ...data});
       }
@@ -66,8 +72,9 @@ export function installInquiryAnalytics(script?: HTMLScriptElement) {
     if (!link) return;
     const click = inquiryClick(link, new URL(location.href), history.state?.inquiryFrom);
     if (!click) return;
-    if (loading && !host.umami && pending.length < 20) pending.push(click);
-    else send(click);
+    const item = { click, path: location.pathname };
+    if (loading && !host.umami && pending.length < 20) pending.push(item);
+    else send(item);
   };
   // Capture before wouter changes the path. Keyboard and touch also synthesize one click.
   const options = { capture: true };

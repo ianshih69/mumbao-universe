@@ -297,13 +297,23 @@ export default function NewsDetail() {
                     <p key={line} className={index === 0 ? "font-medium text-[#a57652]" : undefined}>{line}</p>
                   ))}
                   {news.slug === "private-event-and-production-venue" && (
-                    <Link
-                      href="/stay/whole-house"
-                      className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline decoration-[#c58a54]/60 underline-offset-4 transition-colors hover:text-[#3d332b]"
-                    >
-                      查看包棟住宿詳情
-                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-3">
+                      <Link
+                        href="/stay/whole-house"
+                        className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline decoration-[#c58a54]/60 underline-offset-4 transition-colors hover:text-[#3d332b]"
+                      >
+                        查看包棟住宿詳情
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                      </Link>
+                      <Link
+                        href="/contact"
+                        state={{ inquiryFrom: "venue" }}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#724d34] px-5 py-2 text-base text-white hover:bg-[#563924]"
+                      >
+                        詢問空房
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                      </Link>
+                    </div>
                   )}
                 </div>
               </section>

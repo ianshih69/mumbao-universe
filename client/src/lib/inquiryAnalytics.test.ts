@@ -1,0 +1,55 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { inquiryClick, installInquiryAnalytics } from "./inquiryAnalytics";
+
+const site = "https://www.mumbao.tw";
+const url = new URL(site + "/ja/contact?line_id=PRIVATE#SECRET");
+const link = (href: string, container = "main") => ({
+  href, closest: (selector: string) => selector === container ? {} : null,
+}) as unknown as HTMLAnchorElement;
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("limits attribution to the intended public routes and CTA, without raw referrers", () => {
+  expect(inquiryClick(link("tel:0988098367"), url, "PRIVATE")).toEqual({
+    event: "phone_click", page: "contact", language: "ja", source: "direct", placement: "content",
+  });
+  const home = new URL(site + "/ja/");
+  expect(inquiryClick(link(site + "/ja/contact", "footer"), home, null)).toBeNull();
+  expect(inquiryClick(link(site + "/en/contact"), home, null)).toBeNull();
+  expect(inquiryClick(link("https://lin.ee/u3JpTa6"), new URL(site + "/admin/chats"), null)).toBeNull();
+  expect(inquiryClick(link("https://lin.ee/other"), url, null)).toBeNull();
+});
+
+it.each(["load", "error"])("delivers once even when clicked during analytics script %s", result => {
+  const host: {umami?: {track: ReturnType<typeof vi.fn>}; dataLayer: unknown[]} = { dataLayer: [] };
+  const doc = new EventTarget();
+  const script = new EventTarget() as HTMLScriptElement;
+  const anchor = link("https://lin.ee/u3JpTa6");
+  class Icon { closest() { return anchor; } }
+  vi.stubGlobal("window", host);
+  vi.stubGlobal("document", doc);
+  vi.stubGlobal("Element", Icon);
+  vi.stubGlobal("history", {state: {inquiryFrom:"villa"}});
+  vi.stubGlobal("location", url);
+  const click = () => {
+    const event = Object.defineProperties(new Event("click"), {target:{value:new Icon()}, button:{value:0}});
+    doc.dispatchEvent(event);
+  };
+  const dispose = installInquiryAnalytics(script);
+  click();
+  expect(host.dataLayer).toHaveLength(0);
+  const track = vi.fn();
+  if (result === "load") host.umami = { track };
+  script.dispatchEvent(new Event(result));
+  click();
+  dispose();
+  click();
+  const data = {page:"contact",source:"villa",language:"ja",placement:"content"};
+  if (result === "load") {
+    expect(track.mock.calls).toEqual([["line_click",data],["line_click",data]]);
+    expect(host.dataLayer).toHaveLength(0);
+  } else {
+    expect(host.dataLayer).toEqual(Array(2).fill({event:"line_click",...data}));
+    expect(track).not.toHaveBeenCalled();
+  }
+});

@@ -45,7 +45,7 @@ export function BookingCTA() {
             size="lg"
             className="mt-12 h-auto min-h-14 max-w-full whitespace-normal rounded-none border border-white bg-transparent px-6 py-4 text-base text-white backdrop-blur-sm transition-colors duration-500 hover:bg-white hover:text-gray-900 sm:px-12 sm:py-5"
           >
-            <Link href="/contact">
+            <Link href="/contact" state={{ inquiryFrom: "home" }}>
               <Calendar aria-hidden="true" />
               詢問空房
             </Link>

@@ -2,7 +2,11 @@
 import { useEffect, type ReactNode } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "wouter";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle, Phone } from "lucide-react";
+import { contact, contactSocialLinks } from "@/data/contact";
+import { s360Gallery } from "@/data/s360Gallery";
+import { s521Gallery } from "@/data/s521Gallery";
+import { bookingGuestRules } from "@/lib/bookings/bookingGuestRules.js";
 import {
   Accordion,
   AccordionContent,
@@ -13,55 +17,61 @@ import { Footer } from "@/components/layout/Footer";
 import { dogStayPolicy, sharedBedPolicy, villaCapacityPolicy } from "@/data/stayGuide";
 
 export const wholeHouseSeoTitle =
-  "宜蘭多人包棟民宿｜10～20人・KTV・烤肉・麻將｜慢慢蒔光 STime Villa";
+  "宜蘭員山包棟民宿｜親子住宿、攜犬費用與房型實拍｜慢慢蒔光 STime Villa";
 export const wholeHouseSeoDescription =
-  "慢慢蒔光 STime Villa 位於宜蘭員山，提供10～20人多人包棟住宿，適合家庭、好友與團體旅行。了解住宿安排、KTV、麻將、烤肉、公共空間、停車與狗狗入住資訊。";
-const officialLineUrl = "https://lin.ee/u3JpTa6";
-
-const groupSizes = ["10 人", "12 人", "14 人", "16 人", "18 人", "20 人"];
+  "在慢慢蒔光 STime Villa 看包棟房間實拍、狗狗體重收費級距與不佔床兒童費用。了解宜蘭員山的歡唱、烤肉、麻將與停車安排，透過官方 LINE 或電話詢問空房。";
+export const villaPhoto = "/images/Main/STime.JPG";
+const officialLineUrl = contactSocialLinks.find(link => link.label === "LINE")!.href;
 
 const roomGallery = [
+  { photo: s521Gallery[0], name: "雲心 S521", layout: "一張床，窗邊留有休憩空間。", slug: "room-521-yunxin" },
+  { photo: s360Gallery[0], name: "畫雲 S360", layout: "兩張床並排，床側設有梳妝台。", slug: "room-360-senguang" },
+];
+
+const dogWeights = ["10 公斤（含）以下", "超過 10 至 20 公斤（含）", "超過 20 公斤"];
+const fees = [
   {
-    src: "/images/whole-house/whole-house-room-01.webp",
-    alt: "慢慢蒔光宜蘭員山包棟住宿主題房空間",
-    className: "lg:row-span-2 lg:aspect-auto",
+    title: "攜犬費用",
+    unit: "每隻每晚",
+    rows: bookingGuestRules.dogFeeTiers.map((tier, i) => ({ label: dogWeights[i], price: tier.unitPrice })),
+    note: "詢房時，請告訴我們狗狗的隻數和每隻的體重。",
   },
   {
-    src: "/images/whole-house/whole-house-room-02.webp",
-    alt: "慢慢蒔光多人住宿房間空間",
-    className: "",
-  },
-  {
-    src: "/images/whole-house/whole-house-room-03.webp",
-    alt: "慢慢蒔光宜蘭員山主題住宿空間",
-    className: "",
+    title: "不佔床兒童",
+    unit: "每位兒童每晚",
+    rows: [
+      { label: "0～3 歲，前 2 位", price: 0 },
+      { label: "0～3 歲，第 3 位起", price: bookingGuestRules.infantFeeUnitPrice },
+      { label: "4～12 歲", price: bookingGuestRules.childFeeUnitPrice },
+    ],
+    note: "不佔床也請登記，並告知每位孩子的年齡。",
   },
 ];
 
 const sharedMoments = [
   {
     title: "KTV",
-    image: "/images/whole-house/whole-house-ktv.webp",
+    image: "/images/public/04-ktv/ktv-1.webp",
     alt: "慢慢蒔光多人包棟歡唱設備",
     description:
       "吃完飯後不用急著散場，一起唱歌、聊天，把晚上的時間繼續留給彼此。",
   },
   {
     title: "麻將",
-    image: "/images/whole-house/whole-house-mahjong.webp",
+    image: "/images/public/05-mahjong/mahjong-1.webp",
     alt: "慢慢蒔光多人包棟麻將空間",
     description: "想坐下來輕鬆玩幾圈，也有適合大家一起使用的麻將空間。",
   },
   {
     title: "烤肉",
-    image: "/images/whole-house/whole-house-bbq.webp",
-    alt: "慢慢蒔光包棟住宿戶外烤肉區",
+    image: "/images/public/pub-1.webp",
+    alt: "慢慢蒔光共用餐桌與廚房",
     description:
       "如有烤肉需求，請於入住前提前告知；實際使用方式依場地、設備與當日規範確認，也可事先詢問食材代訂。",
   },
   {
     title: "公共空間",
-    image: "/images/whole-house/whole-house-living.webp",
+    image: "/images/public/00-cover/living-01.webp",
     alt: "慢慢蒔光包棟住宿共享公共空間",
     description:
       "不只是回房睡覺。客廳、餐廳與公共空間，才是一群人旅行真正一起待得最久的地方。",
@@ -90,7 +100,7 @@ const faqs = [
   {
     question: "慢慢蒔光適合幾人包棟？",
     answer:
-      "目前以 10～20 人多人包棟為主要住宿方式。實際住宿安排會依入住人數與同行組成確認。" + "\n" + villaCapacityPolicy,
+      "標準床位可供 18 位旅客使用。若需加床，請先向管家確認可接待人數與安排。" + "\n" + villaCapacityPolicy,
   },
   {
     question: "有 KTV 嗎？",
@@ -195,80 +205,88 @@ export default function WholeHouse() {
       <Header />
 
       <main>
-        <section className="relative flex min-h-[480px] items-end overflow-hidden bg-[#2f2924] px-5 pb-14 pt-28 text-white md:min-h-[60vh] md:px-8 md:pb-20">
-          <img
-            src="/images/whole-house/whole-house-hero.webp"
-            alt="慢慢蒔光宜蘭員山多人包棟住宿"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[#2f2924]/42" />
-          <div className="relative z-10 mx-auto w-full max-w-6xl">
-            <p className="text-xs font-medium uppercase tracking-[0.38em] text-white/78">
-              WHOLE HOUSE STAY
-            </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-[42px] font-light leading-[1.18] tracking-[0.02em] md:text-[68px]">
-              <span className="block">宜蘭多人包棟</span>
-              <span className="block">一起住進慢慢蒔光</span>
+        <section className="relative flex min-h-[450px] items-end overflow-hidden bg-[#2f2924] px-5 pb-10 pt-32 text-white md:min-h-[62vh] md:px-8 md:pb-16">
+          <img src={villaPhoto} alt="慢慢蒔光宜蘭員山多人包棟住宿" fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30" />
+          <div className="relative mx-auto w-full max-w-6xl">
+            <p className="text-xs font-medium tracking-[0.24em] text-white/90">STIME VILLA · YILAN</p>
+            <h1 className="mt-4 max-w-3xl text-[36px] font-light leading-tight md:text-6xl">
+              宜蘭多人包棟
             </h1>
-            <p className="mt-7 max-w-2xl whitespace-pre-line text-base leading-[2] text-white/86 md:text-xl md:leading-[2.05]">
-              {`10～20 人的家庭旅行、好友聚會與多人住宿，
-從空間、設備到狗狗同行，把旅程留給真正重要的人。`}
+            <p className="mt-3 max-w-xl text-base leading-relaxed md:text-lg">
+              和家人、朋友與狗狗，在員山一起住下來。
             </p>
+            <Link href="/contact" state={{ inquiryFrom: "villa" }}
+              className="mt-6 inline-flex min-h-12 max-w-full items-center gap-4 rounded-md bg-[#fffaf2] px-6 py-3 font-medium text-[#513a29] transition-colors hover:bg-white">
+              詢問空房 <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
+            </Link>
           </div>
         </section>
 
-        <section className="px-5 py-20 md:px-8 md:py-28">
-          <SectionIntro eyebrow="YOUR GROUP" title="你們幾個人？">
-            <p>
-              每一趟包棟旅行的組成都不一樣。慢慢蒔光以 10～20
-              人多人包棟為主要住宿方式，不論奇數或偶數人數，都可以依實際入住人數與同行組成，確認適合的住宿安排。
-            </p>
-          </SectionIntro>
+        <nav aria-label="包棟住宿資訊" className="border-b border-[#e4d6c5] bg-[#fffdf8]">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-center px-3 py-2 text-sm text-[#76553b] lg:flex-row lg:gap-x-10 lg:py-3 lg:text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-2 [&_a:hover]:underline">
+            <div className="flex items-center gap-5 sm:gap-10">
+              <a href="#dogs">攜犬費用</a>
+              <a href="#children">兒童費用</a>
+              <a href="#rooms">房間實拍</a>
+            </div>
+            <div className="flex items-center gap-6 sm:gap-10">
+              <a href={officialLineUrl} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={17} aria-hidden="true" />官方 LINE
+              </a>
+              <a href={contact.phoneHref}><Phone size={16} aria-hidden="true" />{contact.phone}</a>
+            </div>
+          </div>
+        </nav>
 
-          <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-[#e4d6c5] bg-[#e4d6c5] sm:grid-cols-3 lg:grid-cols-6">
-            {groupSizes.map((size) => (
-              <div
-                key={size}
-                className="bg-[#fffdf8] px-4 py-8 text-center transition-colors duration-300 hover:bg-[#f7efe5]"
-              >
-                <p className="font-serif text-[34px] font-light leading-none text-[#3d332b] md:text-[38px]">
-                  {size.replace(" 人", "")}
-                </p>
-                <p className="mt-3 text-xs uppercase tracking-[0.24em] text-[#a57652]">Guests</p>
+        <section className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-20">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+            {fees.map(({ title, unit, rows, note }, i) => (
+              <div key={title} id={i === 0 ? "dogs" : "children"} className="scroll-mt-32">
+                <h2 className="text-2xl font-light md:text-3xl">{title}</h2>
+                <p className="mt-2 text-sm text-[#76553b]">{unit}</p>
+                <dl className="my-4 divide-y divide-[#e4d6c5] border-y border-[#e4d6c5]">
+                  {rows.map(({label, price}) => (
+                    <div key={label} className="flex items-baseline gap-3 py-3 md:justify-between">
+                      <dt>{label}</dt>
+                      <dd className="shrink-0 font-medium tabular-nums text-[#704a2e] max-md:order-first max-md:min-w-20">
+                        {price ? "NT$" + price.toLocaleString("en-US") : "免費"}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-sm leading-7 text-[#75685d]">{note}</p>
               </div>
             ))}
           </div>
+          <Link href="/stay-guide" className="mt-6 inline-flex min-h-11 items-center gap-2 text-[#76553b] underline underline-offset-4">
+            查看入住須知 <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
         </section>
 
-        <section className="bg-[#f6efe6] px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:items-start lg:gap-16">
-            <SectionIntro eyebrow="STAY TOGETHER" title="大家怎麼住？" align="left">
-              <p>
-                一群朋友、幾個家庭，或帶著孩子與長輩一起旅行，需要的住宿方式都不一樣。
-              </p>
-              <p>
-                慢慢蒔光會依實際入住人數與同行組成，協助確認適合的住宿空間與床位安排，讓大家住在一起，也保留各自休息的舒服距離。
-              </p>
-              <Link
-                href="/rooms"
-                className="inline-flex items-center gap-2 pt-4 text-sm font-medium tracking-[0.12em] text-[#9b704e] transition hover:translate-x-1 hover:text-[#c58a54]"
-              >
-                查看主題房型
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+        <section id="rooms" className="scroll-mt-20 bg-[#f6efe6] px-5 py-14 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <SectionIntro eyebrow="STAY TOGETHER" title="包棟房間怎麼安排？" align="left">
+              <p>標準床位可供 18 位旅客使用。若需加床，請先向管家確認可接待人數與安排。</p>
+              <p>以下是館內實拍。包棟不等於每間房都會開放，請告訴我們入住日期、佔床人數及同行孩子的年齡，讓管家確認開房與床位安排。</p>
             </SectionIntro>
-
-            <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr] lg:grid-rows-2">
-              {roomGallery.map((image) => (
-                <WholeHouseImage
-                  key={image.src}
-                  src={image.src}
-                  alt={image.alt}
-                  className={`aspect-[4/5] rounded-[12px] shadow-[0_20px_60px_rgba(90,70,50,0.08)] lg:aspect-[4/3] ${image.className}`}
-                />
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              {roomGallery.map(({ photo, name, layout, slug }) => (
+                <Link key={slug} href={"/rooms/" + slug} className="group block">
+                  <figure>
+                    <WholeHouseImage src={photo.src} alt={photo.alt} className="aspect-[4/3] rounded-lg" />
+                    <figcaption className="mt-4">
+                      <span className="flex items-center gap-3 text-xl">{name}<ArrowRight aria-hidden="true" className="size-4 text-[#76553b] transition-transform group-hover:translate-x-1" /></span>
+                      <span className="mt-2 block leading-7 text-[#69594e]">{layout}</span>
+                    </figcaption>
+                  </figure>
+                </Link>
               ))}
             </div>
+            <Link href="/rooms" className="mt-8 inline-flex min-h-11 items-center gap-2 text-[#76553b] underline underline-offset-4">
+              查看主題房型 <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 
@@ -302,8 +320,8 @@ export default function WholeHouse() {
         <section className="bg-[#fffdf8] px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.58fr_0.42fr] lg:items-center lg:gap-16">
             <WholeHouseImage
-              src="/images/whole-house/whole-house-dog.webp"
-              alt="慢慢蒔光狗狗友善包棟住宿"
+              src="/images/public/11-dog/dog-1.webp"
+              alt="慢慢蒔光狗狗入住用品"
               className="order-1 aspect-[4/3] rounded-[14px] shadow-[0_22px_64px_rgba(90,70,50,0.09)] lg:order-none"
             />
             <div className="order-2 space-y-8 lg:order-none">
@@ -362,8 +380,8 @@ export default function WholeHouse() {
               </div>
             </div>
             <WholeHouseImage
-              src="/images/whole-house/whole-house-family.webp"
-              alt="慢慢蒔光家庭多人包棟住宿空間"
+              src="/images/public/07-child/child-1.webp"
+              alt="慢慢蒔光窗邊的兒童玩具推車"
               className="aspect-[4/5] rounded-[14px] shadow-[0_22px_64px_rgba(90,70,50,0.09)] lg:aspect-[5/6]"
             />
           </div>
@@ -372,8 +390,8 @@ export default function WholeHouse() {
         <section className="bg-[#f6efe6] px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.52fr_0.48fr] lg:items-center lg:gap-16">
             <WholeHouseImage
-              src="/images/whole-house/whole-house-parking.webp"
-              alt="慢慢蒔光館內停車空間"
+              src="/images/Main/STime-mobile.JPG"
+              alt="慢慢蒔光建築外觀與前院"
               className="aspect-[4/3] rounded-[14px] shadow-[0_22px_64px_rgba(90,70,50,0.08)]"
             />
             <SectionIntro
@@ -423,13 +441,13 @@ export default function WholeHouse() {
 
         <section className="relative overflow-hidden px-5 py-24 text-white md:px-8 md:py-32">
           <img
-            src="/images/whole-house/whole-house-cta.webp"
-            alt="慢慢蒔光多人包棟旅程"
+            src="/images/public/pub-2.webp"
+            alt=""
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#2f2924]/50" />
+          <div className="absolute inset-0 bg-[#2f2924]/65" />
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <p className="font-serif text-[36px] font-light leading-[1.38] md:text-[56px]">
               人都約好了，
@@ -439,14 +457,15 @@ export default function WholeHouse() {
               {`想確認日期、入住人數或住宿安排，
 歡迎透過官方 LINE 與我們聯繫。`}
             </p>
-            <a
-              href={officialLineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-9 inline-flex items-center justify-center border border-white/70 px-8 py-4 text-xs font-medium uppercase tracking-[0.24em] text-white transition duration-300 hover:bg-white hover:text-[#3d332b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            >
-              詢問包棟住宿
-            </a>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <a href={officialLineUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-md bg-[#fffaf2] px-5 py-3 text-[#513a29] hover:bg-white">
+                <MessageCircle size={18} aria-hidden="true" />官方 LINE
+              </a>
+              <a href={contact.phoneHref} className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white px-5 py-3 hover:bg-white/15">
+                <Phone size={17} aria-hidden="true" />{contact.phone}
+              </a>
+            </div>
           </div>
         </section>
       </main>

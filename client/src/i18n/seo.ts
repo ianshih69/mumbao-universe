@@ -6,7 +6,7 @@ import { getPublicPageSeo } from "@/lib/publicPageSeo";
 import { homeSeoTitle, homeSeoDescription } from "@/pages/Home";
 import { aboutSeoTitle, aboutSeoDescription } from "@/pages/About";
 import { newsSeoTitle, newsSeoDescription } from "@/pages/News";
-import { wholeHouseSeoTitle, wholeHouseSeoDescription } from "@/pages/WholeHouse";
+import { wholeHouseSeoTitle, wholeHouseSeoDescription, villaPhoto } from "@/pages/WholeHouse";
 import { localizedPath, locales, type Locale } from "./locale";
 import { translate } from "./translate";
 
@@ -45,6 +45,7 @@ export function metadata(pathname: string, language: Locale) {
   if (landing[path]) {
     title = t(landing[path][0]);
     description = t(landing[path][1]);
+    if (path === "/stay/whole-house") image = villaPhoto;
   } else if (room) {
     title = t(room.name) + "｜ROOM " + room.roomNumber + "｜" + brand;
   } else if (article) {

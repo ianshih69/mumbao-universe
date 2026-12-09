@@ -40,7 +40,7 @@ describe("owner-approved visitor pages", () => {
         expect(room?.occupancy.maxValue).toBe(/521|530/.test(page.pathname) ? 2 : 4);
         expect(page.image).toContain("/Room/" + room?.identifier + "/");
         expect(room).not.toHaveProperty("floorLevel");
-        expect(room).not.toHaveProperty("bed");
+        expect(room?.bed).toMatchObject({ "@type": "BedDetails", numberOfBeds: /521|530/.test(page.pathname) ? 1 : 2 });
         titles.add(page.title);
       }
       if (page.pathname.includes("/news/")) {
@@ -57,21 +57,28 @@ describe("owner-approved visitor pages", () => {
   });
 
   it.each([
-    ["", "詢問這間房的空房", "最多 2 人", "最多 4 人", "無浴缸"],
-    ["/en", "Ask about this room’s availability", "Up to 2 guests", "Up to 4 guests", "no bathtub"],
-    ["/ja", "この客室の空室状況を問い合わせる", "定員2名", "定員4名", "シャワーのみ"],
-    ["/ko", "이 객실의 예약 가능 여부 문의", "최대 2명", "최대 4명", "욕조 없음"],
-  ])("renders the room facts and one room-specific inquiry link for '%s'", (prefix, action, two, four, bath) => {
+    ["", "詢問這間房的空房", "雙人房｜1 張標準雙人床", "四人房｜2 張標準雙人床", "標準雙人床"],
+    ["/en", "Ask about this room’s availability", "Double room｜1 standard double bed", "Quad room｜2 standard double beds", "Standard double bed"],
+    ["/ja", "この客室の空室状況を問い合わせる", "2名様用｜標準ダブルベッド1台", "4名様用｜標準ダブルベッド2台", "標準ダブルベッド"],
+    ["/ko", "이 객실의 예약 가능 여부 문의", "2인실｜스탠다드 더블베드 1개", "4인실｜스탠다드 더블베드 2개", "스탠다드 더블베드"],
+  ])("renders only the approved room and bed line and one inquiry for '%s'", (prefix, action, two, four, bed) => {
     const details = pages.filter(page => page.pathname.startsWith(prefix + "/rooms/"));
     expect(details).toHaveLength(5);
-    for (const { pathname, body } of details) {
+    for (const { pathname, body, graph, description } of details) {
       const number = pathname.match(/room-(\d+)-/)![1];
       const page = parseFragment(body);
       const links = collect(page, "href").filter(node => text(node).trim() === action);
       expect(links).toHaveLength(1);
       expect(links[0].attrs).toContainEqual({name:"href", value:prefix + "/contact?room=S" + number});
-      expect(text(page)).toContain(["521", "530"].includes(number) ? two : four);
-      expect(text(page)).toContain(bath);
+      const facts = collect(page, "class").find(node =>
+        node.attrs.some((a: any) => a.name === "class" && a.value.split(" ").includes("room-facts")));
+      const summary = ["521", "530"].includes(number) ? two : four;
+      expect(text(facts).trim()).toBe(summary + action);
+      const hotelRoom = (graph!["@graph"] as Record<string, any>[]).find(node => node["@type"] === "HotelRoom");
+      expect(hotelRoom?.bed.typeOfBed).toBe(bed);
+      expect(hotelRoom?.description).toBe(description);
+      expect(description.toLowerCase()).toContain(bed.toLowerCase());
+      expect(description).not.toMatch(/淋浴|冷暖氣|shower|シャワー|샤워|Wi-Fi/);
     }
   });
 

@@ -2,7 +2,7 @@
 import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { useEffect } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowLeft, ArrowRight, Bed, ShowerHead, Users, Tv, Armchair } from "lucide-react";
+import { ArrowLeft, ArrowRight, BedDouble } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getRoomBySlug, roomContactPath, type RoomDetailContent } from "@/data/rooms";
@@ -103,24 +103,13 @@ function removeNewsArticleJsonLd() {
 }
 
 function RoomSummary({ room }: { room: RoomDetailContent }) {
-  const facts = [
-    { icon: Users, text: room.capacity === 2 ? "最多 2 人" : "最多 4 人" },
-    { icon: Bed, text: room.bedsInPhotos === 1 ? "實拍：1 張床" : "實拍：2 張床" },
-    { icon: Armchair, text: room.feature },
-    { icon: ShowerHead, text: "獨立衛浴，設淋浴、無浴缸" },
-    { icon: Tv, text: "冷暖氣、電視、免費 Wi-Fi、熱水壺" },
-  ];
   return (
-    <section aria-label="客房規格" className="room-facts mx-auto flex w-full max-w-xl flex-col gap-4 lg:max-w-sm lg:gap-5">
-      <ul className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-[#dfd4c8] py-4 text-[15px] leading-6 text-[#584638] sm:text-base lg:gap-y-4 lg:py-6">
-        {facts.map(({ icon: Icon, text }, index) => (
-          <li key={text} className={`flex items-start gap-2.5 ${index > 1 ? "col-span-2" : ""}`}>
-            <Icon aria-hidden="true" size={19} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#976b47]" />
-            <span>{text}</span>
-          </li>
-        ))}
-      </ul>
-      <Link href={roomContactPath(room)} className="flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#795138] px-4 py-3 text-center font-medium text-[#fffaf2] transition-colors hover:bg-[#633f2a]">
+    <section aria-label="客房規格" className="room-facts flex flex-col items-center gap-3 text-center lg:gap-6">
+      <p className="flex items-center justify-center gap-2 text-sm leading-6 text-[#75685d] max-[359px]:text-[13px] md:text-base">
+        <BedDouble aria-hidden="true" size={19} strokeWidth={1.35} className="shrink-0 text-[#976b47]" />
+        <span>{room.capacity === 2 ? "雙人房" : "四人房"}｜{room.standardDoubleBeds === 1 ? "1 張標準雙人床" : "2 張標準雙人床"}</span>
+      </p>
+      <Link href={roomContactPath(room)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#795138] px-3 py-2 text-sm font-medium text-[#fffaf2] transition-colors hover:bg-[#633f2a] min-[360px]:gap-3 min-[360px]:px-5 md:text-base xl:px-7">
         詢問這間房的空房 <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
       </Link>
     </section>
@@ -198,7 +187,7 @@ export default function RoomDetail() {
     <div className="min-h-screen-safe bg-[#fbf8f2] font-serif text-[#3d332b] selection:bg-[#c58a54] selection:text-white">
       <Header />
 
-      <main className="px-5 pb-20 pt-28 md:px-8 md:pb-28 md:pt-36">
+      <main className="px-5 pb-20 pt-24 md:px-8 md:pb-28 md:pt-36">
         <article className="mx-auto max-w-6xl">
           <div className="room-overview">
             <header className="mx-auto max-w-4xl text-center lg:self-end">

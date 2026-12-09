@@ -4,8 +4,7 @@ export type RoomDetailContent = {
   id: number;
   roomNumber: string;
   capacity: 2 | 4;
-  bedsInPhotos: 1 | 2;
-  feature: string;
+  standardDoubleBeds: 1 | 2;
   name: string;
   slug: string;
   stars: string;
@@ -31,8 +30,7 @@ export const rooms: RoomDetailContent[] = [
     id: 1,
     roomNumber: "S521",
     capacity: 2,
-    bedsInPhotos: 1,
-    feature: "窗邊休憩椅與腳凳",
+    standardDoubleBeds: 1,
     name: "雲心 S521",
     slug: "room-521-yunxin",
     stars: "雙子 × 水瓶",
@@ -69,8 +67,7 @@ export const rooms: RoomDetailContent[] = [
     id: 5,
     roomNumber: "S360",
     capacity: 4,
-    bedsInPhotos: 2,
-    feature: "並排雙床與圓鏡梳妝台",
+    standardDoubleBeds: 2,
     name: "畫雲 S360",
     slug: "room-360-senguang",
     stars: "天蠍 × 雙魚",
@@ -106,8 +103,7 @@ export const rooms: RoomDetailContent[] = [
     id: 2,
     roomNumber: "S530",
     capacity: 2,
-    bedsInPhotos: 1,
-    feature: "沙發休憩區與閱讀推車",
+    standardDoubleBeds: 1,
     name: "雲間 S530",
     slug: "room-530-nuanjin",
     stars: "處女 × 射手",
@@ -143,8 +139,7 @@ export const rooms: RoomDetailContent[] = [
     id: 4,
     roomNumber: "S666",
     capacity: 4,
-    bedsInPhotos: 2,
-    feature: "百葉窗與圓鏡梳妝台",
+    standardDoubleBeds: 2,
     name: "牧雲 S666",
     slug: "room-666-anhe",
     stars: "牡羊 × 獅子",
@@ -180,8 +175,7 @@ export const rooms: RoomDetailContent[] = [
     id: 3,
     roomNumber: "S888",
     capacity: 4,
-    bedsInPhotos: 2,
-    feature: "拱形梳妝區與床邊小圓桌",
+    standardDoubleBeds: 2,
     name: "雲容 S888",
     slug: "room-888-xinghuo",
     stars: "天秤 × 金牛",

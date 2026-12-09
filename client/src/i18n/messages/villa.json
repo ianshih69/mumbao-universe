@@ -4,60 +4,30 @@
     "客室情報",
     "객실 정보"
   ],
-  "最多 2 人": [
-    "Up to 2 guests",
-    "定員2名",
-    "최대 2명"
+  "雙人房": [
+    "Double room",
+    "2名様用",
+    "2인실"
   ],
-  "最多 4 人": [
-    "Up to 4 guests",
-    "定員4名",
-    "최대 4명"
+  "四人房": [
+    "Quad room",
+    "4名様用",
+    "4인실"
   ],
-  "實拍：1 張床": [
-    "1 bed as pictured",
-    "ベッド1台（写真）",
-    "사진 속 침대 1개"
+  "1 張標準雙人床": [
+    "1 standard double bed",
+    "標準ダブルベッド1台",
+    "스탠다드 더블베드 1개"
   ],
-  "實拍：2 張床": [
-    "2 beds as pictured",
-    "ベッド2台（写真）",
-    "사진 속 침대 2개"
+  "2 張標準雙人床": [
+    "2 standard double beds",
+    "標準ダブルベッド2台",
+    "스탠다드 더블베드 2개"
   ],
-  "窗邊休憩椅與腳凳": [
-    "Window-side armchair with a footstool",
-    "窓辺のアームチェアとオットマン",
-    "창가 안락의자와 발 받침대"
-  ],
-  "並排雙床與圓鏡梳妝台": [
-    "Side-by-side beds and a dressing table with a round mirror",
-    "並んだベッドと丸い鏡のドレッサー",
-    "나란히 놓인 침대와 원형 거울 화장대"
-  ],
-  "沙發休憩區與閱讀推車": [
-    "Sofa nook and a rolling book cart",
-    "ソファコーナーと本を置いたワゴン",
-    "소파가 있는 휴식 공간과 이동식 책꽂이"
-  ],
-  "百葉窗與圓鏡梳妝台": [
-    "Window blinds and a dressing table with a round mirror",
-    "ブラインドと丸い鏡のドレッサー",
-    "블라인드와 원형 거울 화장대"
-  ],
-  "拱形梳妝區與床邊小圓桌": [
-    "Arched dressing nook and a round bedside table",
-    "アーチ型のドレッサースペースと丸いナイトテーブル",
-    "아치형 화장대 공간과 침대 옆 원형 테이블"
-  ],
-  "獨立衛浴，設淋浴、無浴缸": [
-    "Private bathroom with shower, no bathtub",
-    "専用バスルーム（シャワーのみ）",
-    "전용 욕실 (샤워 시설, 욕조 없음)"
-  ],
-  "冷暖氣、電視、免費 Wi-Fi、熱水壺": [
-    "Heating and air conditioning, TV, free Wi-Fi and an electric kettle",
-    "冷暖房、テレビ、無料Wi-Fi、電気ケトル",
-    "냉난방, TV, 무료 Wi-Fi, 전기 주전자"
+  "標準雙人床": [
+    "Standard double bed",
+    "標準ダブルベッド",
+    "스탠다드 더블베드"
   ],
   "詢問這間房的空房": [
     "Ask about this room’s availability",

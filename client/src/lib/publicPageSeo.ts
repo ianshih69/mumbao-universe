@@ -33,30 +33,28 @@ export const roomsSeo = {
   canonical: `${origin}/rooms`,
 };
 
-// Use the same capacity and visible features as the room summary. Photos
-// establish a layout, not an approved bed size, floor or availability.
 export function getRoomSeo(slug: string, language: Locale = "zh-TW") {
   const room = getRoomBySlug(slug);
   if (!room) return undefined;
   const { name, capacity: n } = room;
   const stars = translate(room.subtitle, language);
-  const feature = translate(room.feature, language);
+  const beds = room.standardDoubleBeds;
   const copy = {
     "zh-TW": [
       `${name}｜宜蘭員山 ${n} 人房・${stars}｜慢慢蒔光 STime Villa`,
-      `慢慢蒔光 ${name} 以${stars}為主題，最多入住 ${n} 人。房內有${feature}、獨立淋浴衛浴與冷暖氣。查看房間實拍，向管家詢問入住日期與空房。`,
+      `慢慢蒔光 ${name} 是以${stars}為主題的${n === 2 ? "雙人房" : "四人房"}，設有 ${beds} 張標準雙人床。欣賞客房實拍與星座故事，向管家詢問空房。`,
     ],
     en: [
       `${name} | ${stars} room for ${n} in Yilan | STime Villa`,
-      `Explore ${name} at STime Villa in Yuanshan, Yilan. ${feature}, a private shower, heating and air conditioning. Sleeps up to ${n}. View photos and ask about dates.`,
+      `Discover ${name} at STime Villa in Yuanshan, Yilan. This ${stars} room sleeps ${n} in ${beds === 1 ? "one standard double bed" : "two standard double beds"}. Browse photos, read the story and ask about availability.`,
     ],
     ja: [
       `${name}｜宜蘭・員山の${n}名様用客室（${stars}）｜STime Villa`,
-      `宜蘭・員山のSTime Villaで、${stars}をテーマにした「${name}」をご紹介します。定員${n}名。${feature}、専用シャワー、冷暖房を備えています。客室写真をご覧のうえ、空室状況をお問い合わせください。`,
+      `宜蘭・員山のSTime Villa「${name}」は、${stars}をテーマにした${n}名様用の客室です。標準ダブルベッドを${beds}台ご用意しています。客室の写真と星座の物語をご覧のうえ、空室状況をお問い合わせください。`,
     ],
     ko: [
       `${name} | 이란 위안산 ${n}인 객실 · ${stars} | STime Villa`,
-      `이란 위안산 STime Villa의 ${stars} 테마 객실 ${name}. 최대 ${n}명까지 머무실 수 있습니다. ${feature}, 전용 샤워 시설과 냉난방을 갖추고 있습니다. 객실 사진을 보고 원하시는 날짜를 문의해 주세요.`,
+      `이란 위안산 STime Villa의 ${name} 객실은 ${stars} 테마의 ${n}인실로, 스탠다드 더블베드 ${beds}개가 마련되어 있습니다. 객실 사진과 별자리 이야기를 둘러보고 원하시는 날짜의 예약 가능 여부를 문의해 주세요.`,
     ],
   }[language];
   return { title: copy[0], description: copy[1], canonical: `${origin}/rooms/${slug}` };

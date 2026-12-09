@@ -71,6 +71,7 @@ export function structuredData(page: Page, path: string, room?: RoomDetailConten
       "@type": "HotelRoom", ...ref(mainId), name: room.name, description, image, url: canonical,
       identifier: room.roomNumber, containedInPlace: ref(villa), mainEntityOfPage: ref(webpage),
       occupancy: { "@type": "QuantitativeValue", maxValue: room.capacity },
+      bed: { "@type": "BedDetails", numberOfBeds: room.standardDoubleBeds, typeOfBed: t("標準雙人床") },
     });
   }
   if (article) {

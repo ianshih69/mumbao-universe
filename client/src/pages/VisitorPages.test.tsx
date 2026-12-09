@@ -35,7 +35,9 @@ describe("owner-approved visitor pages", () => {
       href: node.attrs.find((attr: any) => attr.name === "href").value,
     }));
     const villa = "/stay/whole-house";
-    expect(links("/")).toContainEqual({ label: inquiry, href: prefix + "/contact" });
+    for (const path of ["/", villa, "/news/private-event-and-production-venue"]) {
+      expect(links(path)).toContainEqual({ label: inquiry, href: prefix + "/contact" });
+    }
     for (const path of ["/", "/news/private-event-and-production-venue"]) {
       expect(links(path)).toContainEqual({ label: villaLabel, href: prefix + villa });
     }
@@ -44,6 +46,24 @@ describe("owner-approved visitor pages", () => {
       { label: contact.phone, href: contact.phoneHref },
     ]));
     const page = get(villa);
+    const anchors = links(villa);
+    expect(anchors).toContainEqual({ label: contact.phone, href: contact.phoneHref });
+    expect(anchors.map(a => a.href)).toEqual(expect.arrayContaining([
+      "#dogs", "#children", "#rooms", "https://lin.ee/u3JpTa6",
+      prefix + "/rooms/room-521-yunxin", prefix + "/rooms/room-360-senguang", prefix + "/stay-guide",
+    ]));
+    const items = collect(parseFragment(page.body), "id");
+    const prices = (key: string) => {
+      const section = items.find(n => n.attrs.some((a: any) => a.value === key));
+      const list = section.childNodes.find((n: any) => n.tagName === "dl");
+      return list.childNodes.map((row: any) => text(row.childNodes.find((n: any) => n.tagName === "dd")));
+    };
+    expect(prices("dogs")).toEqual(["NT$500", "NT$800", "NT$1,200"]);
+    const free = new Map([["", "免費"], ["/en", "Free"], ["/ja", "無料"], ["/ko", "무료"]]);
+    expect(prices("children")).toEqual([free.get(prefix), "NT$300", "NT$500"]);
+    expect(page.body).toContain("/images/Room/S521/S521-3.webp");
+    expect(page.body).toContain("/images/Room/S360/S360-1.webp");
+    expect(page.image).toBe("https://www.mumbao.tw/images/Main/STime.JPG");
     expect(page.indexable).toBe(true);
     expect(page.canonical).toBe("https://www.mumbao.tw" + prefix + villa);
     expect(page.alternates).toEqual(["zh-TW", "en", "ja", "ko", "x-default"].map(lang => ({

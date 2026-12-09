@@ -1,14 +1,17 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { initialLanguage, currentLanguage } from "./i18n/locale";
+import { installInquiryAnalytics } from "./lib/inquiryAnalytics";
 import "./index.css";
 import "./i18n/typography.css";
 
 const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
 const analyticsWebsiteId = import.meta.env.VITE_ANALYTICS_WEBSITE_ID;
 
-if (analyticsEndpoint && analyticsWebsiteId) {
-  const script = document.createElement("script");
+const script = analyticsEndpoint && analyticsWebsiteId ? document.createElement("script") : undefined;
+const stopTracking = installInquiryAnalytics(script);
+if (import.meta.hot) import.meta.hot.dispose(stopTracking);
+if (script) {
   script.defer = true;
   script.src = `${analyticsEndpoint.replace(/\/$/, "")}/umami`;
   script.dataset.websiteId = analyticsWebsiteId;

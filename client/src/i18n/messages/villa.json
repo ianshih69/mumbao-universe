@@ -1,4 +1,144 @@
 {
+  "房間實拍": [
+    "Room photos",
+    "客室写真",
+    "객실 사진"
+  ],
+  "兒童費用": [
+    "Child fees",
+    "お子様料金",
+    "어린이 요금"
+  ],
+  "宜蘭員山包棟民宿｜親子住宿、攜犬費用與房型實拍｜慢慢蒔光 STime Villa": [
+    "Private Villa in Yilan | Room Photos, Child & Dog Fees | STime Villa",
+    "宜蘭・員山の一棟貸し｜客室写真・お子様と愛犬の料金｜STime Villa",
+    "이란 위안산 독채 숙소 | 객실 사진과 어린이·반려견 요금 | STime Villa"
+  ],
+  "在慢慢蒔光 STime Villa 看包棟房間實拍、狗狗體重收費級距與不佔床兒童費用。了解宜蘭員山的歡唱、烤肉、麻將與停車安排，透過官方 LINE 或電話詢問空房。": [
+    "Explore rooms at STime Villa in Yuanshan, Yilan. Check dog fees by weight, rates for children sharing beds, karaoke, barbecue, mahjong and parking. Ask about dates by LINE or phone.",
+    "宜蘭・員山のSTime Villaで一棟貸し。客室の写真、体重別の愛犬の宿泊料金、お子様の添い寝料金、カラオケ、バーベキュー、麻雀、駐車場をご案内します。空室のお問い合わせは公式LINEまたはお電話で。",
+    "이란 위안산의 STime Villa 독채 객실 사진과 반려견 체중별 요금, 별도 침대를 사용하지 않는 어린이 요금을 확인하세요. 노래방, 바비큐, 마작, 주차 안내와 예약 가능 여부는 공식 LINE 또는 전화로 문의해 주세요."
+  ],
+  "一張床，窗邊留有休憩空間。": [
+    "One bed and a place to unwind by the window.",
+    "ベッド1台と、窓辺でくつろげるスペースがあります。",
+    "침대 한 개와 창가에서 쉴 수 있는 공간이 있어요."
+  ],
+  "兩張床並排，床側設有梳妝台。": [
+    "Two beds side by side, with a dressing table to one side.",
+    "ベッド2台が並び、脇にドレッサーがあります。",
+    "침대 두 개가 나란히 놓여 있고 옆에 화장대가 있어요."
+  ],
+  "10 公斤（含）以下": [
+    "Up to 10 kg",
+    "10kg以下",
+    "10kg 이하"
+  ],
+  "超過 10 至 20 公斤（含）": [
+    "Over 10 kg, up to 20 kg",
+    "10kg超～20kg以下",
+    "10kg 초과 20kg 이하"
+  ],
+  "攜犬費用": [
+    "Dog fees",
+    "愛犬の宿泊料金",
+    "반려견 요금"
+  ],
+  "詢房時，請告訴我們狗狗的隻數和每隻的體重。": [
+    "When you enquire, please tell us how many dogs are coming and how much each weighs.",
+    "お問い合わせの際に、愛犬の頭数とそれぞれの体重をお知らせください。",
+    "문의하실 때 반려견이 몇 마리인지, 각각 몸무게가 얼마인지 알려 주세요."
+  ],
+  "不佔床兒童": [
+    "Children sharing a bed",
+    "お子様の添い寝",
+    "별도 침대를 쓰지 않는 어린이"
+  ],
+  "每位兒童每晚": [
+    "Per child per night",
+    "お子様1名様・1泊あたり",
+    "어린이 1인 1박 기준"
+  ],
+  "0～3 歲，前 2 位": [
+    "Ages 0–3 · First 2 children",
+    "0～3歳・2名様まで",
+    "만 0~3세 · 2명까지"
+  ],
+  "0～3 歲，第 3 位起": [
+    "Ages 0–3 · From the 3rd child",
+    "0～3歳・3人目から",
+    "만 0~3세 · 3명째부터"
+  ],
+  "4～12 歲": [
+    "Ages 4–12",
+    "4～12歳",
+    "만 4~12세"
+  ],
+  "不佔床也請登記，並告知每位孩子的年齡。": [
+    "Please include all children, even those sharing a bed, and tell us their ages.",
+    "添い寝のお子様もご登録のうえ、それぞれの年齢をお知らせください。",
+    "별도 침대를 쓰지 않는 어린이도 등록하고 아이마다 나이를 알려 주세요."
+  ],
+  "慢慢蒔光共用餐桌與廚房": [
+    "Shared dining table and kitchen at STime Villa",
+    "STime Villaの共用ダイニングテーブルとキッチン",
+    "STime Villa 공용 식탁과 주방"
+  ],
+  "標準床位可供 18 位旅客使用。若需加床，請先向管家確認可接待人數與安排。": [
+    "The standard beds sleep 18 guests. If you need extra beds, please check group size and sleeping arrangements with our team first.",
+    "通常のベッドは18名様分です。追加の寝具をご希望の場合は、お泊まりいただける人数と寝具の配置を事前にスタッフにご確認ください。",
+    "기본 침대는 18인용입니다. 침대 추가가 필요하시면 투숙 가능한 인원과 침대 배치를 미리 숙소에 확인해 주세요."
+  ],
+  "和家人、朋友與狗狗，在員山一起住下來。": [
+    "Settle into Yuanshan with family, friends and your dog.",
+    "ご家族やご友人、愛犬と一緒に、員山でくつろぎのひとときを。",
+    "가족, 친구, 반려견과 위안산에서 느긋하게 머물러 보세요."
+  ],
+  "包棟住宿資訊": [
+    "Villa stay information",
+    "一棟貸しのご案内",
+    "독채 이용 안내"
+  ],
+  "官方 LINE": [
+    "Official LINE",
+    "公式LINE",
+    "공식 LINE"
+  ],
+  "免費": [
+    "Free",
+    "無料",
+    "무료"
+  ],
+  "查看入住須知": [
+    "Read the stay guide",
+    "ご宿泊の注意事項を見る",
+    "숙박 안내 보기"
+  ],
+  "包棟房間怎麼安排？": [
+    "How are rooms arranged?",
+    "一棟貸しの客室のご案内",
+    "독채 이용 시 객실 배정"
+  ],
+  "以下是館內實拍。包棟不等於每間房都會開放，請告訴我們入住日期、佔床人數及同行孩子的年齡，讓管家確認開房與床位安排。": [
+    "These are photos of our rooms. A private stay doesn’t necessarily include every bedroom. Share your dates, the number of guests who need beds and the children’s ages so we can confirm the rooms and beds for your group.",
+    "写真は実際の客室です。一棟貸しでも、すべての寝室をご利用いただけるとは限りません。ご宿泊日、ベッドを使う方の人数、お子様の年齢をお知らせください。スタッフがご利用いただけるお部屋と寝具の配置を確認いたします。",
+    "아래는 실제 객실 사진입니다. 독채로 이용해도 모든 침실이 개방되는 것은 아닙니다. 숙박 날짜, 침대를 사용할 인원과 동반 어린이의 나이를 알려 주시면 이용하실 객실과 침대 배치를 확인해 드립니다."
+  ],
+  "慢慢蒔光狗狗入住用品": [
+    "Dog amenities at STime Villa",
+    "STime Villaの愛犬用アメニティ",
+    "STime Villa 반려견 용품"
+  ],
+  "慢慢蒔光窗邊的兒童玩具推車": [
+    "Toy cart by the window at STime Villa",
+    "STime Villaの窓辺のおもちゃワゴン",
+    "STime Villa 창가의 장난감 카트"
+  ],
+  "慢慢蒔光建築外觀與前院": [
+    "STime Villa exterior and front courtyard",
+    "STime Villaの外観と前庭",
+    "STime Villa 외관과 앞마당"
+  ],
   "雲心 S521": [
     "雲心 S521",
     "雲心 S521",

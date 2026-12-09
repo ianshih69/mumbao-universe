@@ -2,7 +2,9 @@ import React from "react";
 import { createHash } from "node:crypto";
 import { parseFragment } from "parse5";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { stayGuideText, stayGuideSections } from "@/data/stayGuide";
+import { dogStayPolicy, stayGuideText, stayGuideSections } from "@/data/stayGuide";
+import { translate } from "@/i18n/translate";
+import { facilitiesPhotos } from "@/data/facilitiesGallery";
 import { contact, contactSocialLinks, contactMapHref } from "@/data/contact";
 
 let pages: ReturnType<typeof import("../prerender").renderPublicPages>;
@@ -31,6 +33,36 @@ describe("owner-approved visitor pages", () => {
       const byType = (type: string) => graph.find(node => node["@type"] === type);
       const villa = byType("LodgingBusiness");
       expect(villa?.["@id"]).toBe("https://www.mumbao.tw/#villa");
+      expect(villa?.identifier).toBe("宜蘭縣民宿3148號");
+      expect(villa?.address.addressRegion + villa?.address.addressLocality + villa?.address.streetAddress).toBe(contact.address);
+      const web = byType("WebPage")!;
+      const image = byType("ImageObject");
+      if (image) {
+        expect(web.primaryImageOfPage).toEqual({"@id":image["@id"]});
+        expect(image.contentUrl).toBe(page.image);
+        expect(page.body).toContain(new URL(image.contentUrl).pathname);
+      } else {
+        expect(web.primaryImageOfPage).toBeUndefined();
+        expect(web.image).toBeUndefined();
+      }
+      const path = page.pathname.replace(/^\/(en|ja|ko)\//, "/");
+      if (path.startsWith("/rooms/") || ["/rooms", "/stay/whole-house", "/stay-guide"].includes(path)) {
+        expect(villa?.petsAllowed).toBe(translate(dogStayPolicy, page.language));
+        expect(text(parseFragment(page.body))).toContain(villa?.petsAllowed);
+      } else expect(villa?.petsAllowed).toBeUndefined();
+      if (path === "/facilities") {
+        const pics = collect(parseFragment(page.body), "src").filter(n =>
+          n.attrs.some((a: any) => a.value.startsWith("/images/public/")));
+        expect(pics.length).toBeGreaterThan(0);
+        for (const pic of pics) {
+          const alt = pic.attrs.find((a: any) => a.name === "alt").value;
+          expect(alt).not.toMatch(/照片 \d|photo \d|の写真 \d|사진 \d/);
+          const src = pic.attrs.find((a: any) => a.name === "src").value;
+          const original = facilitiesPhotos.find(photo => photo.src === src)!.alt;
+          expect(alt).toBe(translate(original, page.language));
+          if (page.language !== "zh-TW") expect(alt).not.toBe(original);
+        }
+      }
       expect(byType("WebPage")).toMatchObject({url:page.canonical, inLanguage:page.language,
         isPartOf:{"@id":byType("WebSite")?.["@id"]}, publisher:{"@id":villa?.["@id"]}});
       expect(JSON.stringify(graph)).not.toMatch(/"(@type":"(FAQPage|Offer|Review)|aggregateRating|starRating|availability|price|numberOfRooms)"/);

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { photoAlts } from './photoAlts.mjs';
 import { execFileSync } from 'node:child_process';
 
 // Only classification and presentation rules live here. Photo lists come from disk.
@@ -75,7 +76,8 @@ export function scanPhotos(root) {
       if (seen.has(sequence.toString())) throw Error('DUPLICATE_SEQUENCE: ' + group.directory + ': ' + seen.get(sequence.toString()) + ', ' + name);
       seen.set(sequence.toString(), name);
       const bytes = fs.readFileSync(file), hash = sha256(bytes), dimensions = webpDimensions(bytes, relative);
-      images.push({ id: relative, filename: name, sequence: sequence.toString(), sha256: hash, src: '/images/public/' + group.directory + '/' + encodeURIComponent(name) + '?v=' + hash, alt: group.title + '照片 ' + sequence, ...dimensions });
+      const alt = photoAlts[hash] ?? group.title + '照片 ' + sequence;
+      images.push({ id: relative, filename: name, sequence: sequence.toString(), sha256: hash, src: '/images/public/' + group.directory + '/' + encodeURIComponent(name) + '?v=' + hash, alt, ...dimensions });
       files.push({ path: relative, sha256: hash, bytes: bytes.length });
     }
     images.sort((a, b) => BigInt(a.sequence) < BigInt(b.sequence) ? -1 : 1);

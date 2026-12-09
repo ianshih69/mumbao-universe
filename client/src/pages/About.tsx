@@ -107,7 +107,7 @@ export default function About() {
               >
                 <img
                   src="/images/aboutMe/aboutMe-1.jpg"
-                  alt="慢慢蒔光 STime Villa 宜蘭員山包棟民宿的白色建築與山景倒影"
+                  alt="慢慢蒔光客廳的落地窗、奶油色沙發與扶手椅"
                   className="h-[400px] w-full object-cover transition-transform duration-[1.5s] hover:scale-105 md:h-[600px]"
                   loading="eager"
                 />

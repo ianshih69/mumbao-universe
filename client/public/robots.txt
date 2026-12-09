@@ -1,9 +1,16 @@
 # Search crawlers (including OAI-SearchBot and Claude-SearchBot) use the default group.
 User-agent: GPTBot
 User-agent: ClaudeBot
+User-agent: __usage_ai-training
 Disallow: /
 
+# Only the extended use of artwork is restricted here, not Google Search.
+User-agent: Google-Extended
+Disallow: /images/
+Disallow: /api/
+
 User-agent: *
+Disallow: /api/
 Allow: /
 
 Sitemap: https://www.mumbao.tw/sitemap.xml

@@ -16,7 +16,7 @@ export default function Privacy() {
       title="隱私權政策"
       description="慢慢蒔光 villa｜慢寶宇宙隱私權政策，說明官網、AI 客服、訂房、購物與 Meta、LINE 等功能如何蒐集、使用及保護個人資料。"
       canonicalPath="/privacy"
-      updatedAt="2026 年 6 月 10 日"
+      updatedAt="2026 年 12 月 9 日"
       introduction={
         <p>
           慢慢蒔光 villa｜慢寶宇宙重視每一位使用者的隱私與個人資料安全。本政策說明您使用本網站、AI
@@ -79,7 +79,9 @@ export default function Privacy() {
                 <li>Supabase</li>
                 <li>Cloudflare R2</li>
                 <li>Google 相關服務</li>
+                <li>Umami Cloud</li>
               </ul>
+              <p>我們使用 Umami 統計詢問空房、LINE 與電話連結的點擊，記錄頁面、來源頁類別、語言、按鈕位置、適用的公開房號及測試標記。點擊不代表已送出訊息或完成訂房。我們不會在這些事件中傳送姓名、電話號碼、訂單權杖、客服對話或網址查詢參數。</p>
               <p>
                 上述第三方可能依其服務條款與隱私政策獨立處理資料，建議您一併閱讀相關平台的政策。
               </p>

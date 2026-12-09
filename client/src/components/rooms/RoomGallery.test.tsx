@@ -13,6 +13,7 @@ import { s360Gallery } from "@/data/s360Gallery";
 import { s530Gallery } from "@/data/s530Gallery";
 import { s666Gallery } from "@/data/s666Gallery";
 import { rooms } from "@/data/rooms";
+import { dogStayPolicy, roomCapacityPolicy, sharedBedPolicy } from "@/data/stayGuide";
 import { RoomGallery } from "./RoomGallery";
 import RoomDetail from "@/pages/RoomDetail";
 import RoomsPage from "@/pages/Rooms";
@@ -61,6 +62,11 @@ describe("RoomGallery initial output", () => {
   it("prioritizes only S521-3, reserves its real dimensions and starts at 1 / 12", () => {
     const html = render(), images = elements(html, "img");
     expect(images[0]).toMatchObject({ src: s521Gallery[0].src, width: "2196", height: "2896", loading: "eager", fetchpriority: "high", decoding: "async" });
+    const mobile = elements(html, "source");
+    expect(mobile).toHaveLength(2);
+    expect(mobile[0]).toEqual(mobile[1]);
+    expect(mobile[0].srcset).toContain("/images/thumbs/S521-3-800.webp 800w");
+    expect(mobile[0].srcset).toContain(s521Gallery[0].src + " 2196w");
     expect(images.filter(image => image.loading === "eager")).toHaveLength(1);
     expect(html).toContain("1 / 12");
   });
@@ -82,6 +88,12 @@ describe("RoomGallery initial output", () => {
 });
 
 describe("Room detail isolation", () => {
+  it.each(rooms)("retains the approved stay terms exactly once in $roomNumber", room => {
+    const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
+    for (const policy of [roomCapacityPolicy, sharedBedPolicy, dogStayPolicy]) {
+      expect(html.split(policy)).toHaveLength(2);
+    }
+  });
   it("replaces only the S521 detail image, before the unchanged story", () => {
     const room = rooms.find(room => room.roomNumber === "S521")!;
     const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
@@ -94,8 +106,16 @@ describe("Room detail isolation", () => {
     expect(room.image).toBe(s521Gallery[0].src);
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
+  });
+  it("uses the mobile catalogue portrait without replacing the desktop gallery cover", () => {
+    const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-521-yunxin"><RoomDetail /></Router>);
+    const sources = elements(html, "source");
+    expect(sources[0]).toMatchObject({ media: "(max-width: 767px)", srcset: s521Gallery[1].src });
+    expect(elements(html, "img").find(img => img.loading === "eager")?.src).toBe(s521Gallery[0].src);
+    expect(sources[1].srcset).toBe(sources[0].srcset);
+    expect(sources[2].srcset).toContain("S521-3-800.webp");
+    expect(elements(html, "h1")[0]["aria-label"]).toBe("雲心 S521");
   });
   it.each(rooms.filter(room => !["S521", "S888", "S360", "S530"].includes(room.roomNumber)))("preserves $roomNumber story and existing notices", room => {
     const html = renderToStaticMarkup(<Router ssrPath={`/rooms/${room.slug}`}><RoomDetail /></Router>);
@@ -180,7 +200,7 @@ describe("S530 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s530Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story without the entire white notice", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S530")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-530-nuanjin"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-530-nuanjin");
@@ -193,10 +213,9 @@ describe("S530 gallery integration", () => {
     expect(html.indexOf(s530Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "雲間 S530｜ROOM S530｜慢慢蒔光 STime Villa",
+      title: "雲間 S530｜宜蘭員山 2 人房・處女 × 射手｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-530-nuanjin",
     });
   });
@@ -233,7 +252,7 @@ describe("S360 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s360Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story without the entire white notice", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S360")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-360-senguang"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-360-senguang");
@@ -246,10 +265,9 @@ describe("S360 gallery integration", () => {
     expect(html.indexOf(s360Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "畫雲 S360｜ROOM S360｜慢慢蒔光 STime Villa",
+      title: "畫雲 S360｜宜蘭員山 4 人房・天蠍 × 雙魚｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-360-senguang",
     });
   });
@@ -303,7 +321,7 @@ describe("S888 gallery integration", () => {
     expect(elements(html, "button").filter(button => button["aria-label"]?.startsWith("第 "))
       .map(button => button["aria-label"])).toEqual(s888Gallery.map((image, i) => `第 ${i + 1} 張：${image.alt}`));
   });
-  it("keeps the existing route, metadata and story, removing the entire notice only for gallery rooms", () => {
+  it("keeps the route, metadata and story without the legacy room notice", () => {
     const room = rooms.find(room => room.roomNumber === "S888")!;
     const html = renderToStaticMarkup(<Router ssrPath="/rooms/room-888-xinghuo"><RoomDetail /></Router>);
     expect(room.slug).toBe("room-888-xinghuo");
@@ -316,10 +334,9 @@ describe("S888 gallery integration", () => {
     expect(html.indexOf(s888Gallery[0].src, html.indexOf("<main"))).toBeLessThan(html.indexOf(room.intro[0]));
     expect(html).not.toContain("房型設備、入住人數、床型與實際配置");
     expect(html).not.toContain("慢慢蒔光每一間房都有不同主題與氛圍");
-    expect(elements(html, "section").some(section => section.class?.includes("bg-white/55"))).toBe(false);
     expect(html).toContain("Back / 回房型介紹");
     expect(getRoomSeo(room.slug)).toMatchObject({
-      title: "雲容 S888｜ROOM S888｜慢慢蒔光 STime Villa",
+      title: "雲容 S888｜宜蘭員山 4 人房・天秤 × 金牛｜慢慢蒔光 STime Villa",
       canonical: "https://www.mumbao.tw/rooms/room-888-xinghuo",
     });
   });

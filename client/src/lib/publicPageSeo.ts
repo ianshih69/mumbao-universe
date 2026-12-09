@@ -1,4 +1,6 @@
 import { getRoomBySlug } from "@/data/rooms";
+import type { Locale } from "@/i18n/locale";
+import { translate } from "@/i18n/translate";
 import { getNewsBySlug } from "@/data/news";
 import { stayGuideTitle, stayGuideIntroduction } from "@/data/stayGuide";
 import { contact } from "@/data/contact";
@@ -31,27 +33,31 @@ export const roomsSeo = {
   canonical: `${origin}/rooms`,
 };
 
-const roomDescriptions: Record<string, string> = {
-  "room-521-yunxin":
-    "雲心 S521 是慢慢蒔光 STime Villa 的雙子 × 水瓶主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受屬於雙子與水瓶的自由靈感。",
-  "room-360-senguang":
-    "畫雲 S360 是慢慢蒔光 STime Villa 的天蠍 × 雙魚主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山展開帶有夢境與想像的住宿體驗。",
-  "room-530-nuanjin":
-    "雲間 S530 是慢慢蒔光 STime Villa 的處女 × 射手主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受細膩與自由交會的住宿空間。",
-  "room-666-anhe":
-    "牧雲 S666 是慢慢蒔光 STime Villa 的牡羊 × 獅子主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受熱情、自信與勇氣交織的住宿氛圍。",
-  "room-888-xinghuo":
-    "雲容 S888 是慢慢蒔光 STime Villa 的天秤 × 金牛主題房，融合慢寶宇宙與十二星座創作，在宜蘭員山感受美感、平衡與慢生活交織的住宿空間。",
-};
-
-export function getRoomSeo(slug: string) {
+export function getRoomSeo(slug: string, language: Locale = "zh-TW") {
   const room = getRoomBySlug(slug);
   if (!room) return undefined;
-  return {
-    title: `${room.name}｜ROOM ${room.roomNumber}｜慢慢蒔光 STime Villa`,
-    description: roomDescriptions[slug] || room.subtitle || room.tagline,
-    canonical: `${origin}/rooms/${slug}`,
-  };
+  const { name, capacity: n } = room;
+  const stars = translate(room.subtitle, language);
+  const beds = room.standardDoubleBeds;
+  const copy = {
+    "zh-TW": [
+      `${name}｜宜蘭員山 ${n} 人房・${stars}｜慢慢蒔光 STime Villa`,
+      `慢慢蒔光 ${name} 是以${stars}為主題的${n === 2 ? "雙人房" : "四人房"}，設有 ${beds} 張標準雙人床。欣賞客房實拍與星座故事，向管家詢問空房。`,
+    ],
+    en: [
+      `${name} | ${stars} room for ${n} in Yilan | STime Villa`,
+      `Discover ${name} at STime Villa in Yuanshan, Yilan. This ${stars} room sleeps ${n} in ${beds === 1 ? "one standard double bed" : "two standard double beds"}. Browse photos, read the story and ask about availability.`,
+    ],
+    ja: [
+      `${name}｜宜蘭・員山の${n}名様用客室（${stars}）｜STime Villa`,
+      `宜蘭・員山のSTime Villa「${name}」は、${stars}をテーマにした${n}名様用の客室です。標準ダブルベッドを${beds}台ご用意しています。客室の写真と星座の物語をご覧のうえ、空室状況をお問い合わせください。`,
+    ],
+    ko: [
+      `${name} | 이란 위안산 ${n}인 객실 · ${stars} | STime Villa`,
+      `이란 위안산 STime Villa의 ${name} 객실은 ${stars} 테마의 ${n}인실로, 스탠다드 더블베드 ${beds}개가 마련되어 있습니다. 객실 사진과 별자리 이야기를 둘러보고 원하시는 날짜의 예약 가능 여부를 문의해 주세요.`,
+    ],
+  }[language];
+  return { title: copy[0], description: copy[1], canonical: `${origin}/rooms/${slug}` };
 }
 
 // Older News routes retain their existing SEO.

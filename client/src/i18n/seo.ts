@@ -1,8 +1,9 @@
 import { rooms, getRoomBySlug } from "@/data/rooms";
 import { newsItems, getNewsBySlug } from "@/data/news";
-import { facilitiesContent } from "@/data/facilitiesContent";
+import { structuredData, siteOrigin as origin } from "./structuredData";
+import { contact, internationalPhone } from "@/data/contact";
 import { facilitiesPhoto, facilitiesHero } from "@/data/facilitiesGallery";
-import { getPublicPageSeo } from "@/lib/publicPageSeo";
+import { getPublicPageSeo, getRoomSeo } from "@/lib/publicPageSeo";
 import { homeSeoTitle, homeSeoDescription } from "@/pages/Home";
 import { aboutSeoTitle, aboutSeoDescription } from "@/pages/About";
 import { newsSeoTitle, newsSeoDescription } from "@/pages/News";
@@ -10,7 +11,6 @@ import { wholeHouseSeoTitle, wholeHouseSeoDescription, villaPhoto } from "@/page
 import { localizedPath, locales, type Locale } from "./locale";
 import { translate } from "./translate";
 
-const origin = "https://www.mumbao.tw";
 const landing: Record<string, [string, string]> = {
   "/": [homeSeoTitle, homeSeoDescription],
   "/about": [aboutSeoTitle, aboutSeoDescription],
@@ -41,24 +41,27 @@ export function metadata(pathname: string, language: Locale) {
   const brand = language === "zh-TW" ? "慢慢蒔光 STime Villa" : "STime Villa";
   let title = t(legacy?.title || homeSeoTitle);
   let description = t(legacy?.description || homeSeoDescription);
-  let image = "/images/Hero.webp";
+  let image = "/images/Main/STime.JPG";
   if (landing[path]) {
     title = t(landing[path][0]);
     description = t(landing[path][1]);
     if (path === "/stay/whole-house") image = villaPhoto;
   } else if (room) {
-    title = t(room.name) + "｜ROOM " + room.roomNumber + "｜" + brand;
+    ({ title, description } = getRoomSeo(room.slug, language)!);
+    image = room.image;
   } else if (article) {
     title = article.seoTitle ? t(article.seoTitle) : t(article.title) + "｜" + t(newsSeoTitle);
     description = t(article.seoDescription || article.excerpt);
-    image = article.seoImage || image;
+    image = article.seoImage || article.image;
   } else if (legal[path]) {
     title = t(legal[path][0]) + "｜" + (language === "zh-TW" ? "慢慢蒔光 villa｜慢寶宇宙" : "STime Villa｜" + t("慢寶宇宙"));
     description = t(legal[path][1]);
   } else if (path === "/facilities") {
-    title = t("館內設施") + "｜" + brand;
-    description = t(facilitiesContent.intro[0]);
+    title = t("宜蘭員山民宿設施｜KTV、電動麻將、烤肉與親子設備") + "｜" + brand;
+    description = t("查看慢慢蒔光的歡唱空間、電動麻將桌、庭院烤肉區、親子備品與一樓孝親房。入住前請先確認烤肉需求及長輩的行動需求。");
     image = facilitiesPhoto(facilitiesHero.desktop).src;
+  } else if (path === "/contact" && language !== "zh-TW") {
+    description = description.replace(contact.phone, internationalPhone.phone);
   } else if (!legacy) {
     const key = utility[path] || (path.startsWith("/shop/") ? "宇宙碎品" : path.startsWith("/order-complete/") ? "訂單完成" : "找不到頁面");
     title = t(key) + "｜" + brand;
@@ -66,8 +69,10 @@ export function metadata(pathname: string, language: Locale) {
   const indexable = staticPaths.includes(path);
   const url = (locale: Locale) => origin + localizedPath(path === "/about-mumbao" ? "/mumbao" : path, locale);
   const alternates = indexable ? [...locales.map(lang => ({lang, href: url(lang)})), {lang: "x-default", href: url("zh-TW")}] : [];
-  return { title, description, language, indexable, alternates, homeDescription: t(homeSeoDescription),
-    canonical: url(language), image: new URL(image, origin).href, ogLocale: { "zh-TW":"zh_TW", en:"en_US", ja:"ja_JP", ko:"ko_KR" }[language] };
+  const page = { title, description, language, indexable, alternates, homeDescription: t(homeSeoDescription),
+    canonical: url(language), image: new URL(image, origin).href, ogType: article ? "article" : "website",
+    ogLocale: { "zh-TW":"zh_TW", en:"en_US", ja:"ja_JP", ko:"ko_KR" }[language] };
+  return { ...page, graph: indexable ? structuredData(page, path, room || undefined, article || undefined) : null };
 }
 
 // Run after the existing page effects, including on language-only navigation.
@@ -86,6 +91,7 @@ export function updateMetadata(path: string, language: Locale) {
   meta("description", page.description);
   meta("robots", page.indexable ? "index,follow" : "noindex,follow");
   meta("og:locale", page.ogLocale);
+  meta("og:type", page.ogType);
   for (const prefix of ["og:", "twitter:"]) {
     meta(prefix+"title", page.title);
     meta(prefix+"description", page.description);
@@ -100,14 +106,14 @@ export function updateMetadata(path: string, language: Locale) {
   for (const {lang, href} of page.alternates) {
     head.append(Object.assign(document.createElement("link"), {rel:"alternate", hreflang:lang, href}));
   }
-  const schema = head.querySelector('script[type="application/ld+json"]:not([id])');
-  if (schema?.textContent) {
-    const org = JSON.parse(schema.textContent);
-    if (org["@type"] === "LodgingBusiness") schema.textContent = JSON.stringify({...org, description: page.homeDescription});
+  const existing = document.getElementById("site-graph");
+  if (!page.graph) {
+    existing?.remove();
+    return;
   }
-  const article = head.querySelector('#news-article-json-ld');
-  if (article?.textContent && path.startsWith("/news/")) {
-    const data = JSON.parse(article.textContent);
-    article.textContent = JSON.stringify({...data, headline: translate(data.headline, language), description: page.description, url: page.canonical, inLanguage: language, mainEntityOfPage: page.canonical});
-  }
+  const script = existing || document.createElement("script");
+  script.id = "site-graph";
+  script.setAttribute("type", "application/ld+json");
+  script.textContent = JSON.stringify(page.graph);
+  if (!script.isConnected) head.append(script);
 }

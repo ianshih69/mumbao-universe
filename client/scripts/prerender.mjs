@@ -66,11 +66,13 @@ export function renderPageHtml(template, page) {
     node.parentNode = head;
     head.childNodes.push(node);
   }
-  const business = find(document, node => node.tagName === "script" && attribute(node, "type") === "application/ld+json");
-  if (business && page.homeDescription) {
-    const schema = JSON.parse(business.childNodes[0].value);
-    schema.description = page.homeDescription;
-    business.childNodes[0].value = JSON.stringify(schema).replaceAll("<", "\\u003c");
+  if (page.graph) {
+    const graph = parseFragment('<script id="site-graph" type="application/ld+json"></script>').childNodes[0];
+    graph.parentNode = head;
+    graph.childNodes = [{ nodeName: "#text", parentNode: graph,
+      value: JSON.stringify(page.graph).replaceAll("<", "\\u003c") }];
+    head.childNodes.push(graph);
+    setAttribute(required(node => attribute(node, "property") === "og:type"), "content", page.ogType);
   }
   if (page.image) {
     for (const key of ["og:image", "twitter:image"]) {

@@ -1,6 +1,5 @@
 /** @jsxImportSource @/i18n */
 import { useEffect, type ReactNode } from "react";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronDown, MessageCircle, Phone } from "lucide-react";
 import { contactPhone, contactSocialLinks } from "@/data/contact";
@@ -8,11 +7,6 @@ import { thumbnailSources } from "@/lib/thumbnailSources";
 import { s360Gallery } from "@/data/s360Gallery";
 import { s521Gallery } from "@/data/s521Gallery";
 import { bookingGuestRules } from "@/lib/bookings/bookingGuestRules.js";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-} from "@/components/ui/accordion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { dogStayPolicy, sharedBedPolicy, villaCapacityPolicy } from "@/data/stayGuide";
@@ -301,6 +295,9 @@ export default function WholeHouse() {
             <p>
               回到慢慢蒔光，可以唱歌、聊天、打幾圈麻將，也可以一起準備一頓烤肉，不用再趕著去下一個地方。
             </p>
+            <Link href="/facilities" className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline underline-offset-4">
+              查看館內設施與照片 <ArrowRight aria-hidden="true" size={16} />
+            </Link>
           </SectionIntro>
 
           <div className="mx-auto mt-14 grid max-w-6xl gap-8 md:grid-cols-2 lg:gap-10">
@@ -422,26 +419,17 @@ export default function WholeHouse() {
             <p>先整理幾個多人同行最常確認的問題，方便出發前慢慢對齊。</p>
           </SectionIntro>
 
-          <Accordion
-            type="multiple"
-            className="mx-auto mt-10 max-w-4xl border-y border-[#e1d3c2]"
-          >
-            {faqs.map((item) => (
-              <AccordionItem key={item.question} value={item.question} className="border-[#e1d3c2]">
-                <AccordionPrimitive.Header asChild>
-                  <div className="flex">
-                    <AccordionPrimitive.Trigger className="flex flex-1 items-center justify-between gap-4 rounded-md py-6 text-left text-base font-normal leading-8 text-[#3d332b] outline-none transition hover:text-[#9b704e] focus-visible:ring-2 focus-visible:ring-[#b7957c]/40 md:text-lg [&[data-state=open]>svg]:rotate-180">
-                      {item.question}
-                      <ChevronDown className="h-4 w-4 shrink-0 text-[#a57652] transition-transform duration-200" />
-                    </AccordionPrimitive.Trigger>
-                  </div>
-                </AccordionPrimitive.Header>
-                <AccordionContent className="pb-7 text-base leading-[2] text-[#75685d]">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
+          <div className="mx-auto mt-10 max-w-4xl divide-y divide-[#e1d3c2] border-y border-[#e1d3c2]">
+            {faqs.map(item => (
+              <details key={item.question} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-base leading-8 text-[#3d332b] hover:text-[#9b704e] md:text-lg [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <ChevronDown className="size-4 shrink-0 text-[#a57652] transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="whitespace-pre-line pb-7 text-base leading-[2] text-[#75685d]">{item.answer}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </section>
 
         <section className="relative overflow-hidden px-5 py-24 text-white md:px-8 md:py-32">

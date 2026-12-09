@@ -3,6 +3,8 @@ import { s666Gallery } from "./s666Gallery";
 export type RoomDetailContent = {
   id: number;
   roomNumber: string;
+  capacity: 2 | 4;
+  standardDoubleBeds: 1 | 2;
   name: string;
   slug: string;
   stars: string;
@@ -27,6 +29,8 @@ export const rooms: RoomDetailContent[] = [
   {
     id: 1,
     roomNumber: "S521",
+    capacity: 2,
+    standardDoubleBeds: 1,
     name: "雲心 S521",
     slug: "room-521-yunxin",
     stars: "雙子 × 水瓶",
@@ -62,6 +66,8 @@ export const rooms: RoomDetailContent[] = [
   {
     id: 5,
     roomNumber: "S360",
+    capacity: 4,
+    standardDoubleBeds: 2,
     name: "畫雲 S360",
     slug: "room-360-senguang",
     stars: "天蠍 × 雙魚",
@@ -96,6 +102,8 @@ export const rooms: RoomDetailContent[] = [
   {
     id: 2,
     roomNumber: "S530",
+    capacity: 2,
+    standardDoubleBeds: 1,
     name: "雲間 S530",
     slug: "room-530-nuanjin",
     stars: "處女 × 射手",
@@ -130,6 +138,8 @@ export const rooms: RoomDetailContent[] = [
   {
     id: 4,
     roomNumber: "S666",
+    capacity: 4,
+    standardDoubleBeds: 2,
     name: "牧雲 S666",
     slug: "room-666-anhe",
     stars: "牡羊 × 獅子",
@@ -164,6 +174,8 @@ export const rooms: RoomDetailContent[] = [
   {
     id: 3,
     roomNumber: "S888",
+    capacity: 4,
+    standardDoubleBeds: 2,
     name: "雲容 S888",
     slug: "room-888-xinghuo",
     stars: "天秤 × 金牛",
@@ -200,4 +212,13 @@ export const rooms: RoomDetailContent[] = [
 
 export function getRoomBySlug(slug: string) {
   return rooms.find((room) => room.slug === slug);
+}
+
+export function roomFromSearch(search: string) {
+  const codes = new URLSearchParams(search).getAll("room");
+  return codes.length === 1 ? rooms.find(room => room.roomNumber === codes[0]) : undefined;
+}
+
+export function roomContactPath(room: RoomDetailContent) {
+  return "/contact?room=" + room.roomNumber;
 }

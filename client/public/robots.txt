@@ -1,3 +1,8 @@
+# Search crawlers (including OAI-SearchBot and Claude-SearchBot) use the default group.
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: *
 Allow: /
 

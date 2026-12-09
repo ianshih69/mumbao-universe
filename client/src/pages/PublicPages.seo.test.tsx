@@ -23,22 +23,22 @@ const expected = [
   ],
   [
     "/rooms/room-360-senguang",
-    "畫雲 S360｜ROOM S360｜慢慢蒔光 STime Villa",
+    "畫雲 S360｜宜蘭員山 4 人房・天蠍 × 雙魚｜慢慢蒔光 STime Villa",
     "畫雲 S360",
   ],
   [
     "/rooms/room-530-nuanjin",
-    "雲間 S530｜ROOM S530｜慢慢蒔光 STime Villa",
+    "雲間 S530｜宜蘭員山 2 人房・處女 × 射手｜慢慢蒔光 STime Villa",
     "雲間 S530",
   ],
   [
     "/rooms/room-666-anhe",
-    "牧雲 S666｜ROOM S666｜慢慢蒔光 STime Villa",
+    "牧雲 S666｜宜蘭員山 4 人房・牡羊 × 獅子｜慢慢蒔光 STime Villa",
     "牧雲 S666",
   ],
   [
     "/rooms/room-888-xinghuo",
-    "雲容 S888｜ROOM S888｜慢慢蒔光 STime Villa",
+    "雲容 S888｜宜蘭員山 4 人房・天秤 × 金牛｜慢慢蒔光 STime Villa",
     "雲容 S888",
   ],
   [

@@ -1,4 +1,6 @@
-import { currentLanguage } from "@/i18n/locale";
+import { currentLanguage, type Locale } from "@/i18n/locale";
+import { translate } from "@/i18n/translate";
+import type { RoomDetailContent } from "./rooms";
 
 export const contact = {
   lineId: "@417rqiuu",
@@ -26,5 +28,13 @@ export const socialLinks = [
 export const contactSocialLinks = ["LINE", "Instagram", "Facebook"].map(
   label => socialLinks.find(link => link.label === label)!,
 );
+
+export function roomInquiryLinks(room: RoomDetailContent, language: Locale) {
+  const message = translate("您好，想詢問 {0} 的空房情況。", language).replace("{0}", room.roomNumber);
+  return {
+    line: `https://line.me/R/oaMessage/${encodeURIComponent(contact.lineId)}/?${encodeURIComponent(message)}`,
+    email: `mailto:${contact.email}?subject=${encodeURIComponent(message)}`,
+  };
+}
 
 export const contactMapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;

@@ -88,9 +88,11 @@ describe("News-8 approved article", () => {
     expect(newsItems.filter(item => item.id !== 8).map(item => item.id)).toEqual([7, 6, 5, 1, 2, 3, 4]);
     const pages = ["", "?page=2"].map(search => renderToStaticMarkup(
       <Router ssrPath="/news" ssrSearch={search}><NewsPage /></Router>,
-    )).join("");
+    ));
     for (const item of newsItems) {
-      expect(pages.split(`href="/news/${item.slug}"`)).toHaveLength(2);
+      const link = `href="/news/${item.slug}"`;
+      expect(pages[0].split(link)).toHaveLength(2);
+      expect(pages[1].split(link)).toHaveLength([3, 4].includes(item.id) ? 2 : 1);
       expect(getNewsBySlug(item.slug)).toBe(item);
     }
   });

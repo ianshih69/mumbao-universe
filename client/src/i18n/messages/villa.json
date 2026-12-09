@@ -1,4 +1,49 @@
 {
+  "客房規格": [
+    "Room details",
+    "客室情報",
+    "객실 정보"
+  ],
+  "雙人房": [
+    "Double room",
+    "2名様用",
+    "2인실"
+  ],
+  "四人房": [
+    "Quad room",
+    "4名様用",
+    "4인실"
+  ],
+  "1 張標準雙人床": [
+    "1 standard double bed",
+    "標準ダブルベッド1台",
+    "스탠다드 더블베드 1개"
+  ],
+  "2 張標準雙人床": [
+    "2 standard double beds",
+    "標準ダブルベッド2台",
+    "스탠다드 더블베드 2개"
+  ],
+  "標準雙人床": [
+    "Standard double bed",
+    "標準ダブルベッド",
+    "스탠다드 더블베드"
+  ],
+  "詢問這間房的空房": [
+    "Ask about this room’s availability",
+    "この客室の空室状況を問い合わせる",
+    "이 객실의 예약 가능 여부 문의"
+  ],
+  "詢問空房時，請告訴我們入住及退房日期、同行人數與孩子的年齡。來電時請告知房號。": [
+    "Please share your check-in and check-out dates, party size and the ages of any children. If you call, please mention the room number.",
+    "チェックイン・チェックアウト日、ご宿泊人数、お子様の年齢をお知らせください。お電話の際は客室番号もお伝えください。",
+    "체크인 및 체크아웃 날짜, 투숙 인원과 동반 아동의 나이를 알려 주세요. 전화로 문의하실 때는 객실 번호도 말씀해 주세요."
+  ],
+  "您好，想詢問 {0} 的空房情況。": [
+    "Hello, could I check availability for room {0}?",
+    "こんにちは。客室 {0} の空室状況を教えていただけますか。",
+    "안녕하세요. {0} 객실의 예약 가능 여부를 문의드립니다."
+  ],
   "房間實拍": [
     "Room photos",
     "客室写真",

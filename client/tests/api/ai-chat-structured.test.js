@@ -1388,19 +1388,58 @@ describe("production AI chat structured authority", () => {
     expect(harness.getNonFixtureCalls()).toBe(0);
   });
 
+  describe.each(["legacy", "active"])("approved stay policy (%s)", mode => {
+    it.each([
+      ["入住要付多少押金？", ["6,000", "入住"]],
+      ["包棟押金是多少？", ["6,000", "押金"]],
+      ["押金是一萬元嗎？", ["6,000", "押金"]],
+      ["押金與訂金有什麼不同？", ["6,000", "30%", "70%"]],
+      ["退房後會退還押金嗎？", ["6,000", "退房", "扣", "退還"]],
+      ["民宿總共有幾間房？", ["五間", "雲心 S521", "畫雲 S360", "雲間 S530", "牧雲 S666", "雲容 S888"]],
+      ["寵物押金多少", ["3,000", "寵物押金"]],
+      ["訂房需要先付訂金嗎？", ["30%"]],
+    ])("answers the current public stay policy offline: %s", async (message, facts) => {
+      vi.stubEnv("AI_STRUCTURED_TURN_INTERPRETER_MODE", mode);
+      const harness = createHandlerHarness();
+      vi.stubGlobal("fetch", harness.fetchMock);
+      const result = await harness.send(message, "approved-public-policy");
+      expect(result.statusCode).toBe(200);
+      const answer = result.payload.answer;
+      for (const fact of facts) expect(answer).toContain(fact);
+      expect(answer).not.toMatch(/10,?000|一萬|六間|6\s*間/);
+      expect(result.payload.metadata.model_call_count).toBe(0);
+      if (message.includes("押金")) expect(harness.getSession().conversation_context).toEqual({});
+      expect(harness.getNonFixtureCalls()).toBe(0);
+    });
+  });
+
+  it("does not repeat a superseded security deposit from chat history", async () => {
+    const harness = createHandlerHarness();
+    vi.stubGlobal("fetch", harness.fetchMock);
+    harness.getMessages().push({
+      id: "historical-policy", session_id: sessionId, sender: "ai",
+      message: "一般住宿押金為一萬元。", created_at: "2026-09-01T00:00:00Z",
+    });
+    const { payload } = await harness.send("押金是一萬元嗎？");
+    expect(payload.answer).toContain("NT$6,000");
+    expect(payload.answer).not.toMatch(/一萬|10,?000/);
+    expect(payload.metadata.model_call_count).toBe(0);
+    expect(harness.getNonFixtureCalls()).toBe(0);
+  });
+
   it.each([
     ["可以晚一小時退房嗎", ["1,000", "1 小時", "12:00"], "knowledge_router"],
     ["12人週五包棟多少", ["TWD 34,500"], "dialogue_goal_planner"],
     ["訪客一位多少", ["TWD 600", "23:00", "提前告知"], "knowledge_router"],
     [
       "一般押金多少",
-      ["TWD 10,000", "不列入住宿總價、訂金或尾款"],
+      ["NT$6,000", "不列入住宿總價、訂金或尾款"],
       "knowledge_router",
     ],
     ["退房後可以寄放行李嗎", ["不提供行李寄放"], "knowledge_router"],
-    ["幾間房", ["6 間主題客房"], "knowledge_router"],
+    ["幾間房", ["官網公開介紹五間房型"], "knowledge_router"],
     ["房間怎麼分配？", ["自行分配"], "knowledge_router"],
-    ["有四人房嗎？", ["3 間四人房"], "knowledge_router"],
+    ["有四人房嗎？", ["公開的四人房", "畫雲 S360", "牧雲 S666", "雲容 S888"], "knowledge_router"],
     ["早餐可以素食嗎？", ["不提供素食早餐"], "knowledge_router"],
     [
       "可以帶寵物嗎？",

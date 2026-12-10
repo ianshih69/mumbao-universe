@@ -48,6 +48,17 @@ beforeEach(()=>{
 });
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();vi.unstubAllEnvs();});
 describe("actual room message-free booking handler",()=>{
+ it.each(["true","false"])("filters unpublished inventory before exposing availability (pricing %s)",async flag=>{
+   vi.stubEnv("BOOKING_ROOM_PRICING_ENABLED",flag);
+   inventory.availableRoomOptions[0].code="PRIVATE";
+   const result=await call("room-availability",{checkIn:stay.check_in,checkOut:stay.check_out});
+   expect(result.statusCode).toBe(200);
+   expect(result.payload).toMatchObject({roomBookable:false,availableRoomOptions:[],villaBookable:true});
+   const calendar=await call("calendar",{from:stay.check_in});
+   expect(calendar.payload.days).toHaveLength(2);
+   expect(calendar.payload.days.every(d=>!d.roomBookable&&d.roomFirstNightFrom===null)).toBe(true);
+   expect(JSON.stringify(calendar.payload)).not.toContain("PRIVATE");
+ });
  it.each(["room","villa"])("blocks hosted %s submissions before reading settings or holding inventory",async stay_type=>{
    vi.stubEnv("VERCEL_ENV","production");
    const response=await call("request",{...stay,stay_type});

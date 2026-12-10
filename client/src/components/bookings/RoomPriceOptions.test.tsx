@@ -27,8 +27,9 @@ describe("API room cards", () => {
     expect(output).not.toContain("<details open");
     result.roomCheckoutEnabled = true; expect(html(false)).not.toContain("<button");
   });
-  it("renders S520 only when the backend returns it", () => {
-    result.availableRoomOptions = [option("S520")]; expect(html()).toContain("S520"); expect(html()).not.toContain("S360");
+  it("never renders unpublished rooms, even from an older backend", () => {
+    result.availableRoomOptions = [option("S520"), option("S360"), option("UNLISTED")];
+    expect(html()).not.toContain("S520"); expect(html()).not.toContain("UNLISTED"); expect(html()).toContain("S360");
   });
   it("never substitutes missing room prices", () => {
     result.availableRoomOptions[0].pricingStatus = "not_configured"; result.availableRoomOptions[0].price = null;

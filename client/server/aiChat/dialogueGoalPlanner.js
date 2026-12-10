@@ -1033,8 +1033,16 @@ export function selectDialogueResponseAuthority({
   goalPlan,
   structuredResolution,
   routeResult,
+  currentTurnRoute,
 } = {}) {
   if (!structuredResolution) {
+    // An exact approved deposit/fee FAQ is a read, not a change to the guest's stay.
+    // Only trust a match on the current utterance, never a history-enriched match.
+    if (currentTurnRoute?.lexicalSafeDirect && currentTurnRoute.route === "faq_direct" &&
+        currentTurnRoute === routeResult &&
+        ["faq-050", "faq-229"].includes(currentTurnRoute.matchedFaqIds?.[0])) {
+      return { authority: "knowledge_router", execute_transaction: false, allow_context_mutation: false };
+    }
     return {
       authority: "legacy_router",
       execute_transaction: true,

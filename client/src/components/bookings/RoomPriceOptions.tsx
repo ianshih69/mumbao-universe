@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { fetchRoomPriceAvailability, isRoomOptionEligible, type RoomPriceAvailability } from "@/lib/bookings/bookingApi";
 import { bookingRoomName } from "@/lib/bookings/bookingRoomDisplay";
+import { isPublicRoomCode } from "@/lib/bookings/publicRoomRoster.js";
 
 export function useRoomPriceAvailability(checkIn: string, checkOut: string, guestCount: number, enabled = true, revision = 0) {
   const key = JSON.stringify([checkIn, checkOut, guestCount, enabled, revision]);
@@ -30,7 +31,7 @@ type Props = {
 
 export function RoomPriceOptions({ result, guestCount, checkoutEnabled = false, selectedRoomId, onSelect }: Props) {
   if (!result?.roomBookingEnabled) return null;
-  const rooms = result.availableRoomOptions.filter(room => room.pricingStatus === "configured" &&
+  const rooms = result.availableRoomOptions.filter(room => isPublicRoomCode(room.code) && room.pricingStatus === "configured" &&
     typeof room.price === "number" && Number.isFinite(room.price) && room.price >= 0 && room.pricingBreakdown);
   if (!rooms.length) return <p role="status" className="mt-4 text-sm text-stone-500">此期間暫無可訂單間。</p>;
   const canCheckout = checkoutEnabled && result.roomCheckoutEnabled === true;

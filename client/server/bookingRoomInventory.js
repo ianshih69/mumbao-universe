@@ -1,4 +1,10 @@
 import { getServerEnv, supabaseRpc, supabaseRequest } from "./shopShared.js";
+import { isPublicRoomCode } from "../src/lib/bookings/publicRoomRoster.js";
+
+function publicInventory(inventory) {
+  const options = (inventory.availableRoomOptions ?? []).filter(room => isPublicRoomCode(room.code));
+  return { ...inventory, availableRoomOptions: options, roomBookable: inventory.roomBookable && options.length > 0 };
+}
 
 // Backend rollout is separate from public room checkout, which stays disabled.
 export function roomInventoryEnabled() {
@@ -24,7 +30,7 @@ export async function roomCalendar(from, to, villaEnabled) {
   if (!Array.isArray(days) || days.some(day => typeof day.roomBookable !== "boolean" || typeof day.villaBookable !== "boolean")) {
     throw Object.assign(new Error("Invalid inventory calendar."), { status: 503, code: "invalid_room_inventory" });
   }
-  return days.map(day => ({ ...day, villaBookingEnabled: villaEnabled, villaBookable: villaEnabled && day.villaBookable }));
+  return days.map(day => ({ ...publicInventory(day), villaBookingEnabled: villaEnabled, villaBookable: villaEnabled && day.villaBookable }));
 }
 export async function roomAvailability(checkIn, checkOut, villaEnabled = true) {
   requireRoomInventory();
@@ -37,7 +43,7 @@ export async function roomAvailability(checkIn, checkOut, villaEnabled = true) {
     || typeof result.villaBookable !== "boolean" || typeof result.roomBookingEnabled !== "boolean") {
     throw Object.assign(new Error("Room inventory returned an invalid response."), { status: 503, code: "invalid_room_inventory" });
   }
-  return { ...result, checkIn, checkOut, villaBookingEnabled: villaEnabled,
+  return { ...publicInventory(result), checkIn, checkOut, villaBookingEnabled: villaEnabled,
     villaBookable: villaEnabled && result.villaBookable, roomCheckoutEnabled: false };
 }
 export async function roomSalesDate(date) {

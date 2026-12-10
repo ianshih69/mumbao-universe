@@ -1,4 +1,10 @@
 {
+  "詢問平日小團的住宿安排": ["Enquire about a weekday group stay","平日の少人数利用を相談する","평일 소규모 숙박 문의"],
+  "查看親子與長輩住宿設施": ["Explore facilities for families and older guests","お子様・ご年配の方向けの設備を見る","아이와 어르신을 위한 시설 보기"],
+  "例如一隻 25 公斤的狗，每晚 NT$1,200，續住也按每晚原額計費。每棟另收可退還的寵物押金 NT$3,000；狗狗不上床、不上沙發。": ["A 25 kg dog stays for NT$1,200 per night, including on longer stays. A separate refundable pet deposit of NT$3,000 applies per villa. Please keep dogs off beds and sofas.","例えば体重25kgの犬は1頭1泊NT$1,200で、連泊割引の対象外です。別途、1棟につき返金対象のペット保証金NT$3,000をお預かりします。犬をベッドやソファに上げないようお願いいたします。","예를 들어 25kg 반려견 한 마리는 1박에 NT$1,200이며 연박 할인은 적용되지 않습니다. 환급 가능한 반려견 보증금은 독채 한 동당 NT$3,000입니다. 반려견은 침대나 소파에 올라가지 않도록 해 주세요."],
+  "可以。平日想和家人或朋友一起住，可先告訴管家日期、人數，以及需要幾張床。大家可以在客廳團聚，回房欣賞慢寶的星座藝術。適用日期、開放客房與費用，請依這次詢房回覆確認。": ["Yes. Tell us your dates, group size and how many beds you need. Spend the evening together in the lounge, then enjoy MUMBAO’s zodiac artwork in the guest rooms. We’ll confirm eligible weekdays, which rooms would be open and the price for your stay.","はい。ご希望の日程、人数、必要なベッド数をお知らせください。リビングでご家族やご友人とくつろいだ後は、お部屋でMUMBAOの星座アートをお楽しみいただけます。対象日、ご利用いただける客室と料金は、お問い合わせの際にご案内します。","네. 원하는 날짜와 인원, 필요한 침대 수를 알려 주세요. 거실에서는 가족이나 친구들과 함께 시간을 보내고, 객실에서는 MUMBAO의 별자리 작품을 감상할 수 있어요. 이용 가능한 평일과 객실, 요금은 문의하신 일정에 맞춰 안내해 드립니다."],
+  "館內有嬰兒床、澡盆及奶瓶消毒鍋。若帶寶寶同行，詢房時即可告訴我們需要哪些用品；指定日期能否借用，仍需確認。": ["Cots, baby baths and a bottle steriliser are available at the villa. Let us know what you need when you enquire so we can check availability for your dates.","館内にはベビーベッド、ベビーバス、哺乳瓶消毒器があります。必要な備品はお問い合わせの際にお知らせください。ご宿泊日にご用意できるか確認いたします。","아기 침대와 아기 욕조, 젖병 소독기가 있습니다. 문의하실 때 필요한 비품을 말씀해 주시면 숙박일에 이용할 수 있는지 확인해 드립니다."],
+  "平日小團包棟": ["Weekday stays for smaller groups","少人数で楽しむ平日の一棟貸し","소규모 일행을 위한 평일 독채 숙박"],
   "客房規格": [
     "Room details",
     "客室情報",

@@ -60,6 +60,7 @@ import {
   shouldUseSemanticOrchestrator,
 } from "./semanticOrchestrator.js";
 import { executeTurnAction } from "./turnActionExecutor.js";
+import { familyReviewReply, familyReviewRoute, isNewChildFreeQuote, needsFamilyQuoteReview } from "./familyQuoteReleaseGuard.js";
 import {
   buildStructuredClarificationRoute,
   buildStructuredTurnMetadata,
@@ -2307,6 +2308,19 @@ export default async function handler(req, res) {
       });
     }
     if (existingIncomingReply) {
+      // A retry can refer to an AI quote stored before the release guard existed.
+      const saved = existingIncomingReply.aiMessage;
+      if (saved.sender === "ai" && saved.provider_used !== "family_quote_review" &&
+          needsFamilyQuoteReview({ message, previous: session.conversation_context, history: serverRecentMessages,
+            route: { providerUsed: saved.provider_used, answer: saved.message,
+              matchedFaqIds: saved.metadata?.matched_faq_ids, semanticMetadata: saved.metadata } })) {
+        return sendJson(res, 200, {
+          session: serializeSessionForClient(session), userMessage: existingIncomingReply.userMessage,
+          aiMessage: { ...saved, message: familyReviewReply, provider_used: "family_quote_review", metadata: {} },
+          answer: familyReviewReply, provider_used: "family_quote_review", ai_skipped: true, knowledge_gap: false,
+          metadata: { requestId, deduped_incoming_message: true, total_price_amount: null, ...buildModelExecutionMetadata(executionContext) },
+        });
+      }
       return sendJson(res, 200, {
         session: serializeSessionForClient(session),
         userMessage: existingIncomingReply.userMessage,
@@ -2728,6 +2742,26 @@ export default async function handler(req, res) {
       knowledgeRoute = routeOverride;
     }
 
+    const holdUnverifiedFamilyQuote = (final = false) => {
+      if (!needsFamilyQuoteReview({ message, previous: session.conversation_context,
+        state: finalConversationContext, history: serverRecentMessages.length ? serverRecentMessages : recentMessages,
+        route: knowledgeRoute, final })) return false;
+      knowledgeRoute = familyReviewRoute(knowledgeRoute);
+      const before = conversationContextUpdate.previousContext;
+      // A completed headcount reconciliation is valid independently of publishing its price.
+      const reconciled = before?.pending_interaction?.action === "reconcile_headcount" &&
+        !finalConversationContext?.pending_interaction && finalConversationContext?.child_count > 0 &&
+        finalConversationContext.child_ages_years?.length === finalConversationContext.child_count;
+      finalConversationContext = { ...(reconciled ? finalConversationContext : before), family_quote_under_review: true };
+      finalConversationContextChanged = true;
+      return true;
+    };
+    if (!holdUnverifiedFamilyQuote() && session.conversation_context?.family_quote_under_review) {
+      const stillHeld = !isNewChildFreeQuote(message, finalConversationContext);
+      finalConversationContext = { ...finalConversationContext, family_quote_under_review: stillHeld };
+      if (!stillHeld) finalConversationContextChanged = true;
+    }
+
     if (
       knowledgeRoute.route === "faq_selector_required" &&
       modelCallPlan.strategy === "faq_full_catalog_selector_only"
@@ -2901,6 +2935,8 @@ export default async function handler(req, res) {
         },
       };
     }
+    // FAQ selection and verification can replace the route. Recheck the actual publishing path.
+    holdUnverifiedFamilyQuote(true);
     const runtimeAuthorityMetadata = buildRuntimeAuthorityMetadata({
       conversationAuthority,
       structuredTurnResolution,

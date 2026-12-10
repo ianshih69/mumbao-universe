@@ -452,6 +452,78 @@ describe("production AI chat structured authority", () => {
     vi.restoreAllMocks();
   });
 
+  describe.each(["active", "legacy", "shadow"])("public family quote hold: %s", mode => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-09-14T04:00:00.000Z"));
+      vi.stubEnv("AI_STRUCTURED_TURN_INTERPRETER_MODE", mode);
+      vi.stubEnv("AI_CONTEXT_SEMANTIC_RESOLVER_ENABLED", "true");
+    });
+
+    it.each([
+      "2026年11月1日，8個大人2個4到12歲小孩，住一晚多少？",
+      "2026年11月1日，8位成人、3位3歲幼兒和2位4歲不佔床兒童，包棟兩晚多少？",
+    ])("holds an unverified personal total without altering the party: %s", async message => {
+      const h = createHandlerHarness();
+      vi.stubGlobal("fetch", h.fetchMock);
+      const verifyHold = result => {
+        expect(result.statusCode).toBe(200);
+        expect(result.payload.provider_used).toBe("family_quote_review");
+        expect(result.payload.answer).toContain("管家核對");
+        expect(result.payload.answer).not.toMatch(/\d{1,3},\d{3}/);
+        expect(result.payload.metadata.total_price_amount ?? null).toBeNull();
+        expect(result.payload.aiMessage.message).toBe(result.payload.answer);
+      };
+      verifyHold(await h.send(message, "family-1"));
+      expect(h.getSession().conversation_context).toMatchObject({ family_quote_under_review: true, child_count: null });
+      expect(h.getSession().support_status).toBe("needs_human");
+      const n = h.getMessages().length;
+      verifyHold(await h.send(message, "family-1"));
+      expect(h.getMessages()).toHaveLength(n);
+      verifyHold(await h.send("那總共多少錢？", "family-follow"));
+      const policy = await h.send("兒童與嬰幼兒怎麼計費？", "family-policy");
+      expect(policy.payload.answer).toMatch(/300/);
+      expect(policy.payload.answer).toMatch(/500/);
+      expect(policy.payload.answer).not.toMatch(/兒童可先計入基本名額|不設上限/);
+      const desk = await h.send("幾點退房？", "family-checkout");
+      expect(desk.payload.answer).toMatch(/11/);
+      expect(h.getNonFixtureCalls()).toBe(0);
+    });
+
+    it("still publishes a clean adult-only quote", async () => {
+      const h = createHandlerHarness();
+      vi.stubGlobal("fetch", h.fetchMock);
+      const result = await h.send("2026年11月1日，10位成人包棟住一晚多少錢？");
+      expect(result.payload.answer).toContain("25,000");
+      expect(result.payload.metadata.total_price_amount).toBe(25000);
+    });
+
+    it("does not reissue a pre-release child quote on transport retry", async () => {
+      const h = createHandlerHarness({ child_count: 1, child_ages_years: [12] });
+      vi.stubGlobal("fetch", h.fetchMock);
+      const request = "8位成人及兩位4到12歲小孩，住一晚的總額？";
+      h.getMessages().push(
+        { sender: "user", message: request, metadata: { incoming_message_id: "old-retry" }, created_at: "2026-09-13T10:00:00Z" },
+        { sender: "ai", message: "8位成人包棟一晚 TWD 25,500。", provider_used: "official_pricing",
+          metadata: { total_price_amount: 25500 }, created_at: "2026-09-13T10:00:01Z" });
+      const response = await h.send(request, "old-retry");
+      expect(response.payload.answer).toContain("管家核對");
+      expect(response.payload.aiMessage.message).not.toMatch(/25,500/);
+      expect(response.payload.metadata.deduped_incoming_message).toBe(true);
+      expect(h.getMessages()).toHaveLength(2);
+    });
+
+    it("leaves an actual human takeover in control for a family request", async () => {
+      const h = createHandlerHarness();
+      Object.assign(h.getSession(), { status: "human_takeover", support_status: "human_takeover", should_ai_reply: false });
+      vi.stubGlobal("fetch", h.fetchMock);
+      const result = await h.send("8位大人和2位兒童，包棟兩晚含一隻狗，這樣多少錢？");
+      expect(result.payload.aiMessage).toBeNull();
+      expect(result.payload.provider_used).toBe("human_takeover");
+      expect(h.getMessages().map(row => row.sender)).toEqual(["user"]);
+    });
+  });
+
   it("contextual gate resolves the complete three-turn reconciliation without a second model call", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-09-14T04:00:00.000Z"));

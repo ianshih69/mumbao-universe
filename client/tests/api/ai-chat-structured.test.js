@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 import * as qualityPrivacy from "../../server/aiQuality/privacy.js";
 import { verifyAiQualityFeedbackToken } from "../../server/aiQuality/feedbackToken.js";
 import aiChatHandler from "../../api/ai-chat.js";
-import { calculateBookingPetFees, classifyFallbackDayType } from "../../server/bookingPricing/index.js";
+import { classifyFallbackDayType } from "../../server/bookingPricing/index.js";
 import { getConversationContextForStorage } from "../../server/aiChat/conversationContext.js";
 import { setDiscourseAnchor } from "../../server/aiChat/typedEntityReferences.js";
 import * as candidatePipeline from "../../server/aiChat/structuredBookingTurnCandidates.js";
@@ -35,12 +35,10 @@ function releasePetScenario(weights = [22], anchor = "pet_1") {
 }
 
 function releasePetQuoteAmount(weights) {
-  const pets = calculateBookingPetFees({
-    dogUnder10kgCount: weights.filter((weight) => weight <= 10).length,
-    dog10To20kgCount: weights.filter((weight) => weight > 10 && weight <= 20).length,
-    dogOver20kgCount: weights.filter((weight) => weight > 20).length, nights: 2,
-  });
-  return 48750 + pets.petFeeTotal;
+  // Independent Nov 1-3 fixture: only the second lodging night is discounted.
+  const lodging = 25_000 + 23_750;
+  const nightlyDogs = weights.reduce((sum, kg) => sum + (kg <= 10 ? 500 : kg <= 20 ? 800 : 1_200), 0);
+  return lodging + 2 * nightlyDogs;
 }
 
 function jsonResponse(data, status = 200) {
@@ -843,7 +841,7 @@ describe("production AI chat structured authority", () => {
     })]);
     expect(replies[4].payload.metadata).toMatchObject({
       total_provider_calls: 1, semantic_resolver_called: true, faq_selector_called: false,
-      legacy_context_mutation_invoked: false, total_price_amount: 50310,
+      legacy_context_mutation_invoked: false, total_price_amount: releasePetQuoteAmount([20]),
     });
     expect(states[3].entity_references).toEqual(states[2].entity_references);
     expect(states[3].quote_scenario).toEqual(states[2].quote_scenario);
@@ -854,8 +852,10 @@ describe("production AI chat structured authority", () => {
     expect(states[4].quote_scenario.scenario_id).toBe(states[2].quote_scenario.scenario_id);
     expect(states[4].quote_scenario.context_version).toBe(states[2].quote_scenario.context_version + 1);
     expect(states[4].pending_interaction).toBeNull();
-    expect(replies[4].payload.metadata.total_price_amount).toBe(50310);
-    expect(replies[4].payload.answer).toContain("TWD 50,310");
+    expect(replies.map(r => r.payload.metadata.total_provider_calls)).toEqual([1, 0, 1, 0, 1]);
+    expect(harness.getStructuredProviderCalls()).toBe(3);
+    expect(replies[4].payload.answer).toContain("TWD 50,350");
+    expect(replies[4].payload.answer).toContain("可退寵物押金 TWD 3,000");
     expect(harness.getNonFixtureCalls()).toBe(0);
   });
 
@@ -1001,10 +1001,11 @@ describe("production AI chat structured authority", () => {
     expect(ownerStateView(state), JSON.stringify(response.payload)).toEqual({ ...ownerStateView(before), ...entry.expected.patch });
     expect(state.quote_scenario.scenario_id).toBe(before.quote_scenario.scenario_id);
     expect(response.payload.answer).not.toMatch(/目前還沒有確認過|還沒有.*資料|知識缺口|雲朵訊號/);
-    const expectedAmounts = { "stay-01": 51090, "stay-02": 51090, "stay-03": 51090,
-      "stay-04": 51090, "day-05": 33200, "pet-06": 25800, "pet-07": 25800,
+    const twoNightsWithLargeDog = releasePetQuoteAmount([22]);
+    const expectedAmounts = { "stay-01": twoNightsWithLargeDog, "stay-02": twoNightsWithLargeDog, "stay-03": twoNightsWithLargeDog,
+      "stay-04": twoNightsWithLargeDog, "day-05": 33200, "pet-06": 25800, "pet-07": 25800,
       "pet-08": 25000, "resume-10": 26200, "pending-11": 25000, "pending-12": 26600,
-      "pending-13": 51090, "resume-18": 26200, "resume-19": 26200, "resume-20": 26200 };
+      "pending-13": twoNightsWithLargeDog, "resume-18": 26200, "resume-19": 26200, "resume-20": 26200 };
     if (Object.hasOwn(expectedAmounts, entry.id)) {
       const amount = expectedAmounts[entry.id];
       expect(response.payload.answer).toContain(`TWD ${amount.toLocaleString("en-US")}`);
@@ -1357,7 +1358,7 @@ describe("production AI chat structured authority", () => {
       "兩隻狗，一隻8公斤一隻15公斤",
       ["可以入住", "TWD 1,300", "押金 TWD 3,000"],
     ],
-    ["20公斤狗住兩晚", ["TWD 1,560", "押金 TWD 3,000", "完整包棟價格"]],
+    ["20公斤狗住兩晚", ["TWD 1,600", "押金 TWD 3,000", "完整包棟價格"]],
   ])("answers contextless domain fragment %s without fallback or mutation", async (
     message,
     expectedParts,
@@ -1747,7 +1748,7 @@ describe("production AI chat structured authority", () => {
     expect(second.payload.answer).toContain("TWD 26,200");
 
     const third = await harness.send("那改兩晚", "exact-scenario-3");
-    expect(third.payload.answer).toContain("TWD 51,090");
+    expect(third.payload.answer).toContain("TWD 51,150");
     expect(third.payload.answer).not.toContain("成人、兒童");
     expect(third.payload.metadata).toMatchObject({
       structured_mode: "active",
@@ -1783,7 +1784,7 @@ describe("production AI chat structured authority", () => {
     expect(harness.getSession().conversation_context).toEqual(beforePolicy);
 
     const fifth = await harness.send("狗改20公斤", "exact-scenario-5");
-    expect(fifth.payload.answer).toContain("TWD 50,310");
+    expect(fifth.payload.answer).toContain("TWD 50,350");
     expect(fifth.payload.metadata).toMatchObject({
       structured_provider_call_count: 0,
       semantic_resolver_called: false,

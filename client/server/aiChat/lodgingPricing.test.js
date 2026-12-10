@@ -228,7 +228,7 @@ describe("shared Booking pricing for AI answers", () => {
     expect(fridayTwoNights.requested_day_types).toEqual(["friday", "holiday"]);
   });
 
-  it("calculates dog tiers, consecutive discount, deposit, and breakfast from shared helpers", async () => {
+  it("charges the full dog fee each night and discloses the separate deposit", async () => {
     const dogOneNight = await overrideFor("一隻22公斤狗狗住一晚多少？", parsedContext("一隻22公斤狗狗住一晚多少？"));
     const dogTwoNights = await overrideFor("一隻22公斤狗狗住兩晚多少？", parsedContext("一隻22公斤狗狗住兩晚多少？"));
     const mixedDogs = await overrideFor(
@@ -243,13 +243,31 @@ describe("shared Booking pricing for AI answers", () => {
     );
 
     expect(dogOneNight.answer).toContain("TWD 1,200");
-    expect(dogTwoNights.answer).toContain("TWD 2,340");
+    expect(dogTwoNights.answer).toContain("住宿費共 TWD 2,400");
+    expect(dogTwoNights.answer).not.toMatch(/95\s*折|九五折/);
     expect(mixedDogs.answer).toContain("TWD 1,300");
     expect(dogTwoNights.answer).toContain("押金 TWD 3,000");
     expect(breakfast.answer).toContain("TWD 1,000");
     expect(breakfast.answer).toContain("不套用住宿第 2 晚起 95 折");
     expect(deposit.answer).toContain("不是狗狗住宿費");
     expect(incompleteWholeStay).toBeNull();
+  });
+
+  it.each([
+    [1, [2, 0, 0], 1_000],
+    [2, [0, 2, 1], 5_600],
+    [3, [1, 1, 1], 7_500],
+    [4, [0, 0, 2], 9_600],
+  ])("quotes mixed dog tiers for %i nights at full nightly rates", async (nights, counts, fee) => {
+    const [small, medium, large] = counts;
+    const result = await overrideFor("狗狗費用多少？", {
+      stay_nights: nights, pet_count: small + medium + large,
+      dog_under_10kg_count: small, dog_10_to_20kg_count: medium, dog_over_20kg_count: large,
+    });
+    expect(result.semanticMetadata).toMatchObject({ pet_fee_amount: fee, pet_deposit_amount: 3000 });
+    expect(result.answer).toContain(`住宿費共 TWD ${fee.toLocaleString("en-US")}`);
+    expect(result.answer).toContain("押金不計入住宿總價");
+    expect(result.answer).not.toMatch(/95\s*折|九五折/);
   });
 
   it("keeps live availability separate from the static price", async () => {

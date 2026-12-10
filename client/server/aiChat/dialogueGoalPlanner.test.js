@@ -295,7 +295,7 @@ describe("unified dialogue goal planner", () => {
     expect(oneNight.answer).toBe(
       "可以入住，20公斤狗狗每隻每晚 TWD 800；另收每棟可退寵物押金 TWD 3,000。"
     );
-    expect(twoNights.answer).toContain("TWD 1,560");
+    expect(twoNights.answer).toContain("住宿費共 TWD 1,600");
     expect(twoNights.answer).toContain("TWD 3,000");
     expect(twoNights.answer.match(/。/g) || []).toHaveLength(2);
     expect(

@@ -601,7 +601,7 @@ function buildAddonPricingRoute(context, routeResult, message) {
     return buildAddonRoute(routeResult, {
       answer: `${lines.join("；")}。狗狗住宿費共 ${formatMoney(
         plan.petFeeTotal
-      )}，第 2 晚起享 95 折。另收每棟寵物押金 ${formatMoney(
+      )}，每晚按原價計收。另收每棟可退寵物押金 ${formatMoney(
         plan.petDepositAmount
       )}，押金不計入住宿總價。`,
       reason: "official_pet_fee",

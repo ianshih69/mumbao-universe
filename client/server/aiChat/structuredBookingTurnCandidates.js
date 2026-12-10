@@ -13,6 +13,10 @@ import {
   sanitizeStructuredTurnUtterance,
   extractShortStayDates,
   extractStayDateRanges,
+  countedAgeBands,
+  countedExactAges,
+  listedChildAges,
+  billedAdultParts,
   extractHeadcountEvidence,
   structuredTurnEntities,
   structuredTurnOperations,
@@ -350,6 +354,18 @@ export function extractBookingTurnSpans(message, { currentDate = "" } = {}) {
 
   const entityLabels = "(?:成人|大人|大(?!型|概|約)|成年(?:旅客)?|兒童|小孩|小朋友|嬰幼兒|幼兒|嬰兒|小狗|狗狗|狗|大型犬|犬|毛孩|寵物)";
   const headcount = extractHeadcountEvidence(view.text);
+  const ageBands = countedAgeBands(view.text);
+  for (const member of [...countedExactAges(view.text), ...listedChildAges(view.text).filter(m => m.shared)]) {
+    if (ageBands.some(b => member.start < b.end && member.end > b.start)) continue;
+    addMatch(member.match, { normalized_type: countTypeForEntity(member.entity),
+      normalized_value: member.count, unit: "person", entity_hints: [member.entity] });
+  }
+  for (const band of ageBands) {
+    if (band.entity && band.count !== null) addMatch(band.match, {
+      normalized_type: countTypeForEntity(band.entity), normalized_value: band.count,
+      unit: "person", entity_hints: [band.entity],
+    });
+  }
   scan(new RegExp(`(${numberToken})人(?!數|房)`, "gu"), (match) => ({
     normalized_type: headcount ? "total_guest_count" : "adult_count",
     normalized_value: parseNumber(match[1]),
@@ -399,6 +415,7 @@ export function extractBookingTurnSpans(message, { currentDate = "" } = {}) {
     entity_hints: ["pet"],
   }));
   scan(new RegExp(`(${numberToken})歲`, "gu"), (match) => {
+    if (ageBands.some(band => match.index >= band.start && match.index < band.end)) return null;
     const age = parseNumber(match[1]);
     return {
       normalized_type: "age",
@@ -610,6 +627,12 @@ function bindingForOperationField(operation, field, spans, currentState) {
   const rawValue = operation[field];
   if (rawValue === undefined) return null;
   if (field === "count" && operation.entity === "adult") {
+    const parts = billedAdultParts(operation.evidence);
+    if (parts.length && parts.reduce((n, part) => n + part.value, 0) === rawValue) {
+      const terms = parts.map(part => spans.find(s => s.normalized_type === "adult_count" &&
+        s.normalized_value === part.value && s.text === part.text));
+      if (terms.every(Boolean)) return { field, source_kind: "span", span_ids: terms.map(s => s.span_id), projection: "sum" };
+    }
     const included = extractHeadcountEvidence(operation.evidence);
     if (included?.relation === "total_includes_members" && included.derived_adult_count === rawValue) {
       const evidence = spans.filter(span => ["total_guest_count", "age", "child_count", "infant_count"].includes(span.normalized_type));
@@ -618,6 +641,18 @@ function bindingForOperationField(operation, field, spans, currentState) {
   }
   let matches = selectValueSpans(spans, typeMap[field], rawValue);
   let projection = Array.isArray(rawValue) ? "values" : "value";
+  if (field === "ages_years" && !matches.length) {
+    // One explicitly counted cohort may share one stated age.
+    const ages = [];
+    for (const member of [...countedExactAges(operation.evidence), ...listedChildAges(operation.evidence).filter(m => m.shared)]) {
+      if (member.entity !== operation.entity || member.count > 30) continue;
+      const cohort = spans.find(s => s.normalized_type === typeMap.count && s.text === member.evidence);
+      const age = cohort && spans.find(s => s.normalized_type === "age" && s.start >= cohort.start &&
+        s.end <= cohort.end && s.normalized_value === member.age);
+      if (age) ages.push(...Array(member.count).fill(age));
+    }
+    if (ages.length === rawValue.length && ages.every((s, i) => s.normalized_value === rawValue[i])) matches = ages;
+  }
 
   if (field === "check_out") {
     const dateMatches = spansOfType(spans, "date", rawValue);
@@ -869,7 +904,10 @@ export function compileBookingTurnCandidates({
   const priorReconciliation = ["reconcile_headcount", "reconcile_stay"].includes(prior.pending_interaction?.action)
     && isPendingInteractionCurrent(prior, prior.pending_interaction, nowIso) ? prior.pending_interaction : null;
   const setOperations = preliminaryResult.operations.filter((op) => ["set", "replace"].includes(op.operation));
+  const needsAgeRoster = priorReconciliation?.required_fields.includes("infant_count") ||
+    (currentConflicts.some(entry => entry.code === "headcount_conflict") && !deterministic.headcount);
   const partyResolved = !currentConflicts.some((entry) => entry.code === "headcount_conflict") &&
+    (!needsAgeRoster || ["child", "infant"].every(entity => setOperations.some(op => op.entity === entity))) &&
     setOperations.some((op) => op.entity === "adult" &&
       (/大人|成人|大/.test(op.evidence) || deterministic.headcount?.relation === "total_includes_members")) &&
     (!(priorReconciliation?.proposed_values?.child_count > 0) ||
@@ -897,6 +935,7 @@ export function compileBookingTurnCandidates({
     evidence: conflicts.map((entry) => entry.evidence).join("、"),
     proposed_values: partyConflict ? (deterministic.headcount?.proposed_values || priorReconciliation?.proposed_values || {}) : {},
     required_fields: [...(partyConflict ? ["guest_count", "adult_count", "child_count", "child_ages_years"] : []),
+      ...(partyConflict && needsAgeRoster ? ["infant_count"] : []),
       ...(stayConflict ? ["check_in", "check_out", "stay_nights"] : [])],
   } : null;
   if (reconciliation) preliminaryResult = { ...preliminaryResult,
@@ -1088,9 +1127,9 @@ export function compileBookingTurnCandidates({
     semanticTurn = { ...semanticTurn, ast: { ...semanticTurn.ast, turn_kind: "informational",
       scenario_action: "none", goal_ids: [], operations: [], clarification_code: null } };
   }
-  if (reconciliationAnswer && !preliminaryResult.ambiguities.length) {
+  if ((reconciliationAnswer || (needsAgeRoster && currentConflicts.length)) && !preliminaryResult.ambiguities.length) {
     semanticTurn = { ...semanticTurn, ast: { ...semanticTurn.ast, turn_kind: "transactional",
-      scenario_action: "continue", goal_ids: ["request_quote"], clarification_code: null } };
+      scenario_action: reconciliationAnswer || currentScenario ? "continue" : "new", goal_ids: ["request_quote"], clarification_code: null } };
   }
   const unresolvedQuote = priorReconciliation && !isExplicitBookingPolicyQuestion(sanitizedMessage) &&
     preliminaryResult.intents.includes("request_quote");

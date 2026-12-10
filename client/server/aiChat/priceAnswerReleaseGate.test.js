@@ -95,16 +95,16 @@ describe("Price Answer Release Gate formal flow", () => {
       shouldCallDeepSeek: false,
       knowledgeGap: false,
     });
-    expect(result.finalRoute.answer).toContain("TWD 25,000");
-    expect(result.finalRoute.answer).toContain("基本 10 位計價名額已涵蓋這 2 位兒童");
-    expect(result.finalRoute.answer).toContain("沒有另外加收兒童費");
+    expect(result.finalRoute.answer).toContain("TWD 26,000");
+    expect(result.finalRoute.answer).toContain("2 位 4～12 歲不佔床兒童費 TWD 1,000");
+    expect(result.finalRoute.answer).toContain("每位每晚 TWD 500");
     expect(result.finalRoute.answer).not.toContain("missing_date_type_price");
     expect(result.finalRoute.answer).not.toContain("請提供");
     expect(result.finalRoute.semanticMetadata).toMatchObject({
       pricing_called: true,
       price_calculation_route: "booking_pricing_core",
-      total_price_amount: 25000,
-      child_fee_amount: 0,
+      total_price_amount: 26000,
+      child_fee_amount: 1000,
     });
   });
 

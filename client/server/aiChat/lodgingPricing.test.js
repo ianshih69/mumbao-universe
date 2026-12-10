@@ -178,8 +178,8 @@ describe("shared Booking pricing for AI answers", () => {
   });
 
   it.each([
-    [8, 2, 0, 25000],
-    [8, 3, 500, 25500],
+    [8, 2, 1000, 26000],
+    [8, 3, 1500, 26500],
     [10, 3, 1500, 26500],
     [11, 2, 1000, 27250],
   ])("prices %i adults and %i children", async (adults, children, childFee, total) => {
@@ -191,13 +191,28 @@ describe("shared Booking pricing for AI answers", () => {
     expect(result.total_amount).toBe(total);
   });
 
-  it.each([1, 5])("keeps %i non-bed infants free without a free-count cap", async (infants) => {
+  it.each([[1, 0], [2, 0], [3, 300], [5, 900]])("prices %i shared-bed infants with two free places", async (infants, fee) => {
     const result = await buildOfficialPricingResolution(
       baseContext({ infant_count: infants }),
       pricingOptions
     );
-    expect(result.infant_fee).toMatchObject({ amount: 0, infant_count: infants, free_count_limit: null });
-    expect(result.total_amount).toBe(25000);
+    expect(result.infant_fee).toMatchObject({ amount: fee, infant_count: infants, free_count_limit: 2 });
+    expect(result.child_fee.amount).toBe(0);
+    expect(result.total_amount).toBe(25000 + fee);
+  });
+
+  it("keeps mixed-age and dog fees at nightly full price and refundable deposits outside the quote", async () => {
+    const state = baseContext({ adult_count: 8, infant_count: 3, child_count: 2,
+      pet_type: "dog", pet_count: 1, dog_over_20kg_count: 1, pet_weights_kg: [22],
+      check_out: "2026-11-03", stay_nights: 2 });
+    const result = await buildOfficialPricingResolution(state, pricingOptions);
+    expect(result).toMatchObject({
+      lodging_price: { amount: 48750 }, infant_fee: { amount: 600 }, child_fee: { amount: 2000 },
+      pet_fee: { amount: 2400, deposit_amount: 3000 }, total_amount: 53750,
+      booking_quote: { pricing: { depositAmount: 16125, balanceAmount: 37625 } },
+    });
+    const answer = buildTransactionalPricingResponsePlan(state, result).answer;
+    for (const part of ["53,750", "2,000", "600", "2,400", "可退寵物押金 TWD 3,000"]) expect(answer).toContain(part);
   });
 
   it.each([

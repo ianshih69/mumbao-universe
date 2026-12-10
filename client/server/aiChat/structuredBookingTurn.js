@@ -303,15 +303,93 @@ function classifyAge(age) {
   return "adult";
 }
 
+// A band describes a rate category, not the exact age of one guest.
+export function countedAgeBands(text) {
+  const number = numberTokenSource;
+  const quantity = `(${number})\\s*(?:位|個|名)\\s*`;
+  const band = `(${number})\\s*歲?\\s*(?:到|至|~|～|[-–－])\\s*(${number})\\s*歲`;
+  const label = "(?:(?:不[佔占]床)?(?:的小孩|的兒童|小朋友|小孩|孩童|兒童|嬰幼兒|幼兒|嬰兒))?";
+  const entries = [];
+  for (const [pattern, reverse] of [
+    [new RegExp(quantity + label + "\\s*" + band + "\\s*" + label, "gu"), false],
+    [new RegExp(band + "\\s*" + label + "\\s*(?:共|有)?\\s*" + quantity, "gu"), true],
+    [new RegExp(band, "gu"), null],
+  ]) {
+    for (const entry of matchEntries(text, pattern)) {
+      if (overlaps(entry, entries)) continue;
+      const low = parseNumberToken(entry.match[reverse === false ? 2 : 1]);
+      const high = parseNumberToken(entry.match[reverse === false ? 3 : 2]);
+      const count = reverse === null ? null : parseNumberToken(entry.match[reverse ? 3 : 1]);
+      entries.push({ ...entry, count: Number.isInteger(count) && count <= 99 ? count : null,
+        entity: low <= high && high <= 120 && classifyAge(low) === classifyAge(high)
+        ? classifyAge(low) : null });
+    }
+  }
+  return entries;
+}
+
+export function countedExactAges(text) {
+  return matchEntries(text, new RegExp(String.raw`(${numberTokenSource})(?:位|個|名)\s*(${numberTokenSource})歲`, "g"))
+    .map(entry => ({ ...entry, count: parseNumberToken(entry.match[1]), age: parseNumberToken(entry.match[2]),
+      entity: classifyAge(parseNumberToken(entry.match[2])) }));
+}
+
+export function listedChildAges(text) {
+  const n = numberTokenSource;
+  const list = String.raw`(${n}歲(?:\s*(?:、|和|與|及|跟|,|，)\s*${n}歲)*)`;
+  const pattern = new RegExp(String.raw`(${n})(?:位|個|名)(?:不[佔占]床)?(?:小孩|兒童|小朋友|幼兒|嬰兒)[,，]?(?:年齡)?(分別(?:為|是)?|都是|同為)${list}`, "gu");
+  return matchEntries(text, pattern).map(entry => {
+    const count = parseNumberToken(entry.match[1]);
+    const values = extractEvidenceNumbers(entry.match[3]);
+    const shared = !entry.match[2].startsWith("分別") && values.length === 1 && Number.isInteger(count) && count <= 30;
+    return { ...entry, count, ages: shared ? Array(count).fill(values[0]) : values,
+      shared, entity: shared ? classifyAge(values[0]) : null, age: shared ? values[0] : null };
+  });
+}
+
+function storeAgeGroup(groups, entity, operation, count, ages, evidence) {
+  const key = `${entity}:${operation}`;
+  const group = groups.get(key) || { entity, operation, count: 0, ages_years: [], evidence: [] };
+  group.count += count;
+  group.ages_years.push(...ages);
+  group.evidence.push(evidence);
+  groups.set(key, group);
+}
+
 function collectAgeOperations(text) {
   const agePattern = new RegExp(
-    String.raw`(?:(${numberTokenSource})(?:位|個))?(${numberTokenSource})歲`,
+    String.raw`(?:(${numberTokenSource})(?:位|個|名))?(${numberTokenSource})歲`,
     "g",
   );
   const groups = new Map();
-  const spans = [];
+  const bands = countedAgeBands(text);
+  const spans = [...bands];
+  const ambiguities = [];
+  for (const list of listedChildAges(text)) {
+    spans.push(list);
+    if (list.ages.length !== list.count || list.ages.length > 30 || list.ages.some(age => age > 120)) {
+      ambiguities.push({ code: "missing_party_count", evidence: list.evidence,
+        question: "兒童人數和已提供的年齡數量不同，請確認各年齡層實際有幾位。" });
+      continue;
+    }
+    const operation = inferOperation(text, list.start, list.end);
+    for (const entity of ["infant", "child", "adult"]) {
+      const ages = list.ages.filter(age => classifyAge(age) === entity);
+      if (ages.length) storeAgeGroup(groups, entity, operation, ages.length, ages, list.evidence);
+    }
+  }
+  for (const band of bands) {
+    if (band.count === null || !band.entity) {
+      ambiguities.push({ code: "missing_party_count", evidence: band.evidence,
+        question: "請問不佔床的 0～3 歲和 4～12 歲兒童各幾位？滿 13 歲者請計入成人。" });
+      continue;
+    }
+    const operation = inferOperation(text, band.start, band.end);
+    storeAgeGroup(groups, band.entity, operation, band.count, [], band.evidence);
+  }
 
   for (const entry of matchEntries(text, agePattern)) {
+    if (overlaps(entry, spans)) continue;
     const nearby = text.slice(
       Math.max(0, entry.start - 8),
       Math.min(text.length, entry.end + 8),
@@ -328,19 +406,14 @@ function collectAgeOperations(text) {
     const age = parseNumberToken(entry.match[2]);
     const entity = classifyAge(age);
     if (!Number.isInteger(count) || count < 1 || !entity) continue;
+    if (count > 30 || age > 120) {
+      spans.push(entry);
+      ambiguities.push({ code: "unsupported_entity_value", evidence: entry.evidence,
+        question: "這份名單請由管家確認後再試算。" });
+      continue;
+    }
     const operation = inferOperation(text, entry.start, entry.end);
-    const key = `${entity}:${operation}`;
-    const current = groups.get(key) || {
-      entity,
-      operation,
-      count: 0,
-      ages_years: [],
-      evidence: [],
-    };
-    current.count += count;
-    current.ages_years.push(...Array.from({ length: count }, () => age));
-    current.evidence.push(entry.evidence);
-    groups.set(key, current);
+    storeAgeGroup(groups, entity, operation, count, Array(count).fill(age), entry.evidence);
     spans.push({ start: entry.start, end: entry.end });
   }
 
@@ -349,10 +422,10 @@ function collectAgeOperations(text) {
       operation: group.operation,
       entity: group.entity,
       count: group.count,
-      ages_years: group.ages_years,
+      ...(group.ages_years.length ? { ages_years: group.ages_years } : {}),
       evidence: group.evidence.join("、"),
     })),
-    spans,
+    spans, ambiguities,
   };
 }
 
@@ -434,6 +507,20 @@ function collectPartyOperations(text, occupiedSpans) {
   return { operations, spans };
 }
 
+// A teen explicitly listed in addition to adults contributes to the same billing field.
+// Keep both source counts; never infer this sum from a generic total or an "including" clause.
+export function billedAdultParts(evidence) {
+  const parts = String(evidence).split("、");
+  const adults = new RegExp(`^(${numberTokenSource})(?:位|個|名)?(?:成人|大人)$`);
+  const counts = parts.map(text => {
+    const plain = text.match(adults);
+    if (plain) return { text, value: parseNumberToken(plain[1]), kind: "adult" };
+    const teen = countedExactAges(text).find(m => m.evidence === text && m.entity === "adult");
+    return teen ? { text, value: teen.count, kind: "aged" } : null;
+  });
+  return counts.every(Boolean) && new Set(counts.map(c => c.kind)).size === 2 ? counts : [];
+}
+
 export function extractHeadcountEvidence(message) {
   const text = compactText(message);
   const totals = matchEntries(text, new RegExp(String.raw`(${numberTokenSource})(?:位)?人(?!數|房)`, "g"));
@@ -451,7 +538,7 @@ export function extractHeadcountEvidence(message) {
     ...(counts.adult !== undefined ? { adult_count: counts.adult } : {}),
     ...(counts.child !== undefined ? { child_count: counts.child } : {}),
     ...(counts.infant !== undefined ? { infant_count: counts.infant } : {}),
-    child_ages_years: ages.operations.flatMap((op) => op.ages_years),
+    child_ages_years: ages.operations.flatMap((op) => op.ages_years || []),
   };
   const includesMembers = /人(?:裡|裏|當中|中)|其中(?:有)?/.test(text) &&
     !/至少|部分|還不(?:知道|確定)|不確定|還有其他|另外還有/.test(text);
@@ -971,7 +1058,9 @@ function getOperationEvidenceFailure(operation, message, { currentDate = "" } = 
     ? extractHeadcountEvidence(operation.evidence) : null;
   const countIsRemainder = includedParty?.relation === "total_includes_members" &&
     includedParty.derived_adult_count === operation.count;
-  if (!countIsExplicit && !countIsSupportedByMembers && !countIsSupportedByTarget && !countIsRemainder) {
+  const adultParts = operation.entity === "adult" && operation.operation === "set" ? billedAdultParts(operation.evidence) : [];
+  const isBilledAdultSum = adultParts.length && adultParts.reduce((n, p) => n + p.value, 0) === operation.count;
+  if (!countIsExplicit && !countIsSupportedByMembers && !countIsSupportedByTarget && !countIsRemainder && !isBilledAdultSum) {
     return "count_not_supported";
   }
 
@@ -1219,14 +1308,14 @@ function applyPartyOperation(context, operation) {
     [field]: applyCountOperation(current, operation),
     guest_count: null,
   };
-  if (operation.entity === "child" && operation.ages_years) {
+  if (operation.entity === "child") {
     const existing = Array.isArray(context.child_ages_years)
       ? context.child_ages_years
       : [];
     next.child_ages_years =
       operation.operation === "add"
-        ? [...existing, ...operation.ages_years]
-        : [...operation.ages_years];
+        ? [...existing, ...(operation.ages_years || [])]
+        : operation.operation === "remove" || operation.operation === "clear" ? [] : [...(operation.ages_years || [])];
   }
   return next;
 }
@@ -1619,7 +1708,50 @@ export function interpretBookingTurnDeterministically({
     petResult,
     dateInfo.currentDate,
   );
+  const prior = normalizeConversationContext(context);
+  const partyTurn = operations.some(op => ["adult", "child", "infant"].includes(op.entity));
+  const childQuote = (partyTurn || /小孩|孩童|兒童|幼兒|嬰兒/.test(text)) &&
+    (quoteCuePattern.test(text) || prior.active_intent === "pricing" || operations.some(op => op.entity === "stay"));
+  const countedAdults = operations.filter(op => op.entity === "adult" && op.operation === "set");
   const headcount = extractHeadcountEvidence(message);
+  if (!headcount?.conflict && countedAdults.length > 1 && countedAdults.some(op => op.ages_years)) {
+    const evidence = countedAdults.map(op => op.evidence).join("、");
+    const parts = billedAdultParts(evidence);
+    if (parts.length && !/其中|包含|包括|含有/.test(text)) {
+      for (const op of countedAdults) operations.splice(operations.indexOf(op), 1);
+      operations.push({ entity: "adult", operation: "set", evidence,
+        count: parts.reduce((n, part) => n + part.value, 0) });
+    } else {
+      ambiguities.push({ code: "missing_party_count", evidence,
+        question: "請確認滿 13 歲的旅客是否已包含在成人數，以及成人合計幾位。" });
+    }
+  }
+  const mentionsChild = /小孩|小朋友|孩童|兒童|幼兒|嬰兒|歲/.test(text);
+  if (childQuote && mentionsChild && /[佔占]床|需要加床|獨立床位/.test(text.replace(/(?:不|未)(?:需要?|另)?[佔占]床/g, ""))) {
+    ambiguities.push({ code: "unsupported_entity_value", evidence: text.slice(0, 280),
+      question: "不佔床費率不能直接套用到佔床兒童。請向管家確認房型、床位安排及適用費用後再試算。" });
+  }
+  const unclassifiedChild = partyResult.operations.find(op => op.entity === "child");
+  if (!headcount?.conflict && childQuote && mentionsChild && (/年齡(?:還)?(?:不詳|不明|未知|不確定)|(?:不知道|未確定|不確定)(?:孩子的)?年齡/.test(text) ||
+      (unclassifiedChild && ageResult.operations.length && !/另(?:有|外)|再加/.test(text) &&
+      !/都(?:是|滿)?/.test(text)))) {
+    ambiguities.push({ code: "headcount_conflict", evidence: text.slice(0, 280),
+      question: "請確認孩子的年齡分組：0～3 歲與 4～12 歲不佔床各幾位，是否有人已滿 13 歲？確認後再算總額。" });
+  }
+  const changesBilledBand = ageResult.operations.some(op => op.entity !== "child" && prior.child_count > 0 ||
+    op.entity !== "infant" && prior.infant_count > 0);
+  const completeAgeRoster = ["adult", "child", "infant"].every(entity =>
+    operations.some(op => op.entity === entity && ["set", "replace"].includes(op.operation)));
+  if (!completeAgeRoster && (prior.child_count || prior.infant_count) && /歲/.test(text) &&
+      /不是|其實|更正|改為|改成|改到|才對/.test(text) &&
+      (changesBilledBand || ageResult.operations.some(op => !/[位個名]/.test(op.evidence)) || /不是|其實|才對/.test(text)) &&
+      !ageResult.ambiguities.length && !ambiguities.some(a => a.code === "headcount_conflict")) {
+    ambiguities.push({ code: "headcount_conflict", evidence: text.slice(0, 280),
+      question: "為避免把同一位孩子算兩次，請提供更正後的完整人數：滿 13 歲、4～12 歲不佔床、0～3 歲不佔床各幾位（沒有請填 0）。" });
+  }
+  if (childQuote || operations.length) ambiguities.push(...ageResult.ambiguities.map(entry =>
+    entry.code === "missing_party_count" && prior.active_intent === "pricing"
+      ? { ...entry, code: "headcount_conflict" } : entry));
   if (headcount?.relation === "total_includes_members") {
     operations.push({ operation: "set", entity: "adult", count: headcount.derived_adult_count,
       evidence: message });
@@ -1641,7 +1773,6 @@ export function interpretBookingTurnDeterministically({
   if (operations.some((entry) => entry.entity === "breakfast")) {
     pushUnique(intents, "update_breakfast");
   }
-  const prior = normalizeConversationContext(context);
   if (
     (quoteCuePattern.test(text) &&
       (!hardPolicyPricingCuePattern.test(text) || operations.length > 0)) ||

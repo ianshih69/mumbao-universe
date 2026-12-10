@@ -452,6 +452,76 @@ describe("production AI chat structured authority", () => {
     vi.restoreAllMocks();
   });
 
+  function familyHarness(mode) {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-14T04:00:00.000Z"));
+    vi.stubEnv("AI_STRUCTURED_TURN_INTERPRETER_MODE", mode);
+    vi.stubEnv("AI_CONTEXT_SEMANTIC_RESOLVER_ENABLED", "true");
+    const h = createHandlerHarness();
+    vi.stubGlobal("fetch", h.fetchMock);
+    return h;
+  }
+
+  describe.each(["active", "legacy"])("shared-bed quotes through %s", mode => {
+    it.each([
+      ["8個大人2個4到12歲小孩", "一", 8, 2, 0, 26000],
+      ["8位成人，4至12歲不佔床兒童有2位", "一", 8, 2, 0, 26000],
+      ["8位成人、2位0歲幼兒", "一", 8, 0, 2, 25000],
+      ["8位成人、3位小孩都是3歲不佔床", "一", 8, 0, 3, 25300],
+      ["8位成人、3位3歲幼兒和2位4歲不佔床兒童", "兩", 8, 2, 3, 51350],
+      ["8位成人、兩位12歲不佔床兒童", "一", 8, 2, 0, 26000],
+      ["10位成人與1位13歲小孩", "一", 11, 0, 0, 26250],
+      ["8位成人加2位小孩，分別3歲和4歲，不佔床", "一", 8, 1, 1, 25500],
+    ])("prices %s for %s night(s)", async (party, nights, adults, children, infants, expected) => {
+      const h = familyHarness(mode);
+      const { payload } = await h.send(`2026年11月1日，${party}，住${nights}晚多少？`);
+      expect(h.getSession().conversation_context).toMatchObject({ adult_count: adults, child_count: children, infant_count: infants });
+      expect(payload.metadata.total_price_amount).toBe(expected);
+      expect(payload.answer).toContain(expected.toLocaleString("en-US"));
+      if (/4到12|4至12/.test(party)) {
+        expect(h.getSession().conversation_context.child_ages_years).toEqual([]);
+        expect(payload.metadata.child_fee_amount).toBe(1000);
+        expect(payload.answer).toContain("1,000");
+      }
+      expect(h.getNonFixtureCalls()).toBe(0);
+      if (mode === "legacy") expect(h.getStructuredProviderCalls()).toBe(0);
+    });
+
+    it.each([
+      ["2位3到6歲兒童", /幾位/],
+      ["2位6歲小孩要佔床", /管家確認/],
+      ["2位小孩不佔床，還不知道年齡", /幾位/],
+      ["3位小孩，1個6歲", /幾位/],
+    ])("does not release an unsupported total for %s", async (party, question) => {
+      const h = familyHarness(mode);
+      const { payload } = await h.send(`2026年11月1日，8位成人和${party}，包棟一晚多少？`);
+      expect(payload.metadata.total_price_amount ?? null).toBeNull();
+      expect(payload.answer).toMatch(question);
+      expect(payload.answer).not.toMatch(/25,\d{3}/);
+    });
+
+    it("keeps dates and rates while correcting counts, nights and age composition", async () => {
+      const h = familyHarness(mode);
+      const steps = [
+        ["2026年11月1日，8個大人2個4到12歲小孩，住一晚多少？", 26000, 2, 0, 1],
+        ["不佔床兒童改為3位4到12歲小孩", 26500, 3, 0, 1],
+        ["改住兩晚", 51750, 3, 0, 2],
+        ["其中一個小孩其實是3歲，不是4歲", null, 3, 0, 2],
+        ["那總共多少錢？", null, 3, 0, 2],
+        ["更正後是8位成人、2位4到12歲不佔床兒童、1位0到3歲不佔床幼兒，日期晚數不變，包棟總價多少？", 50750, 2, 1, 2],
+      ];
+      for (const [message, amount, child_count, infant_count, stay_nights] of steps) {
+        const { payload } = await h.send(message);
+        expect(payload.metadata.total_price_amount ?? null, message).toBe(amount);
+        expect(h.getSession().conversation_context).toMatchObject({
+          adult_count: 8, child_count, infant_count, stay_nights, check_in: "2026-11-01",
+          check_out: stay_nights === 1 ? "2026-11-02" : "2026-11-03",
+        });
+        if (amount === null) expect(payload.answer).not.toMatch(/51,750|49,750/);
+      }
+    });
+  });
+
   it("contextual gate resolves the complete three-turn reconciliation without a second model call", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-09-14T04:00:00.000Z"));

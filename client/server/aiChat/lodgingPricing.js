@@ -4,7 +4,7 @@ import {
   calculateBookingQuote,
   calculateBookingQuoteForDayTypes,
 } from "../bookingPricing/index.js";
-import { resolveBookingPetPlan } from "../../src/lib/bookings/bookingGuestRules.js";
+import { bookingGuestRules, resolveBookingPetPlan } from "../../src/lib/bookings/bookingGuestRules.js";
 import { supabaseRequest as defaultSupabaseRequest } from "../shopShared.js";
 import {
   isDeterministicPricingRequest,
@@ -162,6 +162,9 @@ function mapBookingQuoteToResolution(state, quote, periodType, requestedDayTypes
 
   const adultLodgingAmount = sumBreakdown(quote, "adultLodgingAmount");
   const childFeeAmount = Number(quote.pricing.childFeeTotal || 0);
+  // Booking combines both shared-bed bands. Split the existing nightly charges for display only.
+  const infantAmount = quote.pricing.breakdown.reduce((sum, night) =>
+    sum + night.chargeableInfantCount * night.infantFeeUnitPrice, 0);
   const knownDogCount = getKnownDogCount(state);
   const requestedDogCount = nonNegativeInteger(state.pet_count, knownDogCount);
   const petWeightsComplete = requestedDogCount <= knownDogCount;
@@ -181,16 +184,16 @@ function mapBookingQuoteToResolution(state, quote, periodType, requestedDayTypes
     },
     child_fee: {
       status: "resolved",
-      amount: childFeeAmount,
+      amount: childFeeAmount - infantAmount,
       child_count: nonNegativeInteger(state.child_count),
       chargeable_child_count: Number(quote.pricing.chargeableChildCount || 0),
       unit_price: Number(quote.pricing.childFeeUnitPrice || 0),
     },
     infant_fee: {
       status: "resolved",
-      amount: 0,
+      amount: infantAmount,
       infant_count: nonNegativeInteger(state.infant_count),
-      free_count_limit: null,
+      free_count_limit: bookingGuestRules.freeInfantCount,
     },
     pet_fee: petWeightsComplete
       ? {
@@ -281,18 +284,13 @@ function formatGuestSummary(state) {
 function buildChildExplanation(pricingResolution) {
   const child = pricingResolution.child_fee;
   if (!child?.child_count) return "";
-  if (child.chargeable_child_count === 0) {
-    return `基本 10 位計價名額已涵蓋這 ${child.child_count} 位兒童，因此沒有另外加收兒童費。`;
-  }
-  return `其中 ${child.chargeable_child_count} 位兒童超出基本 10 位計價名額，兒童費為 ${formatMoney(
-    child.amount
-  )}。`;
+  return `已含 ${child.child_count} 位 4～12 歲不佔床兒童費 ${formatMoney(child.amount)}（每位每晚 ${formatMoney(child.unit_price)}）。`;
 }
 
 function buildInfantExplanation(pricingResolution) {
   const count = pricingResolution.infant_fee?.infant_count || 0;
   return count
-    ? `${count} 位未滿 4 歲幼兒不佔床免費，免費名額不設上限；仍須如實填寫並受整體安全容量限制。`
+    ? `${count} 位 0～3 歲幼兒不佔床，前 ${pricingResolution.infant_fee.free_count_limit} 位免費${pricingResolution.infant_fee.amount ? `，其餘幼兒費已計入，共 ${formatMoney(pricingResolution.infant_fee.amount)}` : ""}。`
     : "";
 }
 

@@ -60,6 +60,7 @@ import {
   shouldUseSemanticOrchestrator,
 } from "./semanticOrchestrator.js";
 import { executeTurnAction } from "./turnActionExecutor.js";
+import { isStrongExplicitLodgingQuoteRequest } from "./pricingIntent.js";
 import {
   buildStructuredClarificationRoute,
   buildStructuredTurnMetadata,
@@ -2031,13 +2032,26 @@ export async function resolveMessageConversationAuthority({
 } = {}) {
   const normalizedMode = getStructuredTurnInterpreterMode(mode);
 
-  if (normalizedMode === "active") {
+  // Legacy's flat guest_count cannot represent age cohorts. Use the same local,
+  // evidence-bound reducer for family quotes, without turning on a provider.
+  const familyOnFile = previousContext?.active_intent === "pricing" &&
+    (previousContext.child_count > 0 || previousContext.infant_count > 0);
+  const hasFamilyInput = /歲|[佔占]床|兒童|小孩|嬰幼兒|幼兒/.test(message);
+  const familyFollowUp = familyOnFile && /改|更正|其實|不是|增加|減少|追加|再加/.test(message) &&
+    (hasFamilyInput || /[晚夜]/.test(message));
+  const pendingAgeRoster = previousContext?.pending_interaction?.action === "reconcile_headcount" &&
+    previousContext.pending_interaction.required_fields?.includes("infant_count");
+  const localFamilyQuote = normalizedMode !== "active" && (hasFamilyInput || familyOnFile || pendingAgeRoster) &&
+    (pendingAgeRoster || familyFollowUp || (/(?:包棟|住.{0,4}晚|成人|大人)/.test(message) &&
+      isStrongExplicitLodgingQuoteRequest(message, { previousContext }))) &&
+    !/訂單|已訂|退款|轉人工|等管家/.test(message);
+  if (normalizedMode === "active" || localFamilyQuote) {
     const conversationContextUpdate = buildPassiveConversationContextUpdate({
       previousContext,
       message,
     });
     const structuredTurnResolution = await resolveStructuredMessageRuntime({
-      mode: normalizedMode,
+      mode: "active",
       message,
       conversationContextUpdate,
       conversationId,
@@ -2045,12 +2059,13 @@ export async function resolveMessageConversationAuthority({
       dateInfo,
       nowIso,
       sourceMessageId,
-      contextResolverEnabled,
-      resolveCandidates,
+      contextResolverEnabled: !localFamilyQuote && contextResolverEnabled,
+      resolveCandidates: localFamilyQuote ? null : resolveCandidates,
     });
     return {
-      mode: normalizedMode,
-      authorityPath: "active",
+      mode: "active",
+      configuredMode: normalizedMode,
+      authorityPath: localFamilyQuote ? "local_family_quote" : "active",
       legacyMutationInvoked: false,
       conversationContextUpdate,
       structuredTurnResolution,
@@ -2110,7 +2125,7 @@ export function buildRuntimeAuthorityMetadata({
     structuredTurnResolution?.plan?.slot_fill_transaction || null;
   const slotFillStatus = slotFillTransaction?.status || "none";
   return {
-    structured_mode: conversationAuthority?.mode || "legacy",
+    structured_mode: conversationAuthority?.configuredMode || conversationAuthority?.mode || "legacy",
     complexity_gate_triggered: structuredTurnResolution?.plan?.complexity_gate?.triggered === true,
     complexity_gate_score: structuredTurnResolution?.plan?.complexity_gate?.score || 0,
     complexity_gate_reasons: structuredTurnResolution?.plan?.complexity_gate?.reasons || [],

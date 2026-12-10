@@ -29,7 +29,7 @@ const fees = [
     title: "攜犬費用",
     unit: "每隻每晚",
     rows: bookingGuestRules.dogFeeTiers.map((tier, i) => ({ label: dogWeights[i], price: tier.unitPrice })),
-    note: "詢房時，請告訴我們狗狗的隻數和每隻的體重。",
+    note: "例如一隻 25 公斤的狗，每晚 NT$1,200，續住也按每晚原額計費。每棟另收可退還的寵物押金 NT$3,000；狗狗不上床、不上沙發。",
   },
   {
     title: "不佔床兒童",
@@ -78,7 +78,7 @@ const dogFeatures = ["大型犬可入住", "可提供基本狗狗備品", "入�
 const familyNeeds = [
   {
     title: "嬰幼兒",
-    description: "嬰兒床與澡盆可依現有數量安排，若有需要請於入住前先告知。",
+    description: "館內有嬰兒床、澡盆及奶瓶消毒鍋。若帶寶寶同行，詢房時即可告訴我們需要哪些用品；指定日期能否借用，仍需確認。",
   },
   {
     title: "孩子",
@@ -91,6 +91,7 @@ const familyNeeds = [
   },
 ];
 
+const smallGroupAnswer = "可以。平日想和家人或朋友一起住，可先告訴管家日期、人數，以及需要幾張床。大家可以在客廳團聚，回房欣賞慢寶的星座藝術。適用日期、開放客房與費用，請依這次詢房回覆確認。";
 const faqs = [
   {
     question: "慢慢蒔光適合幾人包棟？",
@@ -291,7 +292,11 @@ export default function WholeHouse() {
 
         <section className="px-5 py-20 md:px-8 md:py-28">
           <SectionIntro eyebrow="SHARED MOMENTS" title="住在一起，晚上也不用急著散場">
-            <p>旅行最好玩的時候，常常是在行程結束以後。</p>
+            <h3 className="text-lg font-medium">平日小團包棟</h3>
+            <p>{smallGroupAnswer}</p>
+            <Link href="/contact" state={{ inquiryFrom: "villa" }} className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline underline-offset-4">
+              詢問平日小團的住宿安排 <ArrowRight aria-hidden="true" size={16} />
+            </Link>
             <p>
               回到慢慢蒔光，可以唱歌、聊天、打幾圈麻將，也可以一起準備一頓烤肉，不用再趕著去下一個地方。
             </p>
@@ -379,6 +384,9 @@ export default function WholeHouse() {
                     </p>
                   </article>
                 ))}
+                <Link href="/facilities" className="inline-flex min-h-11 items-center gap-2 text-[#76553b] underline underline-offset-4">
+                  查看親子與長輩住宿設施 <ArrowRight aria-hidden="true" size={16} />
+                </Link>
               </div>
             </div>
             <WholeHouseImage

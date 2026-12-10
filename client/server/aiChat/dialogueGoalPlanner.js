@@ -1,9 +1,7 @@
 import {
-  baseBookingGuestCount,
   breakfastAddonUnitPrice,
   calculateBookingBreakfastFees,
   calculateBookingPetFees,
-  childFeeUnitPrice,
 } from "../bookingPricing/index.js";
 import { normalizeConversationContext } from "./conversationContext.js";
 import { loadFaqItems } from "./faqRetrieval.js";
@@ -731,9 +729,7 @@ async function handleBreakfastInformation(goalPlan) {
 }
 
 async function handleChildPolicy() {
-  return `成人與滿4歲至未滿13歲兒童共用基本${baseBookingGuestCount}位名額，合計超過基本名額後，超額不佔床兒童每位每晚 ${formatMoney(
-    childFeeUnitPrice
-  )}。未滿4歲不佔床免費且不設免費名額上限；滿13歲按成人計價。`;
+  return approvedFaqAnswer(["faq-030"]);
 }
 
 async function handleLodgingInformation(goalPlan, options) {
@@ -886,7 +882,7 @@ export const dialogueCapabilityRegistry = Object.freeze(
         goal_id: "child_policy_lookup",
         handler: handleChildPolicy,
         authoritative_source:
-          "bookingPricing.childFeeUnitPrice + approved FAQ faq-030",
+          "approved FAQ faq-030",
         mutates_context: false,
         can_answer_partially: false,
         response_profile: "concise_policy",
@@ -1033,8 +1029,16 @@ export function selectDialogueResponseAuthority({
   goalPlan,
   structuredResolution,
   routeResult,
+  currentTurnRoute,
 } = {}) {
   if (!structuredResolution) {
+    // An exact approved deposit/fee FAQ is a read, not a change to the guest's stay.
+    // Only trust a match on the current utterance, never a history-enriched match.
+    if (currentTurnRoute?.lexicalSafeDirect && currentTurnRoute.route === "faq_direct" &&
+        currentTurnRoute === routeResult &&
+        ["faq-050", "faq-229"].includes(currentTurnRoute.matchedFaqIds?.[0])) {
+      return { authority: "knowledge_router", execute_transaction: false, allow_context_mutation: false };
+    }
     return {
       authority: "legacy_router",
       execute_transaction: true,

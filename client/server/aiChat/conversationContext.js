@@ -1090,6 +1090,7 @@ export function normalizeConversationContext(value) {
   const context = cloneNullContext();
 
   context.active_intent = normalizeNullableText(source.active_intent);
+  if (source.family_quote_under_review === true) context.family_quote_under_review = true;
   context.stay_type = normalizeNullableText(source.stay_type);
   context.check_in = normalizeIsoDate(source.check_in);
   context.check_out = normalizeIsoDate(source.check_out);

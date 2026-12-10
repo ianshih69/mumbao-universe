@@ -83,7 +83,7 @@ export function Rooms() {
   };
 
   return (
-    <section className="scroll-mt-28 bg-white py-24 md:scroll-mt-32" id="rooms">
+    <section className="scroll-mt-28 bg-white py-24 md:scroll-mt-32">
       <div className="container relative mx-auto px-4 md:px-8">
         <motion.div
           className="mb-16 flex flex-col items-center space-y-4 text-center"

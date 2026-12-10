@@ -33,11 +33,18 @@ const pages = entries.map(entry => {
   const alts = all("link").filter(n=>attr(n,"hreflang"));
   const bare = route.replace(/^\/(en|ja|ko)(?=\/)/,"");
   const ids = nodes.map(n=>attr(n,"id")).filter(Boolean);
+  check(new Set(ids).size === ids.length, route, "duplicate element id");
   const root = nodes.find(n=>attr(n,"id")==="root");
   const body = content(all("main")[0] || root).replace(/\s+/g," ").trim();
   const headings = nodes.filter(n=>/^h[1-3]$/.test(n.tagName)).map(n=>[n.tagName,content(n).trim()]);
   check(!!title && !!description && body.length>30 && attr(root,"data-page")===route, route,"empty metadata or shell");
   check(head("robots")==="index,follow" && canonical.length===1 && attr(canonical[0],"href")===url, route,"canonical/robots");
+  for (const node of all("meta")) {
+    const target = attr(node, "name")?.toLowerCase();
+    if (target !== "robots" && target !== "googlebot") continue;
+    check(!/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(attr(node, "content") || ""), route, "conflicting " + target);
+  }
+  check(!/^\/(?:admin|account|booking|order|checkout|cart|api)(?:\/|$)/.test(bare),route,"private route in sitemap");
   check(lang===(route.match(/^\/(en|ja|ko)\//)?.[1]||"zh-TW"), route,"language");
   check(headings.filter(([tag])=>tag==="h1").length===1 && headings.every(([,s])=>s),route,"heading");
   check(!headings.some(([tag],i)=>tag==="h3" && !headings.slice(0,i).some(([t])=>t==="h2")),route,"missing h2 before h3");
@@ -79,6 +86,15 @@ const pages = entries.map(entry => {
     links:[...new Set(links.filter(l=>l.origin===base).map(l=>l.pathname+l.hash))]};
 });
 const byPath = new Map(pages.map(p=>[p.route,p]));
+const publicRooms = ["360-senguang", "521-yunxin", "530-nuanjin", "666-anhe", "888-xinghuo"].map(id=>"/rooms/room-"+id);
+for (const prefix of ["", "/en", "/ja", "/ko"]) {
+  const rooms = pages.map(p=>p.route).filter(p=>p.startsWith(prefix+"/rooms/")).sort();
+  check(JSON.stringify(rooms)===JSON.stringify(publicRooms.map(r=>prefix+r)), prefix || "/", "public room roster");
+}
+const shell = [...walk(parse(read("spa.html")))];
+check(shell.some(n=>n.tagName==="meta" && attr(n,"name")?.toLowerCase()==="robots" &&
+  (attr(n,"content") || "").split(/[\s,]+/).some(token=>["noindex","none"].includes(token.toLowerCase()))),
+  "/spa.html","non-public shell must retain noindex");
 const auxiliary = new Set();
 const reachable = new Set(["/","/en/","/ko/","/ja/"]);
 for (const route of reachable) for (const link of byPath.get(route)?.links || []) {

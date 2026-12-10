@@ -40,7 +40,10 @@ describe("2026-12-09 direct booking policy", () => {
     expect(translate(cancellation, locale)).toMatch(/14 天（含）以上|at least 14 days|14日前当日を含む|14일 전 당일 포함/);
     expect(translate(cancellation, locale)).toMatch(/30[%％]/);
     expect(translate(nextTier, locale)).toMatch(/10.*13.*70[%％]/);
-    expect(translate(lines("deposit")[0], locale)).toContain("NT$6,000");
+    const deposit = translate(lines("deposit")[0], locale);
+    expect(deposit).toContain("NT$6,000");
+    expect(deposit).toMatch(/退房後|After check-out|チェックアウト後|체크아웃 후/);
+    expect(deposit).toMatch(/無損壞或其他應扣款事項|no damage and no other deduction|破損やその他の差し引くべき費用がない|파손이나 그 밖의 공제 사유가 없는/);
     expect(translate(lines("house-safety")[0], locale)).toContain("NT$10,000");
     expect(translate(lines("guests").at(-1)!, locale)).not.toMatch(/寵物|犬|pet|dog|ペット|반려/i);
     const copy = translate(dogStayPolicy, locale);

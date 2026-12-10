@@ -140,6 +140,7 @@ describe("S666 replacement collection", () => {
       Array.from({ length: 9 }, (_, i) => "/images/Room/S666/S666-" + (i + 1) + ".webp"),
     );
     expect(new Set(s666Gallery.map(image => image.src)).size).toBe(9);
+    expect(new Set(s666Gallery.map(image => image.alt)).size).toBe(9);
     expect(rooms.find(room => room.roomNumber === "S666")!.image).toBe(s666Gallery[0].src);
   });
 

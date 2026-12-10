@@ -80,7 +80,7 @@ describe("News exhibition article", () => {
     expect(html).toContain(title);
     expect(html).toContain(article.excerpt);
     expect(html).toContain(`src="${article.image}"`);
-    expect(html.match(/<article\b/g)).toHaveLength(6);
+    expect(html.match(/<article\b/g)).toHaveLength(newsItems.length);
     expect(html.indexOf(title)).toBeLessThan(html.indexOf(newsItems.find((item) => item.id === 6)!.title));
   });
 
@@ -262,7 +262,7 @@ describe("News private event and production venue article", () => {
     expect(html).toContain(venueArticle.title);
     expect(html).toContain(venueArticle.excerpt);
     expect(html).toContain(`src="${venueArticle.image}"`);
-    expect(html.match(/<article\b/g)).toHaveLength(6);
+    expect(html.match(/<article\b/g)).toHaveLength(newsItems.length);
     expect(html.indexOf(article.title)).toBeLessThan(html.indexOf(venueArticle.title));
     expect(html.indexOf(venueArticle.title)).toBeLessThan(html.indexOf(getNewsBySlug("mumbao-ip-copyright")!.title));
   });

@@ -71,9 +71,10 @@ describe("News-8 approved article", () => {
       .toBe("556f537bbfcf9ae141008d43865a71ddc0a80a284cefb7fa9831d6a1298af152");
   });
 
-  it("is first on News and becomes the homepage default feature", () => {
+  it("is chronological in the archive and remains the homepage default feature", () => {
     expect(newsItems[0]).toBe(article);
     const html = renderToStaticMarkup(<Router ssrPath="/news"><NewsPage /></Router>);
+    expect(html.indexOf(getNewsBySlug("mumbao-universe-starry-fashion-exhibition-2026")!.title)).toBeLessThan(html.indexOf(title));
     expect(html.indexOf(`href="${pathname}"`)).toBeLessThan(
       html.indexOf('href="/news/private-event-and-production-venue"'),
     );

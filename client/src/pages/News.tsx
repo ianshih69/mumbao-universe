@@ -59,16 +59,6 @@ function removeNewsArticleJsonLd() {
   document.getElementById("news-article-json-ld")?.remove();
 }
 
-function getNewsTimeValue(date: string) {
-  const [year, month] = date.split(".").map((value) => Number.parseInt(value, 10));
-
-  if (!Number.isFinite(year) || !Number.isFinite(month)) {
-    return 0;
-  }
-
-  return year * 100 + month;
-}
-
 function getCurrentPage(pageCount: number, searchValue: string) {
   const query = searchValue.startsWith("?") ? searchValue.slice(1) : searchValue;
   const search = new URLSearchParams(query);
@@ -99,19 +89,15 @@ export default function NewsPage() {
     removeNewsArticleJsonLd();
   }, []);
 
-  const sortedNewsItems = newsItems
-    .map((item, index) => ({ item, index }))
-    .sort((a, b) => {
-      const featuredDiff = Number(Boolean(b.item.featured)) - Number(Boolean(a.item.featured));
-      const dateDiff = getNewsTimeValue(b.item.date) - getNewsTimeValue(a.item.date);
-
-      return featuredDiff || dateDiff || a.index - b.index;
-    })
-    .map(({ item }) => item);
+  // Dates are zero-padded YYYY.MM[.DD]; keep the original order for ties.
+  const sortedNewsItems = [...newsItems].sort((a, b) => b.date.localeCompare(a.date));
+  const paged = new URLSearchParams(search).has("page");
   const pageCount = Math.max(1, Math.ceil(sortedNewsItems.length / newsItemsPerPage));
   const currentPage = getCurrentPage(pageCount, search);
   const pageStart = (currentPage - 1) * newsItemsPerPage;
-  const paginatedNewsItems = sortedNewsItems.slice(pageStart, pageStart + newsItemsPerPage);
+  const visibleNewsItems = paged
+    ? sortedNewsItems.slice(pageStart, pageStart + newsItemsPerPage)
+    : sortedNewsItems;
 
   return (
     <div className="min-h-screen-safe bg-[#fbf8f2] font-serif text-[#3d332b] selection:bg-[#c58a54] selection:text-white">
@@ -129,7 +115,7 @@ export default function NewsPage() {
           </div>
 
           <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
-            {paginatedNewsItems.map((item) => (
+            {visibleNewsItems.map((item) => (
               <Link
                 key={item.id}
                 href={`/news/${item.slug}`}
@@ -166,18 +152,7 @@ export default function NewsPage() {
             ))}
           </div>
 
-          {currentPage === 1 && sortedNewsItems.length > newsItemsPerPage && (
-            <section className="mx-auto mt-12 max-w-6xl border-t border-[#ded1c1] pt-6">
-              <h2 className="mb-3 text-lg">更多消息</h2>
-              {sortedNewsItems.slice(newsItemsPerPage).map(item => (
-                <Link key={item.slug} href={`/news/${item.slug}`}
-                  className="block py-3 text-[#76553b] underline underline-offset-4">
-                  {item.title}
-                </Link>
-              ))}
-            </section>
-          )}
-          <nav
+          {paged && <nav
             aria-label="最新消息分頁"
             className="mx-auto mt-12 flex max-w-6xl items-center justify-center gap-6 text-[13px] uppercase tracking-[0.18em] text-[#8a7667] md:mt-14 md:text-sm"
           >
@@ -210,7 +185,7 @@ export default function NewsPage() {
                 <span className="cursor-not-allowed text-[#b9aa9d]">下一頁 →</span>
               )
             )}
-          </nav>
+          </nav>}
 
           <div className="mx-auto mt-7 flex max-w-6xl justify-center md:mt-8">
             <a

@@ -6,6 +6,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { parse, parseFragment, serialize } from "parse5";
 import { scanPhotos } from "./facilities/photos.mjs";
+import { checkNews } from "./published-news.mjs";
 
 function find(node, predicate) {
   if (predicate(node)) return node;
@@ -184,7 +185,7 @@ async function prerender(root, outDir, modules) {
   });
   // No SSR server/function, runtime state, or secrets are written to the output.
   const code = result.outputFiles[0].text;
-  const { renderPublicPages } = await import(
+  const { renderPublicPages, newsItems } = await import(
     /* @vite-ignore */ `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
   );
   const template = await readFile(path.join(outDir, "index.html"), "utf8");
@@ -208,6 +209,7 @@ async function prerender(root, outDir, modules) {
     );
     console.log(`prerender: ${page.pathname}`);
   }
+  await checkNews(outDir, newsItems, root);
 }
 
 if (

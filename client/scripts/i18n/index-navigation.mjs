@@ -54,8 +54,22 @@ try {
   await language("zh-TW"); await check("/booking/lookup",false);
   await logo.click(); await check("/",true);
   await page.locator('main a[href="/rooms/room-521-yunxin"]').first().click(); await check("/rooms/room-521-yunxin",true);
+  // Exercise the router without sending a login request or navigating a real admin session.
+  const navigate = path => page.evaluate(next => {
+    history.pushState({}, "", next);
+    dispatchEvent(new PopStateEvent("popstate"));
+  }, path);
+  for (const path of ["/admin/shop/login", "/ja/admin/chats"]) {
+    await navigate(path);
+    await page.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.content.includes("noindex"));
+    assert.equal(await page.locator('link[rel="canonical"],link[hreflang],#site-graph').count(), 0, path);
+    await navigate("/news");
+    await check("/news",true);
+    assert.equal(await page.locator('link[hreflang]').count(),5);
+    assert.equal(await page.locator('#site-graph').count(),1);
+  }
   assert.equal(await page.evaluate(()=>performance.timeOrigin),initialDocument,"expected client-side navigation, not reloads");
-  console.log("PASS:",map.length,"sitemap HTTP headers; 11 SPA states, one document");
+  console.log("PASS:",map.length,"sitemap HTTP headers; 15 SPA states, one document");
 } finally {
   await browser.close();
 }

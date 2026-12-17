@@ -78,8 +78,6 @@ export function metadata(pathname: string, language: Locale) {
 // Run after the existing page effects, including on language-only navigation.
 export function updateMetadata(path: string, language: Locale) {
   document.documentElement.lang = language;
-  const page = metadata(path, language);
-  document.title = page.title;
   const head = document.head;
   const meta = (key: string, content: string) => {
     const attribute = key.includes(":") ? "property" : "name";
@@ -88,6 +86,16 @@ export function updateMetadata(path: string, language: Locale) {
     node.content = content;
     if (!node.isConnected) head.append(node);
   };
+  // Admin URLs can contain identifiers. Never reuse a public page's head or
+  // publish a management path as a canonical, alternate or social share URL.
+  if (path === "/admin") {
+    document.title = "慢慢蒔光管理後台";
+    meta("robots", "noindex,nofollow");
+    head.querySelectorAll('link[rel="canonical"], link[hreflang], #site-graph, #news-article-json-ld, meta[property^="og:"]:not([property="og:site_name"]), meta[property^="twitter:"]:not([property="twitter:card"]), meta[name="description"]').forEach(n => n.remove());
+    return;
+  }
+  const page = metadata(path, language);
+  document.title = page.title;
   meta("description", page.description);
   meta("robots", page.indexable ? "index,follow" : "noindex,follow");
   meta("og:locale", page.ogLocale);

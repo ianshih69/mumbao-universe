@@ -189,7 +189,16 @@ async function prerender(root, outDir, modules) {
     /* @vite-ignore */ `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
   );
   const template = await readFile(path.join(outDir, "index.html"), "utf8");
-  await writeFile(path.join(outDir, "spa.html"), template.replace("<head>", '<head><meta name="robots" content="noindex,follow">'));
+  // Private/unknown routes share a shell, not the homepage's canonical.
+  const shell = parse(template);
+  const head = find(shell, node => node.tagName === "head");
+  head.childNodes = head.childNodes.filter(node =>
+    !(node.tagName === "link" && attribute(node, "rel") === "canonical")
+  );
+  const robots = parseFragment('<meta name="robots" content="noindex,follow">').childNodes[0];
+  robots.parentNode = head;
+  head.childNodes.unshift(robots);
+  await writeFile(path.join(outDir, "spa.html"), serialize(shell));
   const pages = renderPublicPages();
   const urls = pages.filter(page => page.indexable).map(page =>
     "  <url><loc>" + page.canonical + "</loc>" + page.alternates.map(({lang, href}) =>

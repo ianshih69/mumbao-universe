@@ -95,6 +95,8 @@ const shell = [...walk(parse(read("spa.html")))];
 check(shell.some(n=>n.tagName==="meta" && attr(n,"name")?.toLowerCase()==="robots" &&
   (attr(n,"content") || "").split(/[\s,]+/).some(token=>["noindex","none"].includes(token.toLowerCase()))),
   "/spa.html","non-public shell must retain noindex");
+check(!shell.some(n=>n.tagName==="link" && attr(n,"rel")==="canonical"),
+  "/spa.html","non-public shell must not claim a public canonical");
 const auxiliary = new Set();
 const reachable = new Set(["/","/en/","/ko/","/ja/"]);
 for (const route of reachable) for (const link of byPath.get(route)?.links || []) {

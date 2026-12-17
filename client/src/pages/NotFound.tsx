@@ -68,7 +68,7 @@ export default function NotFound() {
     document.title = notFoundTitle;
     setDescriptionMeta(notFoundDescription);
     setNotFoundRobotsMeta();
-    removeHeadElements('link[rel="canonical"]');
+    removeHeadElements('link[rel="canonical"], link[hreflang], #site-graph');
     removeHeadElements('meta[property="og:url"]');
     removeHeadElements('meta[property="twitter:url"]');
     document.getElementById("news-article-json-ld")?.remove();

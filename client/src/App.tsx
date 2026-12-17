@@ -279,8 +279,7 @@ function RoutedApp({language}: {language: ReturnType<typeof languageFor>}) {
   const [pathname] = useLocation();
   const isAdminRoute = pathname.startsWith("/admin");
   useEffect(() => {
-    if (isAdminRoute) document.documentElement.lang = "zh-TW";
-    else updateMetadata(pathname, language);
+    updateMetadata(isAdminRoute ? "/admin" : pathname, language);
   }, [isAdminRoute, pathname, language]);
 
   return (
